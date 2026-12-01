@@ -43,5 +43,8 @@
   "download": "Tải EasyGoSpa",
   "errNet": "Mạng không ổn định, vui lòng thử lại",
   "errChannel": "Phương thức này tạm thời không dùng được, vui lòng chọn cách khác",
-  "reload": "Thử lại"
+  "reload": "Thử lại",
+  "refresh": "Làm mới",
+  "orderVoid": "Đơn đã hết hiệu lực",
+  "refundNote": "Số tiền đã trả sẽ được hoàn về tài khoản đã dùng"
 }

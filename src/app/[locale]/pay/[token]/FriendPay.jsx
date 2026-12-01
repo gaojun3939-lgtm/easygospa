@@ -6,7 +6,10 @@ import { callFriendPay } from '@/lib/friendPay.mjs'
 
 // 找朋友付付款页（浏览器这一半）：效果图 ⑨ 付款页、⑩ 付款方式弹层、⑪ 付款成功、⑫ 已付款、⑬ 订单已取消、⑭ 链接已失效。
 // 点「支付」→ create：有跳转页就直接跳（付完 PayMongo 送回 /pay/<号>?r=1）；扫码付在页上出二维码，每 4 秒问一次付了没。
-// 回来（?r=1）先显示「正在确认付款」，每 3 秒问一次，最多 1 分钟。测试号的单（test）点支付后去 PayMongo 的测试付款页。
+// 回来（?r=1）先显示「正在确认付款」，每 3 秒问一次，1 分钟还没结果就停下、放一个「刷新」（pending 不等于没付，只是通知慢；
+//   窗口 3 12-01：别写「未完成支付」引朋友再付）。只有付款单明确 failed / expired 才出「未完成支付」。
+// ⑮ 钱付了、单子却先作废了（status：payment = paid 但 state 不是 paid）→「订单已失效 · 已付的钱原路退回」，不能出「链接已失效」。
+// 测试号的单（test）点支付后去 PayMongo 的测试付款页。
 // 话少、照大厂（老板 12-01「文字要大厂风格，不要啰里八嗦」）：不写解释段落、手续费、订单号、后台备注。
 // 链接号不打日志、不进统计。
 
@@ -42,7 +45,8 @@ export default function FriendPay({ token, lang, m, initialState, info, returned
     initialState === 'error' ? 'error'
       : initialState === 'open' ? (returned ? 'confirming' : 'open')
         : initialState === 'paid' && returned ? 'success'
-          : stateToPhase(initialState)
+          : returned ? 'confirming' // 付完回来单子却不能付了：先问 status，钱到了就是 ⑮
+            : stateToPhase(initialState)
   const [phase, setPhase] = useState(first)
   const [channel, setChannel] = useState(() => (info?.channels?.includes('gcash') ? 'gcash' : info?.channels?.[0] || ''))
   const [sheet, setSheet] = useState(false)
@@ -50,6 +54,8 @@ export default function FriendPay({ token, lang, m, initialState, info, returned
   const [error, setError] = useState('')
   const [qr, setQr] = useState(null) // { src, expiresAt }
   const [testUrl, setTestUrl] = useState('')
+  const [slow, setSlow] = useState(false) // 问了 1 分钟还没结果：停下，放「刷新」
+  const [round, setRound] = useState(0) // 点「刷新」再问一轮
   const polls = useRef(0)
 
   const dropReturnFlag = useCallback(() => {
@@ -79,9 +85,10 @@ export default function FriendPay({ token, lang, m, initialState, info, returned
     return () => clearInterval(id)
   }, [phase, info])
 
-  // 付完回来 / 扫码等着：问付了没（回来每 3 秒、最多 1 分钟；扫码每 4 秒，直到二维码过期）
+  // 付完回来 / 扫码等着：问付了没（回来每 3 秒、问 1 分钟；扫码每 4 秒，直到二维码过期）
   useEffect(() => {
     if (phase !== 'confirming' && phase !== 'qr') return
+    if (phase === 'confirming' && slow) return
     polls.current = 0
     let stopped = false
     const every = phase === 'confirming' ? 3000 : 4000
@@ -92,15 +99,16 @@ export default function FriendPay({ token, lang, m, initialState, info, returned
       if (stopped) return
       const { state, payment } = res.json || {}
       if (state === 'paid') { setPhase('success'); dropReturnFlag(); return }
-      if (state && state !== 'open') { setPhase(stateToPhase(state)); dropReturnFlag(); return }
+      if (payment === 'paid') { setPhase('refunding'); dropReturnFlag(); return } // ⑮
+      if (state && state !== 'open' && payment !== 'pending') { setPhase(stateToPhase(state)); dropReturnFlag(); return }
       if (payment === 'failed' || payment === 'expired') { setPhase('notDone'); dropReturnFlag(); return }
-      if (phase === 'confirming' && polls.current >= 20) { setPhase('notDone'); dropReturnFlag(); return }
+      if (phase === 'confirming' && polls.current >= 20) { setSlow(true); return }
       if (phase === 'qr' && qr?.expiresAt && Date.now() >= Date.parse(qr.expiresAt)) { setPhase('qrExpired'); return }
       timer = setTimeout(tick, every)
     }
     let timer = setTimeout(tick, phase === 'confirming' ? 600 : every)
     return () => { stopped = true; clearTimeout(timer) }
-  }, [phase, token, qr, dropReturnFlag])
+  }, [phase, token, qr, dropReturnFlag, slow, round])
 
   const pay = async () => {
     if (busy || !channel) return
@@ -166,6 +174,7 @@ export default function FriendPay({ token, lang, m, initialState, info, returned
   if (phase === 'paid') return <Result tone="grey" icon={<Check className="h-8 w-8" strokeWidth={2.4} />} title={m.paid} />
   if (phase === 'cancelled') return <Result tone="grey" icon={<X className="h-8 w-8" strokeWidth={2.2} />} title={m.cancelled} />
   if (phase === 'invalid') return <Result tone="grey" icon={<Bang />} title={m.invalid} />
+  if (phase === 'refunding') return <Result tone="grey" icon={<Bang />} title={m.orderVoid} sub={m.refundNote} />
   if (phase === 'error') {
     return (
       <Result tone="grey" icon={<Bang />} title={m.errNet}>
@@ -183,6 +192,11 @@ export default function FriendPay({ token, lang, m, initialState, info, returned
           <p className="mt-4 text-[16px] font-semibold text-[#171A17]">{m.confirming}</p>
           {info ? <p className="mt-1 text-[13px] text-gray-400">{info.amountText}</p> : null}
         </div>
+        {slow ? (
+          <BottomBar>
+            <button type="button" onClick={() => { setSlow(false); setRound((r) => r + 1) }} className="h-[48px] w-full rounded-full bg-[#EFEEE9] text-[15px] font-semibold text-[#171A17]">{m.refresh}</button>
+          </BottomBar>
+        ) : null}
       </Shell>
     )
   }

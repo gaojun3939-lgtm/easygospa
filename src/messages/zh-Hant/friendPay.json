@@ -43,5 +43,8 @@
   "download": "下載 EasyGoSpa",
   "errNet": "網路不好，請重試",
   "errChannel": "這種付款方式暫時無法使用，請換一種",
-  "reload": "重試"
+  "reload": "重試",
+  "refresh": "重新整理",
+  "orderVoid": "訂單已失效",
+  "refundNote": "已付的錢原路退回"
 }

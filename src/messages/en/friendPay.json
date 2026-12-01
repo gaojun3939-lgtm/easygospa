@@ -43,5 +43,8 @@
   "download": "Get EasyGoSpa",
   "errNet": "Network problem. Please try again.",
   "errChannel": "This payment method isn't available right now. Please choose another.",
-  "reload": "Try again"
+  "reload": "Try again",
+  "refresh": "Refresh",
+  "orderVoid": "This booking is no longer active",
+  "refundNote": "Your payment will be refunded to the same account"
 }
