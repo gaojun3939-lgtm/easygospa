@@ -92,10 +92,11 @@ export default function FriendPay({ token, lang, m, initialState, info, returned
     return () => window.removeEventListener('pageshow', onShow)
   }, [])
 
-  // 倒计时走到 0 → 链接已失效
+  // 倒计时走到 0：付款页 → 链接已失效；扫码页 → 二维码已过期（不等下一次问付款，免得停在 00:00）
   useEffect(() => {
     if (phase === 'open' && left === 0) setPhase('invalid')
-  }, [phase, left])
+    if (phase === 'qr' && qrLeft === 0) setPhase('qrExpired')
+  }, [phase, left, qrLeft])
 
   // 付完回来 / 扫码等着：问付了没（回来每 3 秒、问 1 分钟；扫码每 4 秒，直到二维码过期）
   useEffect(() => {
