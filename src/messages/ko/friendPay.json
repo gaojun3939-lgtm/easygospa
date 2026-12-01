@@ -12,7 +12,7 @@
   "tomorrow": "내일 {time}",
   "method": "결제 수단",
   "pay": "{amount} 결제",
-  "payWithin": "{time} 안에 결제해 주세요",
+  "timeLeft": "남은 시간 {time}",
   "payee": "받는 곳 EasyGoSpa · 사기에 주의하세요",
   "channels": {
     "gcash": "GCash",
@@ -26,7 +26,7 @@
   "notDone": "결제가 완료되지 않았습니다",
   "retry": "다시 결제",
   "switch": "다른 결제 수단",
-  "qrTitle": "{time} 안에 결제를 완료해 주세요",
+  "qrTimeLeft": "결제 남은 시간 {time}",
   "saveQr": "QR 코드 저장",
   "qrExpired": "QR 코드가 만료되었습니다",
   "stepsTitle": "QR 결제 방법",

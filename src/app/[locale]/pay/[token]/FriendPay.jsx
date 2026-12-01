@@ -38,7 +38,21 @@ function ChannelIcon({ channel }) {
 
 const stateToPhase = (state) => (state === 'paid' ? 'paid' : state === 'cancelled' ? 'cancelled' : state === 'open' ? 'open' : 'invalid')
 const fill = (text, values) => Object.entries(values).reduce((out, [k, v]) => out.replace(`{${k}}`, v), String(text || ''))
-const MANILA_HM = (iso) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(iso))
+// 倒计时一律写「还剩 14:55」（老板 12-01「改成还剩」：原来「请在 14:55 内付完」像钟点）。跟 App 一样：分:秒，分钟可以过 60，不写小时
+const mmss = (sec) => `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(Math.floor(sec % 60)).padStart(2, '0')}`
+// 还剩几秒，每秒走一格；服务器那一半不算（两边秒数对不上会报错），浏览器接手后才出数
+function useSecondsLeft(iso) {
+  const until = iso ? Date.parse(iso) : NaN
+  const [left, setLeft] = useState(null)
+  useEffect(() => {
+    if (!Number.isFinite(until)) { setLeft(null); return }
+    const tick = () => setLeft(Math.max(0, Math.floor((until - Date.now()) / 1000)))
+    tick()
+    const id = setInterval(tick, 1000)
+    return () => clearInterval(id)
+  }, [until])
+  return left
+}
 
 export default function FriendPay({ token, lang, m, initialState, info, returned }) {
   const first =
@@ -58,6 +72,8 @@ export default function FriendPay({ token, lang, m, initialState, info, returned
   const [slow, setSlow] = useState(false) // 问了 1 分钟还没结果：停下，放「刷新」
   const [round, setRound] = useState(0) // 点「刷新」再问一轮
   const polls = useRef(0)
+  const left = useSecondsLeft(phase === 'open' ? info?.expiresAt : null)
+  const qrLeft = useSecondsLeft(phase === 'qr' ? qr?.expiresAt : null)
 
   const dropReturnFlag = useCallback(() => {
     try {
@@ -76,15 +92,10 @@ export default function FriendPay({ token, lang, m, initialState, info, returned
     return () => window.removeEventListener('pageshow', onShow)
   }, [])
 
-  // 过了能付的时间 → 链接已失效
+  // 倒计时走到 0 → 链接已失效
   useEffect(() => {
-    if (phase !== 'open' || !info?.expiresAt) return
-    const deadline = Date.parse(info.expiresAt)
-    const check = () => { if (Date.now() >= deadline) setPhase('invalid') }
-    check()
-    const id = setInterval(check, 10000)
-    return () => clearInterval(id)
-  }, [phase, info])
+    if (phase === 'open' && left === 0) setPhase('invalid')
+  }, [phase, left])
 
   // 付完回来 / 扫码等着：问付了没（回来每 3 秒、问 1 分钟；扫码每 4 秒，直到二维码过期）
   useEffect(() => {
@@ -215,7 +226,7 @@ export default function FriendPay({ token, lang, m, initialState, info, returned
     return (
       <Shell lang={lang}>
         <div className="mx-4 mt-6 flex flex-col items-center rounded-2xl bg-white px-6 py-6 text-center">
-          <p className="text-[13px] text-gray-500">{qr.expiresAt ? fill(m.qrTitle, { time: MANILA_HM(qr.expiresAt) }) : m.method}</p>
+          <p className="text-[13px] text-gray-500">{qrLeft !== null ? fill(m.qrTimeLeft, { time: mmss(qrLeft) }) : m.method}</p>
           <p className="eg-n mt-1 text-[28px] font-bold tracking-tight text-[#171A17]">{info?.amountText}</p>
           <img src={qr.src} alt="QR" width={220} height={220} className="mt-3 h-[220px] w-[220px]" />
           <a href={qr.src} download="easygospa-qr.png" className="mt-3 inline-flex h-10 items-center rounded-full bg-[#EFEEE9] px-5 text-[14px] font-semibold text-[#171A17]">{m.saveQr}</a>
@@ -270,7 +281,7 @@ export default function FriendPay({ token, lang, m, initialState, info, returned
         </button>
       ) : null}
       {info.channels.length ? null : <p className="mx-4 mt-4 rounded-2xl bg-white px-4 py-4 text-center text-[14px] text-gray-500" role="status">{m.noChannel}</p>}
-      {info.deadline && info.channels.length ? <p className="mt-4 text-center text-[12px] text-gray-500">{fill(m.payWithin, { time: info.deadline })}</p> : null}
+      {left !== null && info.channels.length ? <p className="eg-n mt-4 text-center text-[12px] text-gray-500">{fill(m.timeLeft, { time: mmss(left) })}</p> : null}
       {error ? <p className="mx-4 mt-3 text-center text-[13px] text-[#B4541A]" role="alert">{error}</p> : null}
       <BottomBar>
         <button

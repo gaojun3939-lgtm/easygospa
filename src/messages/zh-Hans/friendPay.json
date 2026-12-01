@@ -12,7 +12,7 @@
   "tomorrow": "明天 {time}",
   "method": "付款方式",
   "pay": "支付 {amount}",
-  "payWithin": "请在 {time} 内付完",
+  "timeLeft": "还剩 {time}",
   "payee": "收款方 EasyGoSpa · 谨防诈骗",
   "channels": {
     "gcash": "GCash",
@@ -26,7 +26,7 @@
   "notDone": "未完成支付",
   "retry": "重新支付",
   "switch": "换一种付款方式",
-  "qrTitle": "请在 {time} 内完成支付",
+  "qrTimeLeft": "支付还剩 {time}",
   "saveQr": "保存二维码",
   "qrExpired": "二维码已过期",
   "stepsTitle": "怎么扫码付款",

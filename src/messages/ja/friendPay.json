@@ -12,7 +12,7 @@
   "tomorrow": "明日 {time}",
   "method": "お支払い方法",
   "pay": "{amount} を支払う",
-  "payWithin": "{time} 以内にお支払いください",
+  "timeLeft": "残り {time}",
   "payee": "支払先 EasyGoSpa・詐欺にご注意ください",
   "channels": {
     "gcash": "GCash",
@@ -26,7 +26,7 @@
   "notDone": "お支払いが完了していません",
   "retry": "もう一度支払う",
   "switch": "別の方法で支払う",
-  "qrTitle": "{time} 以内にお支払いを完了してください",
+  "qrTimeLeft": "お支払い残り {time}",
   "saveQr": "QRコードを保存",
   "qrExpired": "QRコードの有効期限切れ",
   "stepsTitle": "QRでの支払い方法",

@@ -12,7 +12,7 @@
   "tomorrow": "Ngày mai {time}",
   "method": "Phương thức thanh toán",
   "pay": "Thanh toán {amount}",
-  "payWithin": "Vui lòng thanh toán trong {time}",
+  "timeLeft": "Còn {time}",
   "payee": "Người nhận: EasyGoSpa · Cẩn thận lừa đảo",
   "channels": {
     "gcash": "GCash",
@@ -26,7 +26,7 @@
   "notDone": "Chưa hoàn tất thanh toán",
   "retry": "Thanh toán lại",
   "switch": "Đổi phương thức",
-  "qrTitle": "Hoàn tất thanh toán trong {time}",
+  "qrTimeLeft": "Còn {time} để thanh toán",
   "saveQr": "Lưu mã QR",
   "qrExpired": "Mã QR đã hết hạn",
   "stepsTitle": "Cách quét mã thanh toán",

@@ -12,7 +12,7 @@
   "tomorrow": "Tomorrow {time}",
   "method": "Payment method",
   "pay": "Pay {amount}",
-  "payWithin": "Please pay within {time}",
+  "timeLeft": "{time} left",
   "payee": "Paid to EasyGoSpa · Beware of scams",
   "channels": {
     "gcash": "GCash",
@@ -26,7 +26,7 @@
   "notDone": "Payment not completed",
   "retry": "Try again",
   "switch": "Use another method",
-  "qrTitle": "Complete payment in {time}",
+  "qrTimeLeft": "{time} left to pay",
   "saveQr": "Save QR code",
   "qrExpired": "QR code expired",
   "stepsTitle": "How to pay by QR",
