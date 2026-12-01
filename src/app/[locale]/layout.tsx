@@ -13,6 +13,7 @@ import LoadingScreen from "@/components/LoadingScreen";
 import MetaPixel from "@/components/MetaPixel";
 import Footer from "@/components/site/Footer";
 import TabBar from "@/components/site/TabBar";
+import ChromeGate from "@/components/site/ChromeGate";
 import { routing, languageOf, SITE } from "@/i18n/routing";
 import { CLIENT_NAMESPACES } from "@/i18n/namespaces";
 import "../globals.css";
@@ -123,11 +124,16 @@ export default async function LocaleLayout({
         <NextIntlClientProvider locale={locale} messages={clientMessages} timeZone="Asia/Manila">
           <MetaPixel />
           <LoadingScreen />
+          {/* 12-01 找朋友付付款页 /pay/<链接号> 不放菜单和页脚（ChromeGate） */}
           <Suspense fallback={null}>
-            <Navbar />
+            <ChromeGate>
+              <Navbar />
+            </ChromeGate>
           </Suspense>
           {children}
-          <Footer />
+          <ChromeGate>
+            <Footer />
+          </ChromeGate>
           {/* 11-15 手机底部浮起来的一排（照我们 App 的底栏），电脑上不出现 */}
           <TabBar />
           {/* ChatBot 暂时下架:LLM 接口未接通,且菜单数据为模板假数据;AI 阶段接真模型后再恢复 */}

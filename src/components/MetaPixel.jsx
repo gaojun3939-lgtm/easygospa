@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { captureAdAttribution } from '@/lib/adAttribution.mjs';
 import { trackMetaEvent as trackEvent } from '@/lib/metaPixelTrack';
+import { isFriendPayPath } from '@/lib/friendPay.mjs';
 
 // Meta Pixel(批A 投流引擎的旁路眼睛):记录官网访客与下单动作,回传 Meta 让广告越投越准,
 // 并为将来"追官网来过没下单的人"攒受众。
@@ -16,8 +17,12 @@ const PIXEL_ID = String(process.env.NEXT_PUBLIC_META_PIXEL_ID || '').trim();
 // 这里 re-export,现有 import 路径全都不动。
 export { trackMetaEvent, identifyMetaUser } from '@/lib/metaPixelTrack';
 
+// 2026-12-01 找朋友付付款页 /pay/<链接号>：链接号不进统计（不进我们的底稿、也不往 Meta 报），这一页两件事都不跑
+const skipHere = () => typeof window !== 'undefined' && isFriendPayPath(window.location.pathname.replace(/^\/(zh-hans|zh-hant|ja|ko|vi|th)(?=\/)/, ''));
+
 export default function MetaPixel() {
   useEffect(() => {
+    if (skipHere()) return;
     // 归因抓取:每次进站跑一次,先到先得(第一次把客人带来的那条广告算功劳)
     try { captureAdAttribution(); } catch { /* 埋点绝不能拖累页面 */ }
     // 没配像素时这一枪也要记进我们自己的底稿——底稿的意义就是"像素不管用了我们还有数"。
@@ -26,7 +31,7 @@ export default function MetaPixel() {
   }, []);
 
   useEffect(() => {
-    if (!PIXEL_ID || typeof window === 'undefined' || window.fbq) return;
+    if (!PIXEL_ID || typeof window === 'undefined' || window.fbq || skipHere()) return;
     const n = function (...args) { n.callMethod ? n.callMethod(...args) : n.queue.push(args); };
     n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
     window.fbq = n; window._fbq = n;

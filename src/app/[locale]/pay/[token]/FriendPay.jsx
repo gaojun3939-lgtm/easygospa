@@ -1,0 +1,318 @@
+'use client'
+
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Check, ChevronRight, X } from 'lucide-react'
+import { callFriendPay } from '@/lib/friendPay.mjs'
+
+// 找朋友付付款页（浏览器这一半）：效果图 ⑨ 付款页、⑩ 付款方式弹层、⑪ 付款成功、⑫ 已付款、⑬ 订单已取消、⑭ 链接已失效。
+// 点「支付」→ create：有跳转页就直接跳（付完 PayMongo 送回 /pay/<号>?r=1）；扫码付在页上出二维码，每 4 秒问一次付了没。
+// 回来（?r=1）先显示「正在确认付款」，每 3 秒问一次，最多 1 分钟。测试号的单（test）点支付后去 PayMongo 的测试付款页。
+// 话少、照大厂（老板 12-01「文字要大厂风格，不要啰里八嗦」）：不写解释段落、手续费、订单号、后台备注。
+// 链接号不打日志、不进统计。
+
+const OLIVE = '#4C5A38'
+const ICON = {
+  gcash: { bg: '#0A66FF', fg: '#fff', text: 'G', size: 13 },
+  maya: { bg: '#00B464', fg: '#fff', text: 'maya', size: 8 },
+  grabpay: { bg: '#00B14F', fg: '#fff', text: 'Grab', size: 8 },
+  shopeepay: { bg: '#EE4D2D', fg: '#fff', text: 'S', size: 13 },
+  bpi: { bg: '#A6192E', fg: '#fff', text: 'BPI', size: 9 },
+  qrph: { bg: '#fff', fg: '#171A17', text: 'QR', size: 9, border: true },
+}
+
+function ChannelIcon({ channel }) {
+  const s = ICON[channel] || ICON.qrph
+  return (
+    <span
+      aria-hidden="true"
+      className="inline-flex h-7 w-7 flex-none items-center justify-center rounded-lg font-bold leading-none"
+      style={{ background: s.bg, color: s.fg, fontSize: s.size, border: s.border ? '1px solid #E3E1DB' : 0 }}
+    >
+      {s.text}
+    </span>
+  )
+}
+
+const stateToPhase = (state) => (state === 'paid' ? 'paid' : state === 'cancelled' ? 'cancelled' : state === 'open' ? 'open' : 'invalid')
+const fill = (text, values) => Object.entries(values).reduce((out, [k, v]) => out.replace(`{${k}}`, v), String(text || ''))
+const MANILA_HM = (iso) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(iso))
+
+export default function FriendPay({ token, lang, m, initialState, info, returned }) {
+  const first =
+    initialState === 'error' ? 'error'
+      : initialState === 'open' ? (returned ? 'confirming' : 'open')
+        : initialState === 'paid' && returned ? 'success'
+          : stateToPhase(initialState)
+  const [phase, setPhase] = useState(first)
+  const [channel, setChannel] = useState(() => (info?.channels?.includes('gcash') ? 'gcash' : info?.channels?.[0] || ''))
+  const [sheet, setSheet] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [qr, setQr] = useState(null) // { src, expiresAt }
+  const [testUrl, setTestUrl] = useState('')
+  const polls = useRef(0)
+
+  const dropReturnFlag = useCallback(() => {
+    try {
+      const url = new URL(window.location.href)
+      if (url.searchParams.has('r')) {
+        url.searchParams.delete('r')
+        window.history.replaceState(null, '', url.pathname + (url.search || ''))
+      }
+    } catch {}
+  }, [])
+
+  // 从 GCash 等付款页按返回键回来（浏览器直接还原旧页面）：按钮别一直转圈
+  useEffect(() => {
+    const onShow = (event) => { if (event.persisted) setBusy(false) }
+    window.addEventListener('pageshow', onShow)
+    return () => window.removeEventListener('pageshow', onShow)
+  }, [])
+
+  // 过了能付的时间 → 链接已失效
+  useEffect(() => {
+    if (phase !== 'open' || !info?.expiresAt) return
+    const deadline = Date.parse(info.expiresAt)
+    const check = () => { if (Date.now() >= deadline) setPhase('invalid') }
+    check()
+    const id = setInterval(check, 10000)
+    return () => clearInterval(id)
+  }, [phase, info])
+
+  // 付完回来 / 扫码等着：问付了没（回来每 3 秒、最多 1 分钟；扫码每 4 秒，直到二维码过期）
+  useEffect(() => {
+    if (phase !== 'confirming' && phase !== 'qr') return
+    polls.current = 0
+    let stopped = false
+    const every = phase === 'confirming' ? 3000 : 4000
+    const tick = async () => {
+      if (stopped) return
+      polls.current += 1
+      const res = await callFriendPay({ action: 'status', token })
+      if (stopped) return
+      const { state, payment } = res.json || {}
+      if (state === 'paid') { setPhase('success'); dropReturnFlag(); return }
+      if (state && state !== 'open') { setPhase(stateToPhase(state)); dropReturnFlag(); return }
+      if (payment === 'failed' || payment === 'expired') { setPhase('notDone'); dropReturnFlag(); return }
+      if (phase === 'confirming' && polls.current >= 20) { setPhase('notDone'); dropReturnFlag(); return }
+      if (phase === 'qr' && qr?.expiresAt && Date.now() >= Date.parse(qr.expiresAt)) { setPhase('qrExpired'); return }
+      timer = setTimeout(tick, every)
+    }
+    let timer = setTimeout(tick, phase === 'confirming' ? 600 : every)
+    return () => { stopped = true; clearTimeout(timer) }
+  }, [phase, token, qr, dropReturnFlag])
+
+  const pay = async () => {
+    if (busy || !channel) return
+    setBusy(true)
+    setError('')
+    const res = await callFriendPay({ action: 'create', token, channel })
+    const j = res.json || {}
+    if (j.state && j.state !== 'open') { setBusy(false); setPhase(stateToPhase(j.state)); return }
+    if (!res.ok || j.error) { setBusy(false); setError(j.error === 'CHANNEL_OFF' ? m.errChannel : m.errNet); return }
+    if (info?.test) {
+      // 测试号的单（PayMongo 测试钥匙）：去测试付款页点一下就算付了；扫码的放一个链接在二维码下面
+      const sim = await callFriendPay({ action: 'simulate', token })
+      const url = typeof sim.json?.testUrl === 'string' && sim.json.testUrl.startsWith('https://') ? sim.json.testUrl : ''
+      if (url && channel !== 'qrph') { window.location.href = url; return }
+      setTestUrl(url)
+    }
+    if (j.actionUrl) { window.location.href = j.actionUrl; return }
+    if (j.qrImage || j.qr) {
+      let src = j.qrImage || ''
+      if (!src) {
+        try {
+          const QR = (await import('qrcode')).default
+          src = await QR.toDataURL(String(j.qr), { width: 480, margin: 2, errorCorrectionLevel: 'M' })
+        } catch { src = '' }
+      }
+      setBusy(false)
+      if (!src) { setError(m.errNet); return }
+      setQr({ src, expiresAt: j.expiresAt || null })
+      setPhase('qr')
+      return
+    }
+    setBusy(false)
+    setError(m.errNet)
+  }
+
+  const askLine = info?.name ? fill(m.asks, { name: info.name }) : m.asksNoName
+  const payText = info ? fill(m.pay, { amount: info.amountText }) : ''
+
+  // ——— 不能付 / 付完的几种：顶上字标 + 一张卡 ———
+  const Result = ({ tone, icon, title, sub, children }) => (
+    <Shell lang={lang}>
+      <div className="mx-4 mt-6 flex flex-col items-center rounded-2xl bg-white px-6 py-10 text-center">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full" style={{ background: tone === 'ok' ? '#EEF1E6' : tone === 'warn' ? '#FBEFE4' : '#F0EFEC', color: tone === 'ok' ? OLIVE : tone === 'warn' ? '#B4541A' : '#8A8F86' }}>
+          {icon}
+        </span>
+        <h1 className="mt-4 text-[17px] font-semibold text-[#171A17]">{title}</h1>
+        {sub ? <p className="mt-1 text-[13px] text-gray-400">{sub}</p> : null}
+      </div>
+      {children}
+    </Shell>
+  )
+  const Bang = () => <span className="text-[28px] font-semibold leading-none">!</span>
+
+  if (phase === 'success') {
+    return (
+      <Result tone="ok" icon={<Check className="h-8 w-8" strokeWidth={2.4} />} title={m.success} sub={info?.amountText}>
+        <BottomBar>
+          <a href="/app?from=friendpay" className="flex h-[52px] w-full items-center justify-center rounded-full bg-[#EFEEE9] text-[16px] font-semibold text-[#171A17]">{m.download}</a>
+        </BottomBar>
+      </Result>
+    )
+  }
+  if (phase === 'paid') return <Result tone="grey" icon={<Check className="h-8 w-8" strokeWidth={2.4} />} title={m.paid} />
+  if (phase === 'cancelled') return <Result tone="grey" icon={<X className="h-8 w-8" strokeWidth={2.2} />} title={m.cancelled} />
+  if (phase === 'invalid') return <Result tone="grey" icon={<Bang />} title={m.invalid} />
+  if (phase === 'error') {
+    return (
+      <Result tone="grey" icon={<Bang />} title={m.errNet}>
+        <BottomBar>
+          <button type="button" onClick={() => window.location.reload()} className="h-[52px] w-full rounded-full text-[16px] font-semibold text-white" style={{ background: OLIVE }}>{m.reload}</button>
+        </BottomBar>
+      </Result>
+    )
+  }
+  if (phase === 'confirming') {
+    return (
+      <Shell lang={lang}>
+        <div className="mx-4 mt-6 flex flex-col items-center rounded-2xl bg-white px-6 py-12 text-center" role="status">
+          <span className="h-10 w-10 animate-spin rounded-full border-[3px] border-[#E3E6DC]" style={{ borderTopColor: OLIVE }} aria-hidden="true" />
+          <p className="mt-4 text-[16px] font-semibold text-[#171A17]">{m.confirming}</p>
+          {info ? <p className="mt-1 text-[13px] text-gray-400">{info.amountText}</p> : null}
+        </div>
+      </Shell>
+    )
+  }
+  if (phase === 'notDone' || phase === 'qrExpired') {
+    return (
+      <Result tone="warn" icon={<Bang />} title={phase === 'qrExpired' ? m.qrExpired : m.notDone} sub={info?.amountText}>
+        <BottomBar>
+          <button type="button" onClick={() => { setError(''); setPhase('open'); setTimeout(pay, 0) }} className="h-[52px] w-full rounded-full text-[16px] font-semibold text-white" style={{ background: OLIVE }}>{m.retry}</button>
+          <button type="button" onClick={() => { setError(''); setPhase('open'); setSheet(true) }} className="mt-2 h-[48px] w-full rounded-full bg-[#EFEEE9] text-[15px] font-semibold text-[#171A17]">{m.switch}</button>
+        </BottomBar>
+      </Result>
+    )
+  }
+  if (phase === 'qr' && qr) {
+    return (
+      <Shell lang={lang}>
+        <div className="mx-4 mt-6 flex flex-col items-center rounded-2xl bg-white px-6 py-6 text-center">
+          <p className="text-[13px] text-gray-500">{qr.expiresAt ? fill(m.qrTitle, { time: MANILA_HM(qr.expiresAt) }) : m.method}</p>
+          <p className="eg-n mt-1 text-[28px] font-bold tracking-tight text-[#171A17]">{info?.amountText}</p>
+          <img src={qr.src} alt="QR" width={220} height={220} className="mt-3 h-[220px] w-[220px]" />
+          <a href={qr.src} download="easygospa-qr.png" className="mt-3 inline-flex h-10 items-center rounded-full bg-[#EFEEE9] px-5 text-[14px] font-semibold text-[#171A17]">{m.saveQr}</a>
+          {testUrl ? <a href={testUrl} className="mt-3 text-[12px] text-gray-400 underline">TEST · simulate payment</a> : null}
+        </div>
+        <div className="mx-4 mt-3 rounded-2xl bg-white px-5 py-4">
+          <p className="text-[13px] font-semibold text-[#171A17]">{m.stepsTitle}</p>
+          <ol className="mt-2 space-y-1.5 text-[13px] text-gray-500">
+            {m.steps.map((step, i) => (
+              <li key={i} className="flex gap-2"><span className="w-4 flex-none text-[#171A17]">{i + 1}</span>{step}</li>
+            ))}
+          </ol>
+        </div>
+      </Shell>
+    )
+  }
+
+  // ——— ⑨ 付款页 ———
+  const rows = [
+    [m.service, info.lines],
+    [m.therapist, info.therapist],
+    [m.visit, info.when],
+    [m.area, info.area],
+  ].filter(([, value]) => (Array.isArray(value) ? value.length : value))
+  return (
+    <Shell lang={lang}>
+      <div className="px-4 text-center">
+        <p className="mt-3 text-[15px] font-semibold text-[#171A17]">{askLine}</p>
+        <p className="eg-n mt-1 text-[40px] font-bold leading-tight tracking-tight text-[#171A17]">{info.amountText}</p>
+      </div>
+      <dl className="mx-4 mt-5 rounded-2xl bg-white px-4">
+        {rows.map(([label, value], i) => (
+          <div key={label} className={`flex items-start justify-between gap-4 py-3.5 text-[14px] ${i ? 'border-t border-[#EEECE7]' : ''}`}>
+            <dt className="flex-none text-gray-500">{label}</dt>
+            <dd className="min-w-0 text-right font-medium text-[#171A17]">
+              {Array.isArray(value) ? value.map((line) => <span key={line} className="block">{line}</span>) : value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {info.channels.length ? (
+        <button type="button" onClick={() => setSheet(true)} className="mx-4 mt-3 flex w-[calc(100%-2rem)] items-center justify-between rounded-2xl bg-white px-4 py-4 text-[14px]">
+          <span className="text-gray-500">{m.method}</span>
+          <span className="flex items-center gap-2 font-medium text-[#171A17]">
+            <ChannelIcon channel={channel} />
+            {m.channels[channel]}
+            <ChevronRight className="h-4 w-4 text-gray-400" aria-hidden="true" />
+          </span>
+        </button>
+      ) : null}
+      {info.deadline ? <p className="mt-4 text-center text-[12px] text-gray-500">{fill(m.payWithin, { time: info.deadline })}</p> : null}
+      {error ? <p className="mx-4 mt-3 text-center text-[13px] text-[#B4541A]" role="alert">{error}</p> : null}
+      <BottomBar>
+        <button
+          type="button"
+          onClick={pay}
+          disabled={busy || !channel}
+          className="flex h-[52px] w-full items-center justify-center gap-2 rounded-full text-[16px] font-semibold text-white disabled:opacity-60"
+          style={{ background: OLIVE }}
+        >
+          {busy ? <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true" /> : null}
+          {payText}
+        </button>
+        <p className="mt-2 text-center text-[11px] text-gray-500">{m.payee}</p>
+      </BottomBar>
+
+      {sheet ? (
+        <div className="fixed inset-0 z-50 flex items-end bg-black/40" onClick={() => setSheet(false)} role="presentation">
+          <div className="w-full rounded-t-[24px] bg-white px-4 pb-[max(20px,env(safe-area-inset-bottom))] pt-2" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={m.method}>
+            <span className="mx-auto mb-3 block h-1 w-10 rounded-full bg-gray-300" aria-hidden="true" />
+            <p className="pb-2 text-[17px] font-semibold text-[#171A17]">{m.method}</p>
+            {info.channels.map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => { setChannel(c); setSheet(false); setError('') }}
+                className="flex w-full items-center gap-3 border-t border-[#EEECE7] py-3.5 text-left text-[15px] text-[#171A17]"
+              >
+                <ChannelIcon channel={c} />
+                <span className="flex-1">{m.channels[c]}</span>
+                <span
+                  aria-hidden="true"
+                  className="flex h-[22px] w-[22px] items-center justify-center rounded-full"
+                  style={c === channel ? { background: OLIVE } : { border: '1.5px solid #C9CCC4' }}
+                >
+                  {c === channel ? <Check className="h-3.5 w-3.5 text-white" strokeWidth={3} /> : null}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
+    </Shell>
+  )
+}
+
+function Shell({ lang, children }) {
+  return (
+    <main lang={lang} className="min-h-[100svh] bg-[#F4F3EF] pb-40">
+      <div className="mx-auto max-w-md">
+        <p className="pt-6 text-center font-serif text-[22px] text-[#4C5A38]">EasyGoSpa</p>
+        {children}
+      </div>
+    </main>
+  )
+}
+
+function BottomBar({ children }) {
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-40 bg-gradient-to-t from-[#F4F3EF] via-[#F4F3EF] to-transparent px-4 pb-[max(16px,env(safe-area-inset-bottom))] pt-6">
+      <div className="mx-auto max-w-md">{children}</div>
+    </div>
+  )
+}
+
