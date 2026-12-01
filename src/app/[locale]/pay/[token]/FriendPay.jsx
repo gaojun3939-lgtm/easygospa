@@ -43,6 +43,7 @@ const MANILA_HM = (iso) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ma
 export default function FriendPay({ token, lang, m, initialState, info, returned }) {
   const first =
     initialState === 'error' ? 'error'
+      : initialState === 'refunding' ? 'refunding'
       : initialState === 'open' ? (returned ? 'confirming' : 'open')
         : initialState === 'paid' && returned ? 'success'
           : returned ? 'confirming' // 付完回来单子却不能付了：先问 status，钱到了就是 ⑮
@@ -218,6 +219,9 @@ export default function FriendPay({ token, lang, m, initialState, info, returned
           <p className="eg-n mt-1 text-[28px] font-bold tracking-tight text-[#171A17]">{info?.amountText}</p>
           <img src={qr.src} alt="QR" width={220} height={220} className="mt-3 h-[220px] w-[220px]" />
           <a href={qr.src} download="easygospa-qr.png" className="mt-3 inline-flex h-10 items-center rounded-full bg-[#EFEEE9] px-5 text-[14px] font-semibold text-[#171A17]">{m.saveQr}</a>
+          {info?.channels?.length > 1 ? (
+            <button type="button" onClick={() => { setQr(null); setPhase('open'); setSheet(true) }} className="mt-3 text-[13px] font-medium text-[#4C5A38]">{m.switch}</button>
+          ) : null}
           {testUrl ? <a href={testUrl} className="mt-3 text-[12px] text-gray-400 underline">TEST · simulate payment</a> : null}
         </div>
         <div className="mx-4 mt-3 rounded-2xl bg-white px-5 py-4">
@@ -265,7 +269,8 @@ export default function FriendPay({ token, lang, m, initialState, info, returned
           </span>
         </button>
       ) : null}
-      {info.deadline ? <p className="mt-4 text-center text-[12px] text-gray-500">{fill(m.payWithin, { time: info.deadline })}</p> : null}
+      {info.channels.length ? null : <p className="mx-4 mt-4 rounded-2xl bg-white px-4 py-4 text-center text-[14px] text-gray-500" role="status">{m.noChannel}</p>}
+      {info.deadline && info.channels.length ? <p className="mt-4 text-center text-[12px] text-gray-500">{fill(m.payWithin, { time: info.deadline })}</p> : null}
       {error ? <p className="mx-4 mt-3 text-center text-[13px] text-[#B4541A]" role="alert">{error}</p> : null}
       <BottomBar>
         <button

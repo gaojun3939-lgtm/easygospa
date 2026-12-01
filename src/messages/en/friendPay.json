@@ -46,5 +46,6 @@
   "reload": "Try again",
   "refresh": "Refresh",
   "orderVoid": "This booking is no longer active",
-  "refundNote": "Your payment will be refunded to the same account"
+  "refundNote": "Your payment will be refunded to the same account",
+  "noChannel": "Online payment isn't available right now"
 }

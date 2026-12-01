@@ -46,5 +46,6 @@
   "reload": "Thử lại",
   "refresh": "Làm mới",
   "orderVoid": "Đơn đã hết hiệu lực",
-  "refundNote": "Số tiền đã trả sẽ được hoàn về tài khoản đã dùng"
+  "refundNote": "Số tiền đã trả sẽ được hoàn về tài khoản đã dùng",
+  "noChannel": "Hiện chưa thể thanh toán trực tuyến"
 }

@@ -82,7 +82,12 @@ async function load(locale, token) {
   const minutesOf = (count) => minutes.replace('{count}', String(count))
   const res = await view(token)
   const v = res.json || {}
-  const state = !res.ok && !v.state ? 'error' : String(v.state || 'void')
+  let state = !res.ok && !v.state ? 'error' : String(v.state || 'void')
+  // ⑮ 朋友晚付了、没回到这页，过后再点开（不带 ?r=1）：单子已不能付时悄悄问一次 status，钱到了就出「订单已失效 · 已付的钱原路退回」
+  if (['expired', 'cancelled', 'void'].includes(state) && FRIEND_TOKEN.test(token)) {
+    const st = (await callFriendPay({ action: 'status', token })).json || {}
+    if (st.payment === 'paid' && st.state !== 'paid') state = 'refunding'
+  }
   return { lang, m, state, info: state === 'open' ? display(v, m, all.serviceNames || {}, minutesOf, lang) : null }
 }
 

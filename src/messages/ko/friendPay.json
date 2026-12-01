@@ -37,7 +37,7 @@
     "여기로 돌아오면 자동으로 완료 표시"
   ],
   "success": "결제 완료",
-  "paid": "결제 완료",
+  "paid": "이미 결제됨",
   "cancelled": "예약 취소됨",
   "invalid": "만료된 링크예요",
   "download": "EasyGoSpa 다운로드",
@@ -46,5 +46,6 @@
   "reload": "다시 시도",
   "refresh": "새로고침",
   "orderVoid": "예약이 만료되었어요",
-  "refundNote": "결제하신 금액은 같은 결제 수단으로 환불돼요"
+  "refundNote": "결제하신 금액은 같은 결제 수단으로 환불돼요",
+  "noChannel": "지금은 온라인 결제를 할 수 없어요"
 }

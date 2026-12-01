@@ -46,5 +46,6 @@
   "reload": "重试",
   "refresh": "刷新",
   "orderVoid": "订单已失效",
-  "refundNote": "已付的钱原路退回"
+  "refundNote": "已付的钱原路退回",
+  "noChannel": "暂时无法在线付款"
 }
