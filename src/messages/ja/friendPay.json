@@ -47,6 +47,6 @@
   "refresh": "更新",
   "orderVoid": "この予約は無効になりました",
   "refundNote": "お支払い分は同じ支払い方法に返金されます",
-  "cancelRefundNote": "返金は元の支払い方法に戻ります",
+  "cancelRefundNote": "返金は元のお支払い方法に戻ります",
   "noChannel": "現在オンライン決済はご利用いただけません"
 }
