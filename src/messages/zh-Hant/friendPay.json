@@ -47,5 +47,6 @@
   "refresh": "重新整理",
   "orderVoid": "訂單已失效",
   "refundNote": "已付的錢原路退回",
+  "cancelRefundNote": "退款原路退回",
   "noChannel": "暫時無法線上付款"
 }

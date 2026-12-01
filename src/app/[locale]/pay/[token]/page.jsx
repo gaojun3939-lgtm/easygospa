@@ -81,7 +81,7 @@ async function load(locale, token) {
   const v = res.json || {}
   let state = !res.ok && !v.state ? 'error' : String(v.state || 'void')
   // ⑮ 朋友晚付了、没回到这页，过后再点开（不带 ?r=1）：单子已不能付时悄悄问一次 status，钱到了就出「订单已失效 · 已付的钱原路退回」；
-  //   单子是被取消的（朋友付完客人又取消）出「订单已取消 · 已付的钱原路退回」
+  //   单子是被取消的（朋友付完客人又取消）出「订单已取消 · 退款原路退回」（可能扣了取消费，不说全额）
   if (['expired', 'cancelled', 'void'].includes(state) && FRIEND_TOKEN.test(token)) {
     const st = await status(token)
     if (st.payment === 'paid' && st.state !== 'paid') state = (st.state || state) === 'cancelled' ? 'cancelledRefund' : 'refunding'

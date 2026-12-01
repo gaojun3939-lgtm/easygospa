@@ -47,5 +47,6 @@
   "refresh": "새로고침",
   "orderVoid": "예약이 만료되었어요",
   "refundNote": "결제하신 금액은 같은 결제 수단으로 환불돼요",
+  "cancelRefundNote": "환불 금액은 원래 결제 수단으로 돌아가요",
   "noChannel": "지금은 온라인 결제를 할 수 없어요"
 }
