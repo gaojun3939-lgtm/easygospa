@@ -15,6 +15,8 @@ import FriendPay from './FriendPay'
 export const dynamic = 'force-dynamic'
 
 const view = cache(async (token) => (FRIEND_TOKEN.test(token) ? callFriendPay({ action: 'view', token }) : { ok: true, json: { state: 'void' } }))
+// 分享卡片和页面各要一次，同一次打开只真问一次
+const status = cache(async (token) => (await callFriendPay({ action: 'status', token })).json || {})
 
 async function langOf(locale) {
   if (locale !== routing.defaultLocale) return locale
@@ -85,7 +87,7 @@ async function load(locale, token) {
   let state = !res.ok && !v.state ? 'error' : String(v.state || 'void')
   // ⑮ 朋友晚付了、没回到这页，过后再点开（不带 ?r=1）：单子已不能付时悄悄问一次 status，钱到了就出「订单已失效 · 已付的钱原路退回」
   if (['expired', 'cancelled', 'void'].includes(state) && FRIEND_TOKEN.test(token)) {
-    const st = (await callFriendPay({ action: 'status', token })).json || {}
+    const st = await status(token)
     if (st.payment === 'paid' && st.state !== 'paid') state = 'refunding'
   }
   return { lang, m, state, info: state === 'open' ? display(v, m, all.serviceNames || {}, minutesOf, lang) : null }
