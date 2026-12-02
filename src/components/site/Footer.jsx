@@ -1,9 +1,10 @@
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { Facebook, Globe, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import BrandMark from '@/components/BrandMark'
 import { CONTACT_EMAIL, COMPANY_PHONE, FACEBOOK_URL, INSTAGRAM_URL, whatsappLink } from '@/lib/contactConfig'
 import { APP_STORE_URL, isOnAppStore, isOnGooglePlay, playStoreUrl } from '@/lib/appStores.mjs'
+import { phDistricts } from './phDistricts.mjs'
 import { niceName } from './serviceText'
 
 // 页脚（2026-11-10 换回建站模版 serinity 的黑底四列：品牌 / 项目 / 联系 / 第四列）。
@@ -19,6 +20,7 @@ const linkCls = 'text-gray-300 hover:text-[#C9D4B4] transition-colors duration-3
 const iconCls = 'w-5 h-5 text-[#9DAE82] mt-0.5 flex-shrink-0'
 
 export default async function Footer() {
+  const locale = await getLocale()
   const t = await getTranslations('footer')
   const tn = await getTranslations('serviceNames')
   const tb = await getTranslations('referral.badges')
@@ -88,6 +90,14 @@ export default async function Footer() {
             </a>
           </div>
         </div>
+
+        {/* 2026-12-02 老板定(窗口 8 转「加，交窗口 5」):17 个城区,链到菲律宾本地站同语言的城区页,普通链接,不加 nofollow */}
+        <nav aria-label={t('homeService')} className="eg-footer-areas mt-12 pt-8 border-t border-gray-800 text-center md:text-left">
+          <h2 className="font-serif text-lg mb-4 text-[#C9D4B4]">{t('homeService')}</h2>
+          <ul className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-sm">
+            {phDistricts(locale).map((d) => <li key={d.slug}><a href={d.href} className={linkCls}>{d.name}</a></li>)}
+          </ul>
+        </nav>
 
         <div className="eg-footer-bottom mt-12 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center md:items-end gap-6 text-center md:text-left">
           <p className="text-sm text-gray-400 leading-relaxed">

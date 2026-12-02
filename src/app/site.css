@@ -231,6 +231,10 @@ h1.font-serif, h2.font-serif, h3.font-serif, h4.font-serif, .font-serif.font-bol
   .eg-footer-grid address { align-items: flex-start !important; gap: 10px; }
   .eg-footer-grid address > * { margin: 0 !important; }
   .eg-footer-grid .flex-wrap { justify-content: flex-start !important; }
+  .eg-footer-areas { margin-top: 26px !important; padding-top: 20px !important; text-align: left !important; }
+  .eg-footer-areas h2 { margin-bottom: 10px !important; font-size: 16px !important; }
+  .eg-footer-areas ul { justify-content: flex-start !important; gap: 0 16px !important; }
+  .eg-footer-areas ul > li { padding: 3px 0; font-size: 13px; }
   .eg-footer-bottom { margin-top: 26px !important; padding-top: 20px !important; align-items: flex-start !important; text-align: left !important; }
   .eg-footer-bottom p { font-size: 12px; }
   .eg-footer-bottom nav { justify-content: flex-start !important; }
