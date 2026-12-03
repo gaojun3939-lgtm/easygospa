@@ -24,5 +24,19 @@
     "eta": "Biết khi nào kỹ thuật viên đến",
     "allDay": "Đặt lịch 24/7"
   },
-  "openApp": "Mở {brand}"
+  "openApp": "Mở {brand}",
+  "therapist": {
+    "pill": "Lời mời",
+    "friend": "Một người bạn mời bạn",
+    "title": "trở thành kỹ thuật viên {brand}",
+    "shareTitle": "Một người bạn mời bạn trở thành kỹ thuật viên {brand}",
+    "description": "Tải ứng dụng, đăng ký, qua bước xác minh danh tính là có thể nhận đơn.",
+    "codeNote": "tự động áp dụng sau khi tải và đăng ký",
+    "points": {
+      "ownTime": "Tự sắp xếp thời gian",
+      "travelFee": "Nhận trọn phí di chuyển",
+      "nightFee": "Nhận trọn phụ phí ban đêm",
+      "free": "Đăng ký miễn phí"
+    }
+  }
 }

@@ -43,6 +43,8 @@ const nextConfig: NextConfig = {
       { source: "/attribution-check", destination: "/", permanent: true },
       // 2026-11-03 老板「为什么推荐的是 404」:推荐链接不带码时回首页;带码的 /r/<码> 不受影响。
       { source: "/r", destination: "/", permanent: false },
+      // 2026-12-03 技师邀请页 /join/<码>，不带码的同样回首页
+      { source: "/join", destination: "/", permanent: false },
     ];
   },
   async headers() {

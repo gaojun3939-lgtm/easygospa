@@ -10,7 +10,7 @@ export default function LoadingScreen() {
   const pathname = usePathname();
   // 推荐页不出全站加载画面：客人从聊天点进来要马上看到按钮（2026-11-03）
   // 找朋友付付款页（/pay/<链接号>）也不出：朋友点开要马上看到付多少（2026-12-01）
-  if (pathname === "/" || pathname?.startsWith("/r/") || isFriendPayPath(pathname)) return null;
+  if (pathname === "/" || pathname?.startsWith("/r/") || pathname?.startsWith("/join/") || isFriendPayPath(pathname)) return null;
   return <LoadingOverlay />;
 }
 

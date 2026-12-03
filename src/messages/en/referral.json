@@ -24,5 +24,19 @@
     "eta": "See when your therapist will arrive",
     "allDay": "Book any time, 24/7"
   },
-  "openApp": "Open {brand}"
+  "openApp": "Open {brand}",
+  "therapist": {
+    "pill": "Invitation",
+    "friend": "A friend invited you",
+    "title": "to become an {brand} therapist",
+    "shareTitle": "A friend invited you to become an {brand} therapist",
+    "description": "Sign up in the app, pass ID verification and start taking bookings.",
+    "codeNote": "applied automatically when you sign up",
+    "points": {
+      "ownTime": "Set your own hours",
+      "travelFee": "Keep all travel fees",
+      "nightFee": "Keep all night fees",
+      "free": "Free to sign up"
+    }
+  }
 }

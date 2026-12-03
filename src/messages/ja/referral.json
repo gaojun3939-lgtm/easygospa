@@ -24,5 +24,19 @@
     "eta": "到着時間がいつでもわかる",
     "allDay": "24時間いつでも予約"
   },
-  "openApp": "{brand}を開く"
+  "openApp": "{brand}を開く",
+  "therapist": {
+    "pill": "ご招待",
+    "friend": "お友だちからの​ご招待",
+    "title": "{brand}で​セラピストに",
+    "shareTitle": "お友だちから{brand}セラピストへのご招待が届きました",
+    "description": "アプリをダウンロードして登録。本人確認の審査を通過すると、予約を受けられます。",
+    "codeNote": "ダウンロード・登録後に自動で適用",
+    "points": {
+      "ownTime": "働く時間は自分で決められる",
+      "travelFee": "交通費は全額あなたの収入",
+      "nightFee": "深夜料金は全額あなたの収入",
+      "free": "登録無料"
+    }
+  }
 }

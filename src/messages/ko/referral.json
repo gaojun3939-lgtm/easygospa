@@ -24,5 +24,19 @@
     "eta": "도착 시간을 언제든 확인",
     "allDay": "24시간 언제든 예약"
   },
-  "openApp": "{brand} 열기"
+  "openApp": "{brand} 열기",
+  "therapist": {
+    "pill": "초대",
+    "friend": "친구가 초대했어요",
+    "title": "{brand} 테라피스트가 되어 보세요",
+    "shareTitle": "친구가 {brand} 테라피스트로 초대했어요",
+    "description": "앱을 다운로드해 가입하고 본인 인증 심사를 통과하면 예약을 받을 수 있습니다.",
+    "codeNote": "다운로드하고 가입하면 자동 적용",
+    "points": {
+      "ownTime": "일하는 시간은 자유롭게",
+      "travelFee": "교통비는 전액 내 수입",
+      "nightFee": "심야 요금은 전액 내 수입",
+      "free": "무료 가입"
+    }
+  }
 }

@@ -24,5 +24,19 @@
     "eta": "隨時知道技師多久到",
     "allDay": "24 小時都能約"
   },
-  "openApp": "開啟 {brand}"
+  "openApp": "開啟 {brand}",
+  "therapist": {
+    "pill": "邀請",
+    "friend": "您的朋友邀請您",
+    "title": "成為 {brand} 技師",
+    "shareTitle": "您的朋友邀請您成為 {brand} 技師",
+    "description": "下載 App 註冊，通過實名審核就能接單。",
+    "codeNote": "下載註冊後自動生效",
+    "points": {
+      "ownTime": "時間自己安排",
+      "travelFee": "車資全歸您",
+      "nightFee": "夜間費全歸您",
+      "free": "免費註冊"
+    }
+  }
 }

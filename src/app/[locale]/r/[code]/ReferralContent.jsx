@@ -18,12 +18,21 @@ import { AppleLogo, PlayLogo } from "@/components/site/StoreLogos";
 import { logOwnEvent } from "@/lib/metaPixelTrack";
 
 const BRAND = "EasyGoSpa";
-const POINTS = [
-  { key: "verified", icon: ShieldCheck },
-  { key: "home", icon: Home },
-  { key: "eta", icon: Navigation },
-  { key: "allDay", icon: Clock },
-];
+// 两种邀请共用这一份（2026-12-03 老板「一次做完」）：/r/<码> 邀请客人；/join/<码> 邀请技师，只换字，图片和小图标照效果图不动
+const POINTS = {
+  customer: [
+    { key: "points.verified", icon: ShieldCheck },
+    { key: "points.home", icon: Home },
+    { key: "points.eta", icon: Navigation },
+    { key: "points.allDay", icon: Clock },
+  ],
+  therapist: [
+    { key: "therapist.points.ownTime", icon: ShieldCheck },
+    { key: "therapist.points.travelFee", icon: Home },
+    { key: "therapist.points.nightFee", icon: Navigation },
+    { key: "therapist.points.free", icon: Clock },
+  ],
+};
 
 // 新写法写不进剪贴板时的老办法，再失败就算了
 const copyByCommand = (text) => {
@@ -70,8 +79,9 @@ function StoreBadge({ live, href, onClick, logo, small, smallSoon, big }) {
   );
 }
 
-export function ReferralContent({ code, iosFromServer, androidFromServer, onAppStore, onGooglePlay, playUrl, appStoreUrl, link, openAppUrl }) {
+export function ReferralContent({ kind = "customer", code, iosFromServer, androidFromServer, onAppStore, onGooglePlay, playUrl, appStoreUrl, link, openAppUrl }) {
   const t = useTranslations("referral");
+  const own = kind === "therapist" ? "therapist." : "";
   const [ios, setIos] = useState(iosFromServer);
   const viewed = useRef(false);
 
@@ -114,19 +124,20 @@ export function ReferralContent({ code, iosFromServer, androidFromServer, onAppS
     <div className="max-w-xl">
       <span className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm tracking-wide backdrop-blur-sm">
         <BrandMark size={28} tone="light" />
-        {t("pill")}
+        {t(`${own}pill`)}
       </span>
-      <h1 className="font-serif font-normal text-[34px] sm:text-[40px] md:text-[54px] xl:text-[62px] leading-[1.12] mt-5 mb-4">
-        {t("friend")}
+      {/* 技师那句长一点：电脑上字小一号，词不从中间断开（日文在可以断的地方放了看不见的断点） */}
+      <h1 className={`font-serif font-normal text-[34px] sm:text-[40px] md:text-[54px] leading-[1.12] mt-5 mb-4 ${kind === "therapist" ? "text-balance break-keep [overflow-wrap:anywhere]" : "xl:text-[62px]"}`}>
+        {t(`${own}friend`)}
         <br />
-        {t("title", { brand: BRAND })}
+        {t(`${own}title`, { brand: BRAND })}
       </h1>
-      <p className="text-[15.5px] md:text-lg leading-relaxed text-white/85">{canGetApp ? t("descriptionGetApp") : t("description")}</p>
+      <p className="text-[15.5px] md:text-lg leading-relaxed text-white/85">{kind === "therapist" ? t("therapist.description") : canGetApp ? t("descriptionGetApp") : t("description")}</p>
       {code ? (
         <p className="mt-6 inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl bg-[#F7F4EE]/95 px-4 py-3 text-[#171A17]">
           <span className="text-sm">{t("code")}</span>
           <b className="font-mono text-xl tracking-[0.12em] text-[#3F4A33]">{code}</b>
-          <span className="text-sm text-[#55633F]">{t("codeNote")}</span>
+          <span className="text-sm text-[#55633F]">{t(`${own}codeNote`)}</span>
         </p>
       ) : null}
       <div className="mt-6 mb-8 flex flex-wrap gap-3">
@@ -138,12 +149,12 @@ export function ReferralContent({ code, iosFromServer, androidFromServer, onAppS
         )}
       </div>
       <ul className="grid gap-3 sm:grid-cols-2 sm:gap-x-6">
-        {POINTS.map(({ key, icon: Icon }) => (
+        {POINTS[kind].map(({ key, icon: Icon }) => (
           <li key={key} className="flex items-center gap-3 text-[15px] text-white/90">
             <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-white/10">
               <Icon className="h-[19px] w-[19px] text-[#E9DFC3]" strokeWidth={1.8} aria-hidden="true" />
             </span>
-            {t(`points.${key}`)}
+            {t(key)}
           </li>
         ))}
       </ul>

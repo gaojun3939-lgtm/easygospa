@@ -3,7 +3,7 @@
     "details": [
       {
         "appIDs": ["DA2MP9PG4Z.com.easygospa.app"],
-        "components": [{ "/": "/r/*" }]
+        "components": [{ "/": "/r/*" }, { "/": "/join/*" }]
       }
     ]
   }
