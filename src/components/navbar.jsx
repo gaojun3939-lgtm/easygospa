@@ -11,6 +11,9 @@ import { isInvitePath } from "@/lib/invite.mjs";
 // 顶上菜单（2026-11-10 换回建站模版 serinity 的样子：压在大图上是透明白字，往下滑变成米色毛玻璃）。
 // 比模版多三样：语言（七种，跟 App 一样）、我的订单、下载 App。
 // 页面顶上有深色大图的（首页、各内页的头图），放一个 [data-nav-over-dark] 标记，菜单在最上面时才透明；别的页面一直是实底。
+// 2026-12-03 第一次打开先闪浅色底再变透明（白字压浅底看不清）：标记要等页面跑起来才读得到，所以第一眼按网址猜——
+//   没有深色大图的只有下面这几页，别的都有；跑起来后以标记为准。加新页面顶上没有深色大图的，写进这里。
+const LIGHT_TOP = /^\/(welcome|track)(\/|$)/;
 
 // 全球站预留的 6 个地方（老板 2026-11-03 战略规划）。现在只开了菲律宾，他定先不显示其它地方，开第二个国家时改成 true
 const SHOW_REGION_MENU = false;
@@ -43,7 +46,7 @@ const openBooking = () => window.dispatchEvent(new CustomEvent("open-booking-mod
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = React.useState(false);
-  const [overDark, setOverDark] = React.useState(false);
+  const [marked, setMarked] = React.useState({ path: null, dark: false });
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const [isLangOpen, setIsLangOpen] = React.useState(false);
   // 11-15 菜单打开时让手机底部那一排（TabBar）收起来，不跟整屏菜单叠在一起
@@ -82,10 +85,11 @@ export default function Navbar() {
 
   // 换页后重新看这一页顶上是不是深色大图
   React.useEffect(() => {
-    setOverDark(Boolean(document.querySelector("[data-nav-over-dark]")));
+    setMarked({ path: pathname, dark: Boolean(document.querySelector("[data-nav-over-dark]")) });
     setIsMenuOpen(false);
   }, [pathname]);
 
+  const overDark = marked.path === pathname ? marked.dark : !LIGHT_TOP.test(pathname);
   const solid = isScrolled || isMenuOpen || !overDark;
   const isActive = (url) => pathname === url;
   const linkColor = (url) => (isActive(url) ? (solid ? "text-[#55633F]" : "text-[#DDE6CC]") : solid ? "text-[#0F0F0F]" : "text-white text-shadow-dark");
@@ -100,7 +104,7 @@ export default function Navbar() {
         className={`flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition-colors duration-300 ${inSheet || solid ? "text-[#0F0F0F] hover:bg-[#64734F]/10" : "text-white text-shadow-dark hover:bg-white/10"}`}
       >
         <Globe className="w-4 h-4" aria-hidden="true" />
-        <span>{inSheet ? current.label : current.short}</span>
+        <span translate="no">{inSheet ? current.label : current.short}</span>
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
       {isLangOpen ? (
@@ -130,7 +134,7 @@ export default function Navbar() {
               onClick={() => setIsLangOpen(false)}
               className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-[15px] ${lang.code === locale ? "bg-[#64734F]/10 text-[#55633F] font-medium" : "text-[#0F0F0F] hover:bg-[#F8F2EC]"}`}
             >
-              <span>{lang.label}</span>
+              <span translate="no">{lang.label}</span>
               {lang.code === locale ? <Check className="w-4 h-4" aria-hidden="true" /> : null}
             </Link>
           ))}
