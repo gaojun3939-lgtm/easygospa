@@ -48,5 +48,8 @@
   "orderVoid": "This booking is no longer active",
   "refundNote": "Your payment will be refunded to the same account",
   "cancelRefundNote": "Refund goes back to the original payment method",
-  "noChannel": "Online payment isn't available right now"
+  "noChannel": "Online payment isn't available right now",
+  "addon": "Extension",
+  "addonDone": "Extension added",
+  "addonCancelled": "Extension cancelled"
 }

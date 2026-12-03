@@ -48,5 +48,8 @@
   "orderVoid": "订单已失效",
   "refundNote": "已付的钱原路退回",
   "cancelRefundNote": "退款原路退回",
-  "noChannel": "暂时无法在线付款"
+  "noChannel": "暂时无法在线付款",
+  "addon": "加钟",
+  "addonDone": "加钟已加上",
+  "addonCancelled": "加钟已取消"
 }

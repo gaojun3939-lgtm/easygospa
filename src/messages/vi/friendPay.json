@@ -48,5 +48,8 @@
   "orderVoid": "Đơn đã hết hiệu lực",
   "refundNote": "Số tiền đã trả sẽ được hoàn về tài khoản đã dùng",
   "cancelRefundNote": "Khoản hoàn tiền sẽ về tài khoản đã dùng",
-  "noChannel": "Hiện chưa thể thanh toán trực tuyến"
+  "noChannel": "Hiện chưa thể thanh toán trực tuyến",
+  "addon": "Thêm giờ",
+  "addonDone": "Đã thêm giờ",
+  "addonCancelled": "Đã hủy thêm giờ"
 }

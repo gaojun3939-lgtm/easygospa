@@ -51,10 +51,12 @@ function whenText(iso, m, lang) {
 function display(v, m, names, minutesOf, lang) {
   // 立即上门：上门时间早于付款截止的一定是立即上门（约时间的一定晚于），一律写「尽快上门」。
   //   迁移 355 之前 view 对立即上门回的是下单那一刻，真机写成了「今天 14:02」（窗口 3 12-01：后端改回 null，官网也兜底）
+  // 付的是加钟（迁移 363，老板 12-03「加钟支持线上付」）：人已经在做，不写「上门」那行；项目写「加钟 · 深层按摩 · +60 分钟」
+  const addon = v.addon === true
   const asap = !v.scheduledAt || (typeof v.expiresAt === 'string' && Date.parse(v.scheduledAt) <= Date.parse(v.expiresAt))
   const items = Array.isArray(v.items) ? v.items : []
   const lines = (items.length ? items : [{ serviceId: v.serviceKey, serviceName: v.serviceName, durationMinutes: v.durationMinutes }])
-    .map((it) => [serviceLabel(it.serviceId ?? it.serviceKey, it.serviceName, names), it.durationMinutes ? minutesOf(it.durationMinutes) : ''].filter(Boolean).join(' · '))
+    .map((it) => [addon ? m.addon : '', serviceLabel(it.serviceId ?? it.serviceKey, it.serviceName, names), it.durationMinutes ? `${addon ? '+' : ''}${minutesOf(it.durationMinutes)}` : ''].filter(Boolean).join(' · '))
     .filter(Boolean)
   const open = new Set(Array.isArray(v.channels) ? v.channels : [])
   return {
@@ -63,7 +65,7 @@ function display(v, m, names, minutesOf, lang) {
     amountText: peso(v.amount),
     lines,
     therapist: String(v.therapist || '').trim(),
-    when: whenText(asap ? null : v.scheduledAt, m, lang),
+    when: addon ? '' : whenText(asap ? null : v.scheduledAt, m, lang),
     area: String(v.area || '').trim(),
     expiresAt: typeof v.expiresAt === 'string' ? v.expiresAt : null,
     channels: CHANNEL_ORDER.filter((c) => open.has(c)),
@@ -80,13 +82,15 @@ async function load(locale, token) {
   const res = await view(token)
   const v = res.json || {}
   let state = !res.ok && !v.state ? 'error' : String(v.state || 'void')
+  let addon = v.addon === true
   // ⑮ 朋友晚付了、没回到这页，过后再点开（不带 ?r=1）：单子已不能付时悄悄问一次 status，钱到了就出「订单已失效 · 已付的钱原路退回」；
   //   单子是被取消的（朋友付完客人又取消）出「订单已取消 · 退款原路退回」（可能扣了取消费，不说全额）
   if (['expired', 'cancelled', 'void'].includes(state) && FRIEND_TOKEN.test(token)) {
     const st = await status(token)
+    addon = addon || st.addon === true
     if (st.payment === 'paid' && st.state !== 'paid') state = (st.state || state) === 'cancelled' ? 'cancelledRefund' : 'refunding'
   }
-  return { lang, m, state, info: state === 'open' ? display(v, m, all.serviceNames || {}, minutesOf, lang) : null }
+  return { lang, m, state, addon, info: state === 'open' ? display(v, m, all.serviceNames || {}, minutesOf, lang) : null }
 }
 
 export async function generateMetadata({ params }) {
@@ -107,7 +111,7 @@ export async function generateMetadata({ params }) {
 export default async function FriendPayPage({ params, searchParams }) {
   const { locale, token } = await params
   setRequestLocale(locale)
-  const { lang, m, state, info } = await load(locale, token)
+  const { lang, m, state, addon, info } = await load(locale, token)
   const returned = (await searchParams)?.r === '1'
-  return <FriendPay token={token} lang={lang} m={m} initialState={state} info={info} returned={returned} />
+  return <FriendPay token={token} lang={lang} m={m} initialState={state} info={info} addon={addon} returned={returned} />
 }

@@ -11,6 +11,7 @@ import { callFriendPay } from '@/lib/friendPay.mjs'
 // ⑮ 钱付了、单子却先作废了（status：payment = paid 但 state 不是 paid）→「订单已失效 · 已付的钱原路退回」，不能出「链接已失效」。
 //   其中单子是被取消的（state = cancelled，比如朋友付完客人又取消）→「订单已取消 · 退款原路退回」（窗口 3 12-01 定）：
 //   技师出发后才取消的会扣取消费、退的不是全额，所以不写「已付的钱」；⑮ 那种是整笔自动退，照旧写「已付的钱原路退回」。
+// 付的是加钟（addon，迁移 363）：付完多写「加钟已加上」；没加成的写「加钟已取消」——客人那张单还在做，不能写成订单取消 / 失效。
 // 测试号的单（test）点支付后去 PayMongo 的测试付款页。
 // 话少、照大厂（老板 12-01「文字要大厂风格，不要啰里八嗦」）：不写解释段落、手续费、订单号、后台备注。
 // 链接号不打日志、不进统计。
@@ -56,7 +57,7 @@ function useSecondsLeft(iso) {
   return left
 }
 
-export default function FriendPay({ token, lang, m, initialState, info, returned }) {
+export default function FriendPay({ token, lang, m, initialState, info, addon: firstAddon, returned }) {
   const first =
     initialState === 'error' ? 'error'
       : initialState === 'refunding' ? 'refunding'
@@ -66,6 +67,7 @@ export default function FriendPay({ token, lang, m, initialState, info, returned
           : returned ? 'confirming' // 付完回来单子却不能付了：先问 status，钱到了就是 ⑮
             : stateToPhase(initialState)
   const [phase, setPhase] = useState(first)
+  const [addon, setAddon] = useState(firstAddon === true)
   const [channel, setChannel] = useState(() => (info?.channels?.includes('gcash') ? 'gcash' : info?.channels?.[0] || ''))
   const [sheet, setSheet] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -114,6 +116,7 @@ export default function FriendPay({ token, lang, m, initialState, info, returned
       const res = await callFriendPay({ action: 'status', token })
       if (stopped) return
       const { state, payment } = res.json || {}
+      if (res.json?.addon === true) setAddon(true)
       if (state === 'paid') { setPhase('success'); dropReturnFlag(); return }
       if (payment === 'paid') { setPhase(state === 'cancelled' ? 'cancelledRefund' : 'refunding'); dropReturnFlag(); return } // ⑮
       if (state && state !== 'open' && payment !== 'pending') { setPhase(stateToPhase(state)); dropReturnFlag(); return }
@@ -180,7 +183,7 @@ export default function FriendPay({ token, lang, m, initialState, info, returned
 
   if (phase === 'success') {
     return (
-      <Result tone="ok" icon={<Check className="h-8 w-8" strokeWidth={2.4} />} title={m.success} sub={info?.amountText}>
+      <Result tone="ok" icon={<Check className="h-8 w-8" strokeWidth={2.4} />} title={m.success} sub={[info?.amountText, addon ? m.addonDone : ''].filter(Boolean).join(' · ')}>
         <BottomBar>
           <a href="/app?from=friendpay" className="flex h-[52px] w-full items-center justify-center rounded-full bg-[#EFEEE9] text-[16px] font-semibold text-[#171A17]">{m.download}</a>
         </BottomBar>
@@ -188,10 +191,10 @@ export default function FriendPay({ token, lang, m, initialState, info, returned
     )
   }
   if (phase === 'paid') return <Result tone="grey" icon={<Check className="h-8 w-8" strokeWidth={2.4} />} title={m.paid} />
-  if (phase === 'cancelled') return <Result tone="grey" icon={<X className="h-8 w-8" strokeWidth={2.2} />} title={m.cancelled} />
+  if (phase === 'cancelled') return <Result tone="grey" icon={<X className="h-8 w-8" strokeWidth={2.2} />} title={addon ? m.addonCancelled : m.cancelled} />
   if (phase === 'invalid') return <Result tone="grey" icon={<Bang />} title={m.invalid} />
-  if (phase === 'cancelledRefund') return <Result tone="grey" icon={<X className="h-8 w-8" strokeWidth={2.2} />} title={m.cancelled} sub={m.cancelRefundNote} />
-  if (phase === 'refunding') return <Result tone="grey" icon={<Bang />} title={m.orderVoid} sub={m.refundNote} />
+  if (phase === 'cancelledRefund') return <Result tone="grey" icon={<X className="h-8 w-8" strokeWidth={2.2} />} title={addon ? m.addonCancelled : m.cancelled} sub={m.cancelRefundNote} />
+  if (phase === 'refunding') return <Result tone="grey" icon={<Bang />} title={addon ? m.addonCancelled : m.orderVoid} sub={m.refundNote} />
   if (phase === 'error') {
     return (
       <Result tone="grey" icon={<Bang />} title={m.errNet}>
