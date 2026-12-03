@@ -1,12 +1,43 @@
 {
-  "pill": "Lời mời",
-  "friend": "Một người bạn mời bạn",
-  "title": "trải nghiệm {brand}",
-  "shareTitle": "Một người bạn mời bạn trải nghiệm {brand}",
-  "description": "Đặt kỹ thuật viên có chứng chỉ, đã xác minh danh tính đến massage tại nhà riêng, căn hộ hoặc khách sạn của bạn.",
-  "descriptionGetApp": "Tải ứng dụng và đặt kỹ thuật viên có chứng chỉ, đã xác minh danh tính đến nhà riêng, căn hộ hoặc khách sạn của bạn. Lời mời của bạn được lưu tự động.",
-  "code": "Mã mời",
-  "codeNote": "tự động áp dụng sau khi tải, không cần nhập",
+  "customer": {
+    "friend": "Một người bạn mời bạn",
+    "title": "Massage tại nhà",
+    "sub": "Tận hưởng massage ngay tại nhà",
+    "button": "Đăng ký ngay",
+    "shareTitle": "EasyGoSpa Massage tại nhà · Tận hưởng massage ngay tại nhà",
+    "points": {
+      "therapist": "Tự chọn kỹ thuật viên",
+      "time": "Tự chọn giờ",
+      "pay": "Tự chọn cách thanh toán",
+      "place": "Nhà, căn hộ, khách sạn",
+      "licensed": "Có chứng chỉ",
+      "verified": "Đã xác minh danh tính",
+      "photos": "Xem ảnh và đánh giá",
+      "track": "Theo dõi hành trình"
+    },
+    "offer": "Mời bạn bè, nhận ₱100 mỗi đơn",
+    "offerTime": "trong 2 năm"
+  },
+  "therapist": {
+    "friend": "Một người bạn mời bạn",
+    "title": "Tự làm chủ",
+    "sub": "Thực nhận từ <gold>₱650</gold> mỗi đơn",
+    "button": "Tham gia ngay",
+    "shareTitle": "EasyGoSpa tuyển kỹ thuật viên massage tại nhà",
+    "points": {
+      "hours": "Tự chọn giờ làm",
+      "distance": "Tự chọn khoảng cách",
+      "sameDay": "Nhận tiền trong ngày",
+      "nightFee": "Nhận trọn phụ phí đêm",
+      "picked": "Khách chỉ định bạn",
+      "free": "Tham gia miễn phí",
+      "photo": "Ảnh hồ sơ miễn phí",
+      "help": "Trợ giúp một chạm"
+    },
+    "offer": "Giới thiệu kỹ thuật viên, nhận ₱100 mỗi đơn",
+    "offerTime": "trong 2 năm"
+  },
+  "saved": "Lời mời được lưu tự động, không cần nhập mã",
   "badges": {
     "comingSoon": "Sắp ra mắt",
     "googlePlay": {
@@ -18,25 +49,5 @@
       "soon": "Sắp có trên"
     }
   },
-  "points": {
-    "verified": "Có chứng chỉ, đã xác minh",
-    "home": "Đến nhà riêng, căn hộ, khách sạn",
-    "eta": "Biết khi nào kỹ thuật viên đến",
-    "allDay": "Đặt lịch 24/7"
-  },
-  "openApp": "Mở {brand}",
-  "therapist": {
-    "pill": "Lời mời",
-    "friend": "Một người bạn mời bạn",
-    "title": "trở thành kỹ thuật viên {brand}",
-    "shareTitle": "Một người bạn mời bạn trở thành kỹ thuật viên {brand}",
-    "description": "Tải ứng dụng, đăng ký, qua bước xác minh danh tính là có thể nhận đơn.",
-    "codeNote": "tự động áp dụng sau khi tải và đăng ký",
-    "points": {
-      "ownTime": "Tự sắp xếp thời gian",
-      "travelFee": "Nhận trọn phí di chuyển",
-      "nightFee": "Nhận trọn phụ phí ban đêm",
-      "free": "Đăng ký miễn phí"
-    }
-  }
+  "openApp": "Mở {brand}"
 }

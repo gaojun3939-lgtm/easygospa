@@ -1,12 +1,43 @@
 {
-  "pill": "Invitation",
-  "friend": "A friend invited you",
-  "title": "to try {brand}",
-  "shareTitle": "A friend invited you to try {brand}",
-  "description": "Book a licensed, ID-verified therapist for a massage at your home, condo or hotel.",
-  "descriptionGetApp": "Get the app and book a licensed, ID-verified therapist to your home, condo or hotel. Your invite is saved automatically.",
-  "code": "Invite code",
-  "codeNote": "applied automatically after you download",
+  "customer": {
+    "friend": "A friend invited you",
+    "title": "Home Massage",
+    "sub": "Enjoy a massage at home",
+    "button": "Sign up now",
+    "shareTitle": "EasyGoSpa Home Massage · Enjoy a massage at home",
+    "points": {
+      "therapist": "Pick your therapist",
+      "time": "Pick your time",
+      "pay": "Pay your way",
+      "place": "Home, condo, hotel",
+      "licensed": "Licensed",
+      "verified": "ID-verified",
+      "photos": "Photos and ratings",
+      "track": "Track the trip"
+    },
+    "offer": "Invite friends, earn ₱100 per booking",
+    "offerTime": "for 2 years"
+  },
+  "therapist": {
+    "friend": "A friend invited you",
+    "title": "Be Your Own Boss",
+    "sub": "Take home from <gold>₱650</gold> per booking",
+    "button": "Join now",
+    "shareTitle": "Become an EasyGoSpa home massage therapist",
+    "points": {
+      "hours": "Set your hours",
+      "distance": "Set your distance",
+      "sameDay": "Same-day pay",
+      "nightFee": "Keep the night fee",
+      "picked": "Clients pick you",
+      "free": "Free to join",
+      "photo": "Free profile photo",
+      "help": "One-tap help"
+    },
+    "offer": "Refer a therapist, earn ₱100 per booking",
+    "offerTime": "for 2 years"
+  },
+  "saved": "Your invite is saved automatically",
   "badges": {
     "comingSoon": "Coming soon",
     "googlePlay": {
@@ -18,25 +49,5 @@
       "soon": "Coming soon on the"
     }
   },
-  "points": {
-    "verified": "Licensed & ID-verified",
-    "home": "At your home, condo or hotel",
-    "eta": "See when your therapist will arrive",
-    "allDay": "Book any time, 24/7"
-  },
-  "openApp": "Open {brand}",
-  "therapist": {
-    "pill": "Invitation",
-    "friend": "A friend invited you",
-    "title": "to become an {brand} therapist",
-    "shareTitle": "A friend invited you to become an {brand} therapist",
-    "description": "Sign up in the app, pass ID verification and start taking bookings.",
-    "codeNote": "applied automatically when you sign up",
-    "points": {
-      "ownTime": "Set your own hours",
-      "travelFee": "Keep all travel fees",
-      "nightFee": "Keep all night fees",
-      "free": "Free to sign up"
-    }
-  }
+  "openApp": "Open {brand}"
 }

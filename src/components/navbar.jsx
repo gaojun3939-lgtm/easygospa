@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { LANGUAGES } from "@/i18n/routing";
 import BrandMark from "@/components/BrandMark";
+import { isInvitePath } from "@/lib/invite.mjs";
 
 // 顶上菜单（2026-11-10 换回建站模版 serinity 的样子：压在大图上是透明白字，往下滑变成米色毛玻璃）。
 // 比模版多三样：语言（七种，跟 App 一样）、我的订单、下载 App。
@@ -55,7 +56,10 @@ export default function Navbar() {
   const searchParams = useSearchParams();
   const locale = useLocale();
   const t = useTranslations("nav");
-  const query = searchParams.toString();
+  // 邀请页的 ?l=zh 只是说「这条链接出简体」，换语言时不带过去，不然换不动
+  const rest = new URLSearchParams(searchParams.toString());
+  rest.delete("l");
+  const query = rest.toString();
   const here = query ? `${pathname}?${query}` : pathname;
   const current = LANGUAGES.find((lang) => lang.code === locale) || LANGUAGES[0];
 
@@ -135,8 +139,9 @@ export default function Navbar() {
     </div>
   );
 
+  // 邀请页在手机上用自己的顶栏（莲花标 + 下载 App，照 12-03 定稿图），这条菜单只在电脑上出现
   return (
-    <div>
+    <div className={isInvitePath(pathname) ? "hidden md:block" : undefined}>
       <nav
         className={`fixed top-0 left-0 right-0 z-50 nav-transition ${solid ? "glass-nav py-3" : "bg-transparent py-5"}`}
         role="navigation"

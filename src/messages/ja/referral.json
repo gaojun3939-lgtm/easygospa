@@ -1,12 +1,43 @@
 {
-  "pill": "ご招待",
-  "friend": "お友だちからのご招待",
-  "title": "{brand}をお試しください",
-  "shareTitle": "お友だちから{brand}へのご招待が届きました",
-  "description": "有資格・本人確認済みのセラピストを、ご自宅・マンション・ホテルに呼べます。",
-  "descriptionGetApp": "アプリをダウンロードして、有資格・本人確認済みのセラピストの出張マッサージを、ご自宅・マンション・ホテルで予約。招待は自動で保存されます。",
-  "code": "招待コード",
-  "codeNote": "ダウンロード後に自動で適用、入力不要",
+  "customer": {
+    "friend": "お友だちからのご招待",
+    "title": "訪問マッサージ",
+    "sub": "ご自宅で楽しむマッサージ",
+    "button": "今すぐ登録",
+    "shareTitle": "EasyGoSpa 訪問マッサージ · ご自宅で楽しむマッサージ",
+    "points": {
+      "therapist": "セラピストを選べる",
+      "time": "時間を選べる",
+      "pay": "支払い方法を選べる",
+      "place": "自宅・マンション・ホテル",
+      "licensed": "有資格",
+      "verified": "本人確認済み",
+      "photos": "写真と評価を確認",
+      "track": "移動状況がわかる"
+    },
+    "offer": "お友だち招待で1件ごとに₱100",
+    "offerTime": "2年間"
+  },
+  "therapist": {
+    "friend": "お友だちからのご招待",
+    "title": "自分らしく働く",
+    "sub": "1件の手取り <gold>₱650から</gold>",
+    "button": "今すぐ参加",
+    "shareTitle": "EasyGoSpa 訪問マッサージのセラピスト募集",
+    "points": {
+      "hours": "時間は自分で決める",
+      "distance": "距離は自分で選ぶ",
+      "sameDay": "当日精算",
+      "nightFee": "深夜料金は全額受取",
+      "picked": "お客様から指名",
+      "free": "登録無料",
+      "photo": "プロフ写真無料",
+      "help": "ワンタップで救援"
+    },
+    "offer": "セラピスト紹介で1件ごとに₱100",
+    "offerTime": "2年間"
+  },
+  "saved": "招待は自動で保存、コード入力は不要",
   "badges": {
     "comingSoon": "近日公開",
     "googlePlay": {
@@ -18,25 +49,5 @@
       "soon": "近日配信"
     }
   },
-  "points": {
-    "verified": "有資格・本人確認済み",
-    "home": "ご自宅・マンション・ホテルへ出張",
-    "eta": "到着時間がいつでもわかる",
-    "allDay": "24時間いつでも予約"
-  },
-  "openApp": "{brand}を開く",
-  "therapist": {
-    "pill": "ご招待",
-    "friend": "お友だちからの​ご招待",
-    "title": "{brand}で​セラピストに",
-    "shareTitle": "お友だちから{brand}セラピストへのご招待が届きました",
-    "description": "アプリをダウンロードして登録。本人確認の審査を通過すると、予約を受けられます。",
-    "codeNote": "ダウンロード・登録後に自動で適用",
-    "points": {
-      "ownTime": "働く時間は自分で決められる",
-      "travelFee": "交通費は全額あなたの収入",
-      "nightFee": "深夜料金は全額あなたの収入",
-      "free": "登録無料"
-    }
-  }
+  "openApp": "{brand}を開く"
 }

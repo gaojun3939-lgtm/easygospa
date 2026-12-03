@@ -1,0 +1,86 @@
+/* 邀请页 /r/<码>、/join/<码>（2026-12-03 老板看完定稿图「照这张做」，邀请卡-照片版-定稿-1203 第 ③ 格）。
+   手机：定稿图是 380×800，大字从 298 起、下面一共 502；屏幕矮的先把照片缩小，再把字和框收紧一点，尽量一屏看到按钮。
+   电脑没有定稿图：照片铺满、左边放同样的内容，中间那部 App 手机照旧。 */
+.page {
+  --extra: 0px;
+  --start: clamp(190px, calc(100svh - 502px - var(--extra)), 298px);
+  --photo: calc(var(--start) + 72px);
+  --title: 54px;
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #12110C;
+  color: #fff;
+}
+
+.page[data-ios] { --extra: 26px; }
+
+.photo { position: absolute; left: 0; right: 0; top: 0; height: var(--photo); overflow: hidden; }
+/* 原稿照片宽 1000、右边裁掉 14、高 370：按高度等比缩放 */
+.photo img { position: absolute; top: 0; right: calc(var(--photo) * -0.0378); height: calc(var(--photo) * 1.5203); width: auto; max-width: none; min-width: 104%; object-fit: cover; object-position: right top; }
+.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(18,16,10,.38), rgba(18,17,12,0) 20%, rgba(18,17,12,0) 48%, rgba(18,17,12,.5) 69%, rgba(18,17,12,.85) 82%, #12110C 99%); }
+
+.top { position: absolute; z-index: 2; left: 20px; right: 18px; top: 18px; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 9px; font-family: var(--ga-serif); font-weight: 500; font-size: 17px; line-height: 1.2; color: #fff; }
+.get { border-radius: 17px; background: #64734F; padding: 8px 15px; font-size: 13px; line-height: 19px; color: #fff; white-space: nowrap; }
+
+.body { position: relative; z-index: 1; padding: var(--start) 20px 21px; }
+.friend { font-size: 14px; line-height: 20px; font-weight: 500; text-shadow: 0 1px 6px rgba(0,0,0,.75); }
+.title { margin-top: 6px; line-height: 1.2; }
+/* 简体、繁体的大字是照原稿宋体做好的透明图（手机上不一定有宋体） */
+.title img { display: block; height: calc(var(--title) * 1.2); width: auto; max-width: none; }
+.gold { display: inline-block; font-family: var(--ga-serif); font-size: min(var(--title), var(--fit)); font-weight: 500; letter-spacing: -.005em; background: linear-gradient(100deg, #D9B468, #F8E8BC 50%, #DDBB74); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { margin-top: 10px; font-size: 16px; line-height: 22px; }
+.sub b { font-weight: 500; color: #EBCB86; }
+
+.points { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 11px; }
+.points li { display: flex; align-items: center; gap: 9px; min-height: 42px; border-radius: 13px; background: rgba(255,255,255,.075); padding: 4px 11px; font-size: 14px; line-height: 1.15; }
+.points li span { text-wrap: balance; }
+.points[data-tight] li { gap: 7px; padding: 4px 7px 4px 9px; font-size: 13px; }
+@media (max-width: 375px) { .points[data-tight] li { font-size: 12.5px; } }
+
+.offer { display: flex; align-items: center; gap: 10px; min-height: 46px; margin-top: 14px; border-radius: 14px; border: 1px solid rgba(235,203,134,.55); padding: 6px 14px; font-size: 14.5px; line-height: 1.25; color: #F3DDA6; }
+.offer div { display: flex; flex: 1; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; }
+.offer small { font-size: 13px; color: rgba(255,255,255,.65); }
+.offer[data-tight] { font-size: 13.5px; }
+.offer[data-tight] small { font-size: 12.5px; }
+
+.go { display: flex; align-items: center; justify-content: center; width: 100%; height: 54px; margin-top: 13px; border-radius: 27px; background: #64734F; color: #fff; font-size: 18px; font-weight: 500; }
+.go[aria-disabled] { opacity: .7; }
+.badges { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 13px; }
+.saved { margin-top: 10px; text-align: center; font-size: 13px; line-height: 18px; color: rgba(255,255,255,.7); }
+.open { display: block; margin: 8px auto 0; width: max-content; font-size: 13px; line-height: 18px; color: rgba(255,255,255,.8); text-decoration: underline; }
+
+@media (max-width: 767px) and (max-height: 760px) {
+  .page { --start: clamp(180px, calc(100svh - 447px - var(--extra)), 298px); --title: 48px; }
+  .body { padding-bottom: 12px; }
+  .sub { margin-top: 7px; }
+  .points { gap: 7px; margin-top: 9px; }
+  .points li { min-height: 38px; }
+  .offer { min-height: 42px; margin-top: 10px; }
+  .go { height: 50px; margin-top: 10px; }
+  .badges { margin-top: 10px; }
+  .saved { margin-top: 8px; }
+}
+
+@media (min-width: 768px) {
+  .page { --title: 72px; }
+  .gold[data-long] { font-size: 60px; }
+  .photo { inset: 0; height: auto; }
+  .photo img { inset: 0; width: 100%; height: 100%; min-width: 0; object-position: 100% 0; }
+  .photo::after { background: linear-gradient(90deg, rgba(18,17,12,.95) 0%, rgba(18,17,12,.88) 36%, rgba(18,17,12,.45) 56%, rgba(18,17,12,0) 70%), linear-gradient(to top, rgba(18,17,12,.7), rgba(18,17,12,0) 33%); }
+  .top { display: none; }
+  .body { max-width: 80rem; margin: 0 auto; padding: 132px 24px 64px; }
+  .inner { max-width: 540px; }
+  .friend { font-size: 17px; line-height: 24px; }
+  .sub { margin-top: 12px; font-size: 20px; line-height: 28px; }
+  .points { gap: 10px; margin-top: 20px; }
+  .points li, .points[data-tight] li { min-height: 46px; padding: 4px 14px; gap: 11px; font-size: 15px; }
+  .offer, .offer[data-tight] { min-height: 50px; margin-top: 16px; font-size: 16px; }
+  .offer small, .offer[data-tight] small { font-size: 14px; }
+  .go { max-width: 340px; margin-top: 18px; }
+  .badges { margin-top: 20px; }
+  .saved { margin-top: 14px; text-align: left; font-size: 14px; }
+  .open { margin-left: 0; }
+}
+@media (min-width: 1024px) { .body { padding-left: 32px; padding-right: 32px; } }

@@ -1,12 +1,43 @@
 {
-  "pill": "好友邀請",
-  "friend": "您的朋友邀請您",
-  "title": "來體驗 {brand}",
-  "shareTitle": "您的朋友邀請您來體驗 {brand}",
-  "description": "預約持有證照、實名認證的技師到府按摩：住家、公寓或飯店都可以。",
-  "descriptionGetApp": "下載 App，預約持有證照、實名認證的技師到府按摩：住家、公寓或飯店都可以。您的邀請會自動保存。",
-  "code": "邀請碼",
-  "codeNote": "下載後自動帶入，不用手動輸入",
+  "customer": {
+    "friend": "您的朋友邀請您",
+    "title": "到府按摩",
+    "sub": "在家享受按摩",
+    "button": "立即註冊",
+    "shareTitle": "EasyGoSpa 到府按摩 · 在家享受按摩",
+    "points": {
+      "therapist": "技師隨您挑",
+      "time": "時間隨您定",
+      "pay": "付款隨您選",
+      "place": "住家 · 公寓 · 飯店",
+      "licensed": "持有證照",
+      "verified": "實名認證",
+      "photos": "先看照片和評分",
+      "track": "行程看得見"
+    },
+    "offer": "邀請好友，每單返 ₱100",
+    "offerTime": "返兩年"
+  },
+  "therapist": {
+    "friend": "您的朋友邀請您",
+    "title": "自己當老闆",
+    "sub": "一單實拿 <gold>₱650 起</gold>",
+    "button": "立即加入",
+    "shareTitle": "EasyGoSpa 招募到府按摩技師",
+    "points": {
+      "hours": "時間自己定",
+      "distance": "遠近自己挑",
+      "sameDay": "當日結算",
+      "nightFee": "夜間費全歸您",
+      "picked": "客人指名找您",
+      "free": "免費加入",
+      "photo": "免費做形象照",
+      "help": "一鍵求助"
+    },
+    "offer": "推薦技師，每單返 ₱100",
+    "offerTime": "返兩年"
+  },
+  "saved": "邀請會自動記上，不用填碼",
   "badges": {
     "comingSoon": "即將推出",
     "googlePlay": {
@@ -18,25 +49,5 @@
       "soon": "即將登上"
     }
   },
-  "points": {
-    "verified": "持有證照 · 實名認證",
-    "home": "到府服務：住家、公寓、飯店",
-    "eta": "隨時知道技師多久到",
-    "allDay": "24 小時都能約"
-  },
-  "openApp": "開啟 {brand}",
-  "therapist": {
-    "pill": "邀請",
-    "friend": "您的朋友邀請您",
-    "title": "成為 {brand} 技師",
-    "shareTitle": "您的朋友邀請您成為 {brand} 技師",
-    "description": "下載 App 註冊，通過實名審核就能接單。",
-    "codeNote": "下載註冊後自動生效",
-    "points": {
-      "ownTime": "時間自己安排",
-      "travelFee": "車資全歸您",
-      "nightFee": "夜間費全歸您",
-      "free": "免費註冊"
-    }
-  }
+  "openApp": "開啟 {brand}"
 }

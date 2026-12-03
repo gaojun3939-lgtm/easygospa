@@ -1,12 +1,43 @@
 {
-  "pill": "친구 초대",
-  "friend": "친구가 초대했어요",
-  "title": "{brand}를 경험해 보세요",
-  "shareTitle": "친구가 {brand} 체험에 초대했어요",
-  "description": "자격을 갖추고 본인 인증을 마친 테라피스트를 집, 아파트, 호텔로 예약하세요.",
-  "descriptionGetApp": "앱을 다운로드하고 자격을 갖추고 본인 인증을 마친 테라피스트의 방문 마사지를 집, 아파트, 호텔로 예약하세요. 초대 정보는 자동으로 저장됩니다.",
-  "code": "초대 코드",
-  "codeNote": "다운로드 후 자동 적용, 입력할 필요 없음",
+  "customer": {
+    "friend": "친구가 초대했어요",
+    "title": "방문 마사지",
+    "sub": "집에서 즐기는 마사지",
+    "button": "지금 가입하기",
+    "shareTitle": "EasyGoSpa 방문 마사지 · 집에서 즐기는 마사지",
+    "points": {
+      "therapist": "테라피스트 선택",
+      "time": "시간 선택",
+      "pay": "결제 방법 선택",
+      "place": "집 · 아파트 · 호텔",
+      "licensed": "자격 보유",
+      "verified": "본인 인증",
+      "photos": "사진과 평점 확인",
+      "track": "이동 상황 확인"
+    },
+    "offer": "친구 초대 시 예약마다 ₱100",
+    "offerTime": "2년간"
+  },
+  "therapist": {
+    "friend": "친구가 초대했어요",
+    "title": "내가 사장님",
+    "sub": "1건당 실수령 <gold>₱650부터</gold>",
+    "button": "지금 참여하기",
+    "shareTitle": "EasyGoSpa 방문 마사지 테라피스트 모집",
+    "points": {
+      "hours": "시간은 내가 결정",
+      "distance": "거리는 내가 선택",
+      "sameDay": "당일 정산",
+      "nightFee": "심야 요금은 내 수입",
+      "picked": "고객이 직접 지명",
+      "free": "무료 가입",
+      "photo": "프로필 사진 무료",
+      "help": "원터치 도움 요청"
+    },
+    "offer": "테라피스트 추천 시 예약마다 ₱100",
+    "offerTime": "2년간"
+  },
+  "saved": "초대는 자동 저장, 코드 입력 불필요",
   "badges": {
     "comingSoon": "출시 예정",
     "googlePlay": {
@@ -18,25 +49,5 @@
       "soon": "출시 예정"
     }
   },
-  "points": {
-    "verified": "자격 보유 · 본인 인증",
-    "home": "집, 아파트, 호텔로 방문",
-    "eta": "도착 시간을 언제든 확인",
-    "allDay": "24시간 언제든 예약"
-  },
-  "openApp": "{brand} 열기",
-  "therapist": {
-    "pill": "초대",
-    "friend": "친구가 초대했어요",
-    "title": "{brand} 테라피스트가 되어 보세요",
-    "shareTitle": "친구가 {brand} 테라피스트로 초대했어요",
-    "description": "앱을 다운로드해 가입하고 본인 인증 심사를 통과하면 예약을 받을 수 있습니다.",
-    "codeNote": "다운로드하고 가입하면 자동 적용",
-    "points": {
-      "ownTime": "일하는 시간은 자유롭게",
-      "travelFee": "교통비는 전액 내 수입",
-      "nightFee": "심야 요금은 전액 내 수입",
-      "free": "무료 가입"
-    }
-  }
+  "openApp": "{brand} 열기"
 }

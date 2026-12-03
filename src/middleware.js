@@ -2,6 +2,7 @@ import createMiddleware from 'next-intl/middleware';
 import { NextResponse } from 'next/server';
 import { routing } from './i18n/routing';
 import { isFriendPayPath, pickLang } from './lib/friendPay.mjs';
+import { isInvitePath } from './lib/invite.mjs';
 
 const intl = createMiddleware(routing);
 
@@ -13,6 +14,12 @@ export default function middleware(request) {
   if (isFriendPayPath(pathname)) {
     const url = request.nextUrl.clone();
     url.pathname = `/${pickLang(request.headers.get('accept-language') || '')}${pathname}`;
+    return NextResponse.rewrite(url);
+  }
+  // 邀请页 /r/<码>、/join/<码>：App 里用中文的人分享的链接带 ?l=zh，里面换成简体中文，地址栏不变（2026-12-03）
+  if (isInvitePath(pathname) && request.nextUrl.searchParams.get('l') === 'zh') {
+    const url = request.nextUrl.clone();
+    url.pathname = `/zh-Hans${pathname}`;
     return NextResponse.rewrite(url);
   }
   return intl(request);

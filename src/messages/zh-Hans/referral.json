@@ -1,12 +1,43 @@
 {
-  "pill": "好友邀请",
-  "friend": "您的朋友邀请您",
-  "title": "来体验 {brand}",
-  "shareTitle": "您的朋友邀请您来体验 {brand}",
-  "description": "预约持证上岗、实名认证的技师上门按摩：家中、公寓或酒店都可以。",
-  "descriptionGetApp": "下载 App，预约持证上岗、实名认证的技师上门按摩：家中、公寓或酒店都可以。您的邀请会自动保存。",
-  "code": "邀请码",
-  "codeNote": "下载后自动带上，不用手填",
+  "customer": {
+    "friend": "您的朋友邀请您",
+    "title": "上门按摩",
+    "sub": "在家享受按摩",
+    "button": "立即注册",
+    "shareTitle": "EasyGoSpa 上门按摩 · 在家享受按摩",
+    "points": {
+      "therapist": "技师随您挑",
+      "time": "时间随您定",
+      "pay": "付款随您选",
+      "place": "家 · 公寓 · 酒店",
+      "licensed": "持证上岗",
+      "verified": "实名认证",
+      "photos": "先看照片和评分",
+      "track": "行程看得见"
+    },
+    "offer": "邀请好友，每单返 ₱100",
+    "offerTime": "返两年"
+  },
+  "therapist": {
+    "friend": "您的朋友邀请您",
+    "title": "自己当老板",
+    "sub": "一单到手 <gold>₱650 起</gold>",
+    "button": "立即加入",
+    "shareTitle": "EasyGoSpa 招募上门按摩技师",
+    "points": {
+      "hours": "时间自己定",
+      "distance": "远近自己挑",
+      "sameDay": "当日结算",
+      "nightFee": "夜间费全归您",
+      "picked": "客人指名找您",
+      "free": "免费加入",
+      "photo": "免费做形象照",
+      "help": "一键求助"
+    },
+    "offer": "推荐技师，每单返 ₱100",
+    "offerTime": "返两年"
+  },
+  "saved": "邀请会自动记上，不用填码",
   "badges": {
     "comingSoon": "即将上线",
     "googlePlay": {
@@ -18,25 +49,5 @@
       "soon": "即将登陆"
     }
   },
-  "points": {
-    "verified": "持证上岗 · 实名认证",
-    "home": "上门到家中、公寓、酒店",
-    "eta": "随时知道技师多久到",
-    "allDay": "24 小时都能约"
-  },
-  "openApp": "打开 {brand}",
-  "therapist": {
-    "pill": "邀请",
-    "friend": "您的朋友邀请您",
-    "title": "成为 {brand} 技师",
-    "shareTitle": "您的朋友邀请您成为 {brand} 技师",
-    "description": "下载 App 注册，通过实名审核就能接单。",
-    "codeNote": "下载注册后自动生效",
-    "points": {
-      "ownTime": "时间自己安排",
-      "travelFee": "车费全归您",
-      "nightFee": "夜间费全归您",
-      "free": "免费注册"
-    }
-  }
+  "openApp": "打开 {brand}"
 }
