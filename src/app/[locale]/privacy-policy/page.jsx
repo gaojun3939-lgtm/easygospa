@@ -85,6 +85,8 @@ export default async function PrivacyPolicyPage({ params }) {
               <li>{t("access.therapists")}</li>
               <li>{t("access.staff", { brand: BRAND })}</li>
               <li>{t("access.chats", { brand: BRAND })}</li>
+              {/* 2026-12-03 邀请进度：邀请人看得到什么；「保存多久」的指纹那段同一天换新。英文跟 App 隐私政策一字不差（help.privacy.who.b1.6 / keep.fingerprint） */}
+              <li>{t("access.referrals")}</li>
               <li>{t("access.law")}</li>
               <li>{t("access.noSale")}</li>
             </ul>
