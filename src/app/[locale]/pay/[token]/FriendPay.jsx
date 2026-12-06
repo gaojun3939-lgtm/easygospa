@@ -57,6 +57,15 @@ function useSecondsLeft(iso) {
   return left
 }
 
+// 发起付款被拦的原因 → 页面上那句话（402 起：技师这个时段被别人先付走、对方进行中的单太多、下单太频繁、账号暂停）；认不出的照旧「网络不好」
+const CREATE_ERRORS = {
+  CHANNEL_OFF: 'errChannel',
+  THERAPIST_SLOT_TAKEN: 'errSlotTaken',
+  TOO_MANY_ACTIVE: 'errTooManyActive',
+  TOO_MANY_RECENT: 'errTooManyRecent',
+  RISK_HOLD: 'errRiskHold',
+}
+
 export default function FriendPay({ token, lang, m, initialState, info, addon: firstAddon, returned }) {
   const first =
     initialState === 'error' ? 'error'
@@ -136,7 +145,7 @@ export default function FriendPay({ token, lang, m, initialState, info, addon: f
     const res = await callFriendPay({ action: 'create', token, channel })
     const j = res.json || {}
     if (j.state && j.state !== 'open') { setBusy(false); setPhase(stateToPhase(j.state)); return }
-    if (!res.ok || j.error) { setBusy(false); setError(j.error === 'CHANNEL_OFF' ? m.errChannel : m.errNet); return }
+    if (!res.ok || j.error) { setBusy(false); setError(m[CREATE_ERRORS[j.error]] || m.errNet); return }
     if (info?.test) {
       // 测试号的单（PayMongo 测试钥匙）：去测试付款页点一下就算付了；扫码的放一个链接在二维码下面
       const sim = await callFriendPay({ action: 'simulate', token })
