@@ -20,12 +20,12 @@ html { scroll-behavior: smooth; }
 body { overflow-x: clip; }
 
 /* 模版标题是粗体 Playfair；我们只装了 400/500 两档，粗体用 500 */
-.font-serif { font-family: var(--ga-serif); }
+.font-serif { font-family: var(--ga-serif); font-variant-numeric: lining-nums tabular-nums; } /* 12-06 窗口 8 转：花体里的数字一样高（老板「数字不是正经数字」），只换数字样子不换字体；漏包 nums() 的小标题（如「24/7 Booking」）也管用 */
 .font-sans { font-family: var(--ga-sans); }
 h1.font-serif, h2.font-serif, h3.font-serif, h4.font-serif, .font-serif.font-bold { font-weight: 500 !important; }
 
 /* Playfair 的数字是老式写法（0 像 o），标题和大字里的数字、₱ 一律包成 .eg-n 用 Inter（nums()） */
-.eg-n { font-family: var(--ga-sans); font-weight: 500; font-style: normal; letter-spacing: -0.02em; }
+.eg-n { font-family: var(--ga-sans); font-weight: 500; font-style: normal; letter-spacing: -0.02em; font-variant-numeric: normal; } /* 已换成 Inter 的数字照旧，不跟着上面花体那行变等宽 */
 
 /* 菜单滑下来以后的毛玻璃底（模版原样） */
 .glass-nav { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); background: rgba(248, 242, 236, 0.95); border-bottom: 1px solid rgba(100, 115, 79, 0.12); }
