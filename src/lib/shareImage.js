@@ -23,7 +23,8 @@ export const TWITTER_IMAGE = `${SITE}/twitter-image.jpg?v=${SHARE_IMAGE_VERSION}
 
 // 邀请页 /r/<码>、/join/<码> 的预览卡（2026-12-03 老板定稿「照这张做」，原图 artifacts/邀请卡-正式图-1203，画面不动，只压到 100KB 以内）。
 // 只有简体和英文两版，简体用中文卡，别的语言用英文卡。换图要换文件名（改 INVITE_CARD_VERSION 和文件），不然聊天软件还用旧的。
-const INVITE_CARD_VERSION = "1203";
+// 1208：技师卡第三格「当日结算 / Same-day pay」改「2 小时结算 / Paid in 2 hours」（老板 12-08），客人卡没变、只跟着改文件名。
+const INVITE_CARD_VERSION = "1208";
 
 export function inviteCard(kind, locale) {
   const url = `${SITE}/global/share/invite-${kind}-${locale === "zh-Hans" ? "zh" : "en"}-${INVITE_CARD_VERSION}.jpg`;
