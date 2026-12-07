@@ -2,7 +2,7 @@
   "title": "Privacy Policy",
   "metaDescription": "How {brand} collects, uses, and protects your personal information on our website and in the {brand} app.",
   "lastUpdated": "Last updated: {date}",
-  "updatedDate": "December 4, 2026",
+  "updatedDate": "December 7, 2026",
   "languageNotice": "This page is a translation. If there is any difference between the English version and a translation, the English version applies.",
   "intro": "{company} (“{brand}”, “we”, “us”, “our”) runs the {brand} website, the {brand} app and its home massage services in Metro Manila, Philippines. This policy explains what personal information we collect, why we collect it, who can see it, how long we keep it, and your rights. It applies to both the website and the app. We follow the Philippine Data Privacy Act of 2012 (Republic Act No. 10173).",
   "collect": {
@@ -44,7 +44,7 @@
     "therapists": "A therapist sees a customer’s service address and contact details only after accepting that booking.",
     "staff": "ID photos and payout accounts are visible only to the {brand} staff who review verifications and make payouts — never to customers or other users.",
     "chats": "Chats about a booking, and a record of when the call button is tapped, may be reviewed by authorized {brand} staff for safety and to handle disputes. We do not record phone calls.",
-    "referrals": "Referrals: the person who invited you can only see your name and your progress (signed up, booked or went live, and how many bookings were completed). They cannot see which services you booked, your photo, phone number, address or payment details.",
+    "referrals": "Referrals: the person who invited you can only see your name, your profile photo and your progress (signed up, booked or went live, and how many bookings were completed). They cannot see which services you booked, your phone number, address or payment details.",
     "law": "We may disclose information if required by law or to protect the safety of our customers, therapists and staff.",
     "noSale": "We do not sell your personal information."
   },
