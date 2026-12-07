@@ -36,6 +36,10 @@
 .points { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 11px; }
 .points li { display: flex; align-items: center; gap: 9px; min-height: 42px; border-radius: 13px; background: rgba(255,255,255,.075); padding: 4px 11px; font-size: 14px; line-height: 1.15; }
 .points li span { text-wrap: balance; }
+/* 中文、韩文不在词中间折行（12-07 技师页改字后「车费、夜间费都归您」在 390 宽手机上折成「夜间 / 费」）：只在标点、空格和文字里的 \u200b 处折（\u2060 处不折），实在放不下才随便折 */
+.points li span:lang(zh), .points li span:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+/* 日文按词组折（Chrome 119 起支持，别的浏览器照旧） */
+.points li span:lang(ja) { word-break: auto-phrase; }
 .points[data-tight] li { gap: 7px; padding: 4px 7px 4px 9px; font-size: 13px; }
 @media (max-width: 375px) { .points[data-tight] li { font-size: 12.5px; } }
 

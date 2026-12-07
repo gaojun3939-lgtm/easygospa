@@ -27,12 +27,12 @@
     "points": {
       "hours": "Tự chọn giờ làm",
       "distance": "Tự chọn khoảng cách",
-      "sameDay": "Nhận tiền trong ngày",
-      "nightFee": "Nhận trọn phụ phí đêm",
-      "picked": "Khách chỉ định bạn",
-      "free": "Tham gia miễn phí",
+      "sameDay": "Nhận tiền sau 2 giờ",
+      "nightFee": "Nhận trọn phí đi lại, phí đêm",
+      "picked": "Bật trực tuyến là nhận đơn",
+      "free": "Giới thiệu nhận hoa hồng",
       "photo": "Ảnh hồ sơ miễn phí",
-      "help": "Trợ giúp một chạm"
+      "help": "Hỗ trợ an toàn một chạm"
     },
     "offer": "Giới thiệu kỹ thuật viên, nhận ₱100 mỗi đơn",
     "offerTime": "trong 2 năm"

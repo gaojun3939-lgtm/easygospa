@@ -27,12 +27,12 @@
     "points": {
       "hours": "Set your hours",
       "distance": "Set your distance",
-      "sameDay": "Same-day pay",
-      "nightFee": "Keep the night fee",
-      "picked": "Clients pick you",
-      "free": "Free to join",
+      "sameDay": "Paid in 2 hours",
+      "nightFee": "Keep travel & night fees",
+      "picked": "Go online, start earning",
+      "free": "Refer & earn commission",
       "photo": "Free profile photo",
-      "help": "One-tap help"
+      "help": "One-tap safety help"
     },
     "offer": "Refer a therapist, earn ₱100 per booking",
     "offerTime": "for 2 years"

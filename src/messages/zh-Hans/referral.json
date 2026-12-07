@@ -25,14 +25,14 @@
     "button": "立即加入",
     "shareTitle": "EasyGoSpa 招募上门按摩技师",
     "points": {
-      "hours": "时间自己定",
-      "distance": "远近自己挑",
-      "sameDay": "当日结算",
-      "nightFee": "夜间费全归您",
-      "picked": "客人指名找您",
-      "free": "免费加入",
-      "photo": "免费做形象照",
-      "help": "一键求助"
+      "hours": "接单时间自己定",
+      "distance": "距离自己设置",
+      "sameDay": "2 小时结算",
+      "nightFee": "车费、\u2060夜间费\u200b都归您",
+      "picked": "上线就可以\u200b接单赚钱",
+      "free": "推荐获取佣金",
+      "photo": "免费形象照",
+      "help": "一键安全帮助"
     },
     "offer": "推荐技师，每单返 ₱100",
     "offerTime": "返两年"

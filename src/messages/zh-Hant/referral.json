@@ -25,14 +25,14 @@
     "button": "立即加入",
     "shareTitle": "EasyGoSpa 招募到府按摩技師",
     "points": {
-      "hours": "時間自己定",
-      "distance": "遠近自己挑",
-      "sameDay": "當日結算",
-      "nightFee": "夜間費全歸您",
-      "picked": "客人指名找您",
-      "free": "免費加入",
-      "photo": "免費做形象照",
-      "help": "一鍵求助"
+      "hours": "接單時間自己定",
+      "distance": "距離自己設定",
+      "sameDay": "2 小時結算",
+      "nightFee": "車費、\u2060夜間費\u200b都歸您",
+      "picked": "上線就可以\u200b接單賺錢",
+      "free": "推薦獲取佣金",
+      "photo": "免費形象照",
+      "help": "一鍵安全幫助"
     },
     "offer": "推薦技師，每單返 ₱100",
     "offerTime": "返兩年"
