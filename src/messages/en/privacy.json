@@ -70,7 +70,8 @@
   "retention": {
     "title": "6. How long we keep it",
     "account": "We keep your information while your account is active or while we need it for your bookings. After you delete your account, we delete or anonymize your personal information, except records we must keep by law, for tax, or to resolve disputes.",
-    "chats": "In-app chats about a booking are kept for 1 year and photos sent in a chat for 180 days; after that they are deleted automatically.",
+    "chats": "In-app chats about a booking and support chats are kept for 1 year, and photos sent in a chat for 180 days; after that they are deleted automatically.",
+    "deletedAccounts": "After a therapist deletes their account, their data (ID photos, profile and lifestyle photos, verified name, working hours, etc.) is kept for 6 months for safety and dispute handling, then deleted. Customers have a 30-day grace period after deleting: signing back in within 30 days and tapping “Restore account” cancels the deletion; after that the data is deleted.",
     "fingerprint": "To recognise several accounts registered by the same person (for example, signing up again with the same phone number or email after deleting an account), we keep a one-way fingerprint of the phone number and email (it cannot be turned back into the number) until it has not appeared for 1 year. After an account and its data are deleted, we keep only the fingerprint, without any name or account, to tell, at sign-up and when a phone number is first added, whether a new user in the referral programme has signed up before. It is deleted when the referral programme ends."
   },
   "protect": {
@@ -102,7 +103,9 @@
   },
   "deletion": {
     "title": "11. Deleting your account",
-    "body": "You can request deletion of your {brand} account and its data in the app, or on our account deletion page: <link>{url}</link>. Therapists stop receiving jobs as soon as the request is submitted, and can contact us to withdraw it until we finish processing."
+    "body": "You can request deletion of your {brand} account and its data in the app, or on our account deletion page: <link>{url}</link>.",
+    "therapists": "Therapists request deletion in Account › Account settings › Delete account. Once submitted, you go offline and stop getting jobs, but you can still sign in; sign in within 30 days and tap “Restore account” to cancel the request. After 30 days the account is closed. Data is kept for 6 months from the request and then deleted; contact support within that time to cancel the deletion.",
+    "customers": "Customers tap “Delete account” at the bottom of Account › Account settings. The account is paused for 30 days — sign back in and tap “Restore account” within 30 days to keep everything; after that your personal data is deleted and only booking records without personal details are kept."
   },
   "minors": {
     "title": "12. Minors",

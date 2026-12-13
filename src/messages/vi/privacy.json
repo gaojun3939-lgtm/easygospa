@@ -70,7 +70,8 @@
   "retention": {
     "title": "6. Chúng tôi lưu giữ thông tin trong bao lâu",
     "account": "Chúng tôi lưu giữ thông tin của bạn trong thời gian tài khoản của bạn còn hoạt động hoặc khi chúng tôi cần thông tin đó cho các đơn đặt lịch của bạn. Sau khi bạn xóa tài khoản, chúng tôi sẽ xóa hoặc ẩn danh hóa thông tin cá nhân của bạn, trừ những hồ sơ chúng tôi phải lưu giữ theo quy định pháp luật, vì mục đích thuế hoặc để giải quyết tranh chấp.",
-    "chats": "Tin nhắn trong ứng dụng về một đơn được lưu giữ trong 1 năm và ảnh gửi trong tin nhắn được lưu giữ trong 180 ngày; sau thời hạn này, chúng sẽ tự động bị xóa.",
+    "chats": "Tin nhắn trong ứng dụng của đơn và cuộc trò chuyện với bộ phận hỗ trợ được lưu 1 năm, ảnh gửi trong tin nhắn được lưu 180 ngày; hết hạn sẽ tự động xóa.",
+    "deletedAccounts": "Sau khi kỹ thuật viên xóa tài khoản, hồ sơ (ảnh giấy tờ, ảnh hồ sơ, ảnh đời thường, thông tin xác minh danh tính, lịch làm việc, v.v.) được giữ 6 tháng để bảo đảm an toàn và xử lý tranh chấp, hết hạn sẽ xóa. Sau khi khách hàng xóa tài khoản có thời gian cân nhắc 30 ngày; trong 30 ngày này, đăng nhập bằng tài khoản cũ và chạm “Khôi phục tài khoản” là rút lại yêu cầu; hết hạn sẽ xóa.",
     "fingerprint": "Để nhận biết nhiều tài khoản do cùng một người đăng ký (ví dụ: đăng ký lại bằng cùng số điện thoại hoặc email sau khi xóa tài khoản), chúng tôi lưu giữ một mã băm một chiều của số điện thoại và email (không thể khôi phục lại thành số điện thoại) cho đến khi mã này không xuất hiện trong 1 năm. Sau khi tài khoản và dữ liệu của tài khoản bị xóa, chúng tôi chỉ giữ lại mã băm, không kèm tên hay tài khoản, để khi đăng ký và khi thêm số điện thoại lần đầu, chúng tôi biết người dùng mới trong chương trình giới thiệu đã từng đăng ký hay chưa. Mã băm này bị xóa khi chương trình giới thiệu kết thúc."
   },
   "protect": {
@@ -102,7 +103,9 @@
   },
   "deletion": {
     "title": "11. Xóa tài khoản",
-    "body": "Bạn có thể yêu cầu xóa tài khoản {brand} và dữ liệu của tài khoản trong ứng dụng, hoặc trên trang xóa tài khoản của chúng tôi: <link>{url}</link>. Kỹ thuật viên sẽ ngừng nhận việc ngay khi gửi yêu cầu, và có thể liên hệ chúng tôi để rút lại yêu cầu cho đến khi chúng tôi xử lý xong."
+    "body": "Bạn có thể yêu cầu xóa tài khoản {brand} và dữ liệu của tài khoản trong ứng dụng, hoặc trên trang xóa tài khoản của chúng tôi: <link>{url}</link>.",
+    "therapists": "Kỹ thuật viên gửi yêu cầu xóa tại “Tài khoản › Cài đặt tài khoản › Xóa tài khoản”. Sau khi gửi, tài khoản ngay lập tức chuyển sang ngoài ca, không nhận đơn nữa, nhưng vẫn đăng nhập được; trong 30 ngày, đăng nhập và chạm “Khôi phục tài khoản” là rút lại yêu cầu. Đủ 30 ngày, tài khoản bị đóng; hồ sơ được giữ 6 tháng kể từ ngày gửi yêu cầu rồi xóa, trong thời gian này bạn có thể liên hệ bộ phận hỗ trợ để rút lại yêu cầu.",
+    "customers": "Khách hàng chạm “Xóa tài khoản” ở cuối trang “Tài khoản › Cài đặt tài khoản”. Trước tiên, tài khoản bị tạm ngưng trong 30 ngày; trong 30 ngày này, đăng nhập bằng tài khoản cũ và chạm “Khôi phục tài khoản” thì mọi thứ giữ nguyên; hết hạn sẽ xóa hồ sơ cá nhân, đơn chỉ còn lại bản ghi không chứa thông tin cá nhân."
   },
   "minors": {
     "title": "12. Người chưa thành niên",

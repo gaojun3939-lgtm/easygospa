@@ -117,7 +117,9 @@ export default async function PrivacyPolicyPage({ params }) {
 
           <Section title={t("retention.title")}>
             <p>{t("retention.account")}</p>
+            {/* 12-14 这两段跟 App 隐私政策 help.privacy.keep.b2 / b3 同一句（规矩在 App 迁移 245、268） */}
             <p>{t("retention.chats")}</p>
+            <p>{t("retention.deletedAccounts")}</p>
             <p>{t("retention.fingerprint")}</p>
           </Section>
 
@@ -154,6 +156,9 @@ export default async function PrivacyPolicyPage({ params }) {
 
           <Section title={t("deletion.title")}>
             <p>{t.rich("deletion.body", { brand: BRAND, url: DELETE_URL, link: (chunks) => <a className="text-[#64734F]" href={DELETE_URL}>{chunks}</a> })}</p>
+            {/* 跟 App help.privacy.delete.b1 / b2 同一句 */}
+            <p>{t("deletion.therapists")}</p>
+            <p>{t("deletion.customers")}</p>
           </Section>
 
           <Section title={t("minors.title")}>
