@@ -106,6 +106,8 @@ export default async function PrivacyPolicyPage({ params }) {
               <li>{t("providers.paymongo")}</li>
               {/* 11-15 App 上「自动翻译」（聊天、技师评价和自我介绍）：经我们服务器送 Google Cloud Translation，跟 App 隐私政策 help.privacy.third.b2.9 同一句 */}
               <li>{t("providers.googleTranslate")}</li>
+              {/* 12-14 App 内置客服接 AI 助手（迁移 447），跟 App 隐私政策 help.privacy.third.b2.11 同一句 */}
+              <li>{t("providers.anthropic")}</li>
             </ul>
           </Section>
 

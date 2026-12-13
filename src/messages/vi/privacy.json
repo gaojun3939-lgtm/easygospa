@@ -60,7 +60,8 @@
     "appsflyer": "AppsFlyer — đo lường quảng cáo và liên kết nào mang lại lượt cài đặt ứng dụng và đơn đặt lịch.",
     "meta": "Meta (Meta Pixel trên trang web của chúng tôi) — đo lường quảng cáo nào mang lại đơn đặt lịch trên trang web.",
     "paymongo": "PayMongo — xử lý thanh toán trực tuyến và hoàn tiền của khách hàng, phí nền tảng kỹ thuật viên nộp trực tuyến, và chuyển tiền khi kỹ thuật viên và người giới thiệu rút tiền (về GCash, Maya hoặc tài khoản ngân hàng).",
-    "googleTranslate": "Google Dịch (Cloud Translation) — dịch văn bản sang ngôn ngữ ứng dụng của bạn, chỉ dùng trong hai trường hợp: tin nhắn người kia gửi trong cuộc trò chuyện đơn hàng khi bật «Tự động dịch», và đánh giá của khách hàng cùng phần giới thiệu của kỹ thuật viên trên trang hồ sơ kỹ thuật viên (Google nhận diện ngôn ngữ trước, nếu khác ngôn ngữ ứng dụng của bạn thì dịch sang ngôn ngữ của bạn). Chỉ gửi những đoạn văn bản đó, không kèm tên, số điện thoại hay thông tin tài khoản khác; bản dịch được lưu trên máy chủ của chúng tôi, bản dịch tin nhắn được xóa cùng lịch sử trò chuyện."
+    "googleTranslate": "Google Dịch (Cloud Translation) — dịch văn bản sang ngôn ngữ ứng dụng của bạn, chỉ dùng trong hai trường hợp: tin nhắn người kia gửi trong cuộc trò chuyện đơn hàng khi bật «Tự động dịch», và đánh giá của khách hàng cùng phần giới thiệu của kỹ thuật viên trên trang hồ sơ kỹ thuật viên (Google nhận diện ngôn ngữ trước, nếu khác ngôn ngữ ứng dụng của bạn thì dịch sang ngôn ngữ của bạn). Chỉ gửi những đoạn văn bản đó, không kèm tên, số điện thoại hay thông tin tài khoản khác; bản dịch được lưu trên máy chủ của chúng tôi, bản dịch tin nhắn được xóa cùng lịch sử trò chuyện.",
+    "anthropic": "Anthropic — trợ lý AI trả lời câu hỏi hỗ trợ (xử lý tin nhắn hỗ trợ bạn gửi và thông tin đơn liên quan)."
   },
   "storage": {
     "title": "5. Lưu trữ ngoài Philippines",
