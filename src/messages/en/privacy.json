@@ -60,7 +60,8 @@
     "appsflyer": "AppsFlyer — measuring which ads and links bring app installs and bookings.",
     "meta": "Meta (Meta Pixel on our website) — measuring which ads bring website bookings.",
     "paymongo": "PayMongo — handles customers’ online payments and refunds, therapists’ online platform fee payments, and payouts when therapists and referrers withdraw (to GCash, Maya or a bank account).",
-    "googleTranslate": "Google Translate (Cloud Translation) — translates text into your app language, used only in two cases: messages from the other person in an order chat while Auto-translate is on, and customer reviews and therapist bios on a therapist's profile (Google first detects the language, and translates them into your app language if it is different). Only that text is sent, never your name, phone number or other account details; translations are stored on our servers, and chat translations are deleted together with the chat history."
+    "googleTranslate": "Google Translate (Cloud Translation) — translates text into your app language, used only in two cases: messages from the other person in an order chat while Auto-translate is on, and customer reviews and therapist bios on a therapist's profile (Google first detects the language, and translates them into your app language if it is different). Only that text is sent, never your name, phone number or other account details; translations are stored on our servers, and chat translations are deleted together with the chat history.",
+    "apple": "Apple — Sign in with Apple on iPhone."
   },
   "storage": {
     "title": "5. Storage outside the Philippines",
