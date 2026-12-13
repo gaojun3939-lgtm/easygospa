@@ -61,7 +61,8 @@
     "meta": "Meta（我们网站上的 Meta Pixel）：衡量哪些广告带来了网站预约。",
     "paymongo": "PayMongo：处理客户线上付款和退款、技师线上交平台费，以及技师和推荐人提现打款（到 GCash / Maya / 银行卡）。",
     "googleTranslate": "Google 翻译（Cloud Translation）：把文字翻译成您 App 的语言，只在两种时候用到：订单聊天开着「自动翻译」时，对方发来的文字；技师详情页上的客人评价和技师自我介绍（先让谷歌认出是什么语言，跟您 App 语言不同就翻成您的语言）。只送这几段文字，不带姓名、电话等账号资料；译文存在我们的服务器上，聊天的译文跟聊天记录一起删除。",
-    "apple": "Apple：苹果手机上的 Apple 登录。"
+    "apple": "Apple：苹果手机上的 Apple 登录。",
+    "anthropic": "Anthropic：AI 助手回答客服问题（处理您发的客服消息和相关订单信息）。"
   },
   "storage": {
     "title": "5. 在菲律宾境外存储",
