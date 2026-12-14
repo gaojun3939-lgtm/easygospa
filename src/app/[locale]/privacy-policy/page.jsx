@@ -65,6 +65,8 @@ export default async function PrivacyPolicyPage({ params }) {
               <li>{t("collect.therapists.jobRecords")}</li>
               <li>{t("collect.therapists.liveLocation")}</li>
               <li>{t("collect.therapists.safety", { brand: BRAND })}</li>
+              {/* 2026-12-14 技师「新人必学」的手写签名，跟 App help.privacy.collect.b4.7 一字不差 */}
+              <li>{t("collect.therapists.basics")}</li>
             </ul>
           </Section>
 

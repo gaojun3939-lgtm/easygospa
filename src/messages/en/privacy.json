@@ -26,7 +26,8 @@
       "identity": "Identity verification: ID type, ID number (we keep only the last 4 digits and a one-way fingerprint that stops one ID being used for several accounts), expiry date, legal name, photos of the front and back of the ID, and a selfie.",
       "jobRecords": "Job records: the time and location of arrival, job progress, earnings, platform fees, prepaid balance and wallet transactions, and credit score records (such as declined or missed offers).",
       "liveLocation": "Live location on the way: from tapping “Depart” until arrival, the therapist’s location is shared with that booking’s customer, including while the app is in the background (a notification shows while this is on). It stops on arrival and we keep only the latest point, not a route.",
-      "safety": "Safety: the emergency contact you add (name, phone number and relationship) — we may call them only if you raise a safety alert, and we never text them; and if you hold the “Safety” button, your location keeps being sent to {brand} — not to the customer — until our team closes the alert."
+      "safety": "Safety: the emergency contact you add (name, phone number and relationship) — we may call them only if you raise a safety alert, and we never text them; and if you hold the “Safety” button, your location keeps being sent to {brand} — not to the customer — until our team closes the alert.",
+      "basics": "Therapist basics: your handwritten signature, when you signed, how long the lessons took, and the requirements shown on screen when you signed — used to confirm that you completed the lessons and agreed to them."
     }
   },
   "use": {
