@@ -9,7 +9,7 @@
     "title": "1. Thông tin chúng tôi thu thập",
     "everyoneIntro": "Từ tất cả những người đặt lịch với chúng tôi hoặc sử dụng ứng dụng:",
     "everyone": {
-      "account": "Tài khoản: số điện thoại hoặc email; nếu bạn đăng nhập bằng Google, tên và ảnh đại diện Google của bạn.",
+      "account": "Tài khoản: số điện thoại hoặc email; với tài khoản đăng nhập bằng số điện thoại còn có mật khẩu đăng nhập (được mã hóa khi lưu, không ai xem được nội dung gốc); khi đăng nhập bằng Google còn có tên và ảnh đại diện Google của bạn; khi đăng nhập bằng Apple còn có tên của bạn do Apple cung cấp.",
       "profile": "Hồ sơ: tên bạn muốn được gọi, ảnh đại diện bạn tải lên, giới tính và quốc tịch (không bắt buộc).",
       "addresses": "Địa chỉ và vị trí: các địa chỉ phục vụ bạn cung cấp hoặc lưu lại, và vị trí thiết bị của bạn khi bạn cho phép.",
       "bookings": "Đơn đặt lịch: dịch vụ, thời gian, giá và trạng thái đơn, cùng các bản ghi thanh toán, hoàn tiền và số dư.",

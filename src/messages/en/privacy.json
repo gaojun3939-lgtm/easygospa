@@ -9,7 +9,7 @@
     "title": "1. Information we collect",
     "everyoneIntro": "From everyone who books with us or uses the app:",
     "everyone": {
-      "account": "Account: phone number or email; if you sign in with Google, your Google name and profile photo.",
+      "account": "Account: phone number or email; if you sign in with your phone number, your password (stored encrypted, no one can read it); if you sign in with Google, your Google name and profile photo; if you sign in with Apple, the name Apple shares with us.",
       "profile": "Profile: the name you want to be called, a profile photo you upload, gender and nationality (optional).",
       "addresses": "Addresses and location: service addresses you give or save, and your device location when you allow it.",
       "bookings": "Bookings: services, times, prices and booking status, plus payment, refund and balance records.",
