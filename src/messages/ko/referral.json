@@ -5,6 +5,7 @@
     "sub": "집에서 즐기는 마사지",
     "button": "지금 가입하기",
     "shareTitle": "EasyGoSpa 방문 마사지 · 집에서 즐기는 마사지",
+    "shareDesc": "테라피스트와 시간을 고르고, 도착 후 현금 결제도 가능해요.",
     "points": {
       "therapist": "테라피스트 선택",
       "time": "시간 선택",
@@ -24,6 +25,7 @@
     "sub": "1건당 실수령 <gold>₱650부터</gold>",
     "button": "지금 참여하기",
     "shareTitle": "EasyGoSpa 방문 마사지 테라피스트 모집",
+    "shareDesc": "한 건당 실수령 ₱650부터. 시간도 거리도 내가 정하고, 2시간 안에 정산.",
     "points": {
       "hours": "시간은 내가 결정",
       "distance": "거리는 내가 선택",

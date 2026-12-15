@@ -5,6 +5,7 @@
     "sub": "Enjoy a massage at home",
     "button": "Sign up now",
     "shareTitle": "EasyGoSpa Home Massage · Enjoy a massage at home",
+    "shareDesc": "Pick who, pick when, pay cash on arrival.",
     "points": {
       "therapist": "Pick your therapist",
       "time": "Pick your time",
@@ -24,6 +25,7 @@
     "sub": "Take home from <gold>₱650</gold> per booking",
     "button": "Join now",
     "shareTitle": "Become an EasyGoSpa home massage therapist",
+    "shareDesc": "Take home from ₱650 per booking. Your hours, your distance, paid in 2 hours.",
     "points": {
       "hours": "Set your hours",
       "distance": "Set your distance",

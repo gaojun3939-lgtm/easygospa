@@ -5,6 +5,7 @@
     "sub": "Tận hưởng massage ngay tại nhà",
     "button": "Đăng ký ngay",
     "shareTitle": "EasyGoSpa Massage tại nhà · Tận hưởng massage ngay tại nhà",
+    "shareDesc": "Chọn kỹ thuật viên, chọn giờ, trả tiền mặt khi đến cũng được.",
     "points": {
       "therapist": "Tự chọn kỹ thuật viên",
       "time": "Tự chọn giờ",
@@ -24,6 +25,7 @@
     "sub": "Thực nhận từ <gold>₱650</gold> mỗi đơn",
     "button": "Tham gia ngay",
     "shareTitle": "EasyGoSpa tuyển kỹ thuật viên massage tại nhà",
+    "shareDesc": "Thực nhận từ ₱650 mỗi đơn. Tự chọn giờ, tự chọn khoảng cách, nhận tiền trong 2 giờ.",
     "points": {
       "hours": "Tự chọn giờ làm",
       "distance": "Tự chọn khoảng cách",

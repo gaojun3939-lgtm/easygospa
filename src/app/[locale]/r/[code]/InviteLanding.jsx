@@ -32,11 +32,14 @@ export async function inviteMetadata({ params, kind }) {
   const onAppStore = await isOnAppStore();
   const t = await getTranslations({ locale, namespace: "referral" });
   const title = t(`${kind}.shareTitle`);
+  // 卡片标题下那一行小字（老板 2026-12-15「可以」）：12-03 定过「只有图和一行标题，不写介绍」，
+  // 可脸书不让这一行空着——不写它就从页面最底下的页脚抓一句「EasyGoSpa brings professional massage to you…」，
+  // 技师邀请卡上就成了对客人说的话。现在客人、技师各写一行，跟卡片图上那三格一个意思，不加新说法。
+  const description = t(`${kind}.shareDesc`);
   const card = inviteCard(kind, locale);
   return {
     title: { absolute: title },
-    // 老板嫌话多：聊天卡片只有图和一行标题，不写介绍
-    description: null,
+    description,
     ...(code ? { alternates: { ...alternatesFor(locale, `${path}/${code}`), canonical: shareUrl } } : {}),
     robots: { index: false, follow: false },
     openGraph: {
@@ -45,11 +48,13 @@ export async function inviteMetadata({ params, kind }) {
       locale: languageOf(locale).og,
       url: shareUrl,
       title,
+      description,
       images: [card],
     },
     twitter: {
       card: "summary_large_image",
       title,
+      description,
       images: [card.url],
     },
     ...(onAppStore ? { itunes: { appId: IOS_APP_ID, appArgument: kind === "therapist" && code ? `easygospa://r/${code}?j=1` : url } } : {}),

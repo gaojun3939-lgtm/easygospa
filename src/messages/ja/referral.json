@@ -5,6 +5,7 @@
     "sub": "ご自宅で楽しむマッサージ",
     "button": "今すぐ登録",
     "shareTitle": "EasyGoSpa 訪問マッサージ · ご自宅で楽しむマッサージ",
+    "shareDesc": "セラピストも時間も選べて、到着後の現金払いもOK。",
     "points": {
       "therapist": "セラピストを選べる",
       "time": "時間を選べる",
@@ -24,6 +25,7 @@
     "sub": "1件の手取り <gold>₱650から</gold>",
     "button": "今すぐ参加",
     "shareTitle": "EasyGoSpa 訪問マッサージのセラピスト募集",
+    "shareDesc": "1件あたり手取り₱650から。時間も距離も自分で決められ、2時間で入金。",
     "points": {
       "hours": "時間は自分で決める",
       "distance": "距離は自分で選ぶ",
