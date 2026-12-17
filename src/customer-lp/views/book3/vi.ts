@@ -1,0 +1,161 @@
+import type { Book3Copy, Vars } from '../BookView3'
+import { faq, referShots, SHOTS } from './shared'
+
+// 客人广告页第七版·越南语 /vi/book（测试部署才有）。照简体母版一句一句译；App 里的叫法照 App 越南语词条：
+// Mã bắt đầu（开工码）、Thêm giờ（加钟）、Mời bạn（合作那页）、Chia sẻ thẻ mời、Ví、Rút tiền、Đến ngay / Đặt lịch、
+// Nhờ bạn bè trả（找朋友付）、Đã đăng ký / Đã đặt lịch、Ảnh đời thường、Giới thiệu bản thân、Tiến độ đặt lịch。截图用主窗口 12-18 拍的本语言 App（public/images/book/vi/）。
+/** 推荐七步的示例图：这个语言自己的 App 截图 */
+const REFER = referShots('vi')
+
+export const BOOK3_VI = (v: Vars): Book3Copy => ({
+  shotLang: 'vi',
+  badge: 'Massage tại nhà trên toàn Philippines',
+  title: 'Ở nhà, tận hưởng massage',
+  title2: 'Dịch vụ massage tại nhà EasyGoSpa',
+  lead: 'Tải app để xem các kỹ thuật viên gần bạn',
+  tap: `${v.minutes} phút, từ ${v.from}`,
+  heroAlt: 'Nằm thư giãn trên ghế ở ban công nhà lúc chiều tà, bên cạnh ly vang đỏ, xem kỹ thuật viên trên app EasyGoSpa',
+  trust: [
+    { key: 'legit', title: 'Chính quy, chuyên nghiệp', text: 'Chỉ cung cấp dịch vụ massage chính quy' },
+    { key: 'licensed', title: 'Có chứng chỉ hành nghề', text: 'Xác minh danh tính, duyệt từng hồ sơ' },
+    { key: 'price', title: 'Giá rõ ràng', text: 'Xem tổng tiền trước khi đặt' },
+    { key: 'person', title: 'Đúng người đến tận nơi', text: 'Không đúng người, hoàn tiền 100%' },
+    { key: 'reviews', title: 'Đánh giá thật', text: 'Chỉ khách đã hoàn tất đơn mới được đánh giá' },
+  ],
+  howTitle: 'Cách đặt lịch',
+  howText: 'Năm bước để tận hưởng massage chuyên nghiệp tại nhà',
+  how: [
+    {
+      title: 'Xem kỹ thuật viên gần bạn',
+      text: 'Mở EasyGoSpa là thấy ngay các kỹ thuật viên gần bạn có thể đặt.',
+      shots: [{ name: SHOTS.nearby, alt: 'App EasyGoSpa: kỹ thuật viên gần bạn' }],
+    },
+    {
+      title: 'Tìm hiểu kỹ thuật viên',
+      text: 'Ngoài ảnh làm việc, bạn còn xem được ảnh đời thường và phần giới thiệu bản thân của kỹ thuật viên.',
+      shots: [
+        { name: SHOTS.detail, alt: 'App EasyGoSpa: hồ sơ kỹ thuật viên với ảnh làm việc' },
+        { name: SHOTS.life, alt: 'App EasyGoSpa: ảnh đời thường trong hồ sơ kỹ thuật viên' },
+        { name: SHOTS.intro, alt: 'App EasyGoSpa: phần giới thiệu bản thân của kỹ thuật viên' },
+      ],
+      stack: true,
+    },
+    {
+      title: 'Chọn dịch vụ và cách thanh toán',
+      text: 'Có “Đến ngay” và “Đặt lịch”. Thanh toán bằng GCash, Maya, GrabPay, ShopeePay, ngân hàng trực tuyến, quét mã QR hoặc tiền mặt.',
+      shots: [
+        { name: SHOTS.pick, alt: 'App EasyGoSpa: chọn dịch vụ và thời lượng' },
+        { name: SHOTS.now, alt: 'App EasyGoSpa: chọn Đến ngay hoặc Đặt lịch' },
+        { name: SHOTS.pay, alt: 'App EasyGoSpa: các cách thanh toán' },
+      ],
+    },
+    {
+      title: 'Theo dõi đơn theo thời gian thực',
+      text: 'Nhận đơn, xuất phát, đã đến: tiến độ đặt lịch cập nhật theo thời gian thực.',
+      shots: [{ name: SHOTS.onway, alt: 'App EasyGoSpa: tiến độ đặt lịch' }],
+    },
+    {
+      title: 'Mã bắt đầu riêng, thời gian hiển thị rõ ràng',
+      text: 'Thanh toán online xong, bạn nhận được mã bắt đầu riêng. Gặp đúng kỹ thuật viên rồi báo mã, buổi massage bắt đầu. Thời gian còn lại hiển thị trực tiếp; muốn kéo dài, bấm “Thêm giờ” trong app. Sau buổi massage, đánh giá của bạn rất quan trọng với chúng tôi.',
+      shots: [
+        { name: SHOTS.code, alt: 'App EasyGoSpa: mã bắt đầu trên trang đơn' },
+        { name: SHOTS.timer, alt: 'App EasyGoSpa: đang phục vụ, thời gian còn lại và Thêm giờ' },
+      ],
+    },
+  ],
+  priceTitle: 'Dịch vụ và giá',
+  priceText: 'Giá như nhau với mọi kỹ thuật viên. Trước khi đặt, app ghi rõ tổng tiền.',
+  svcUse: {
+    'swedish-massage': 'Động tác nhẹ nhàng, liền mạch giúp toàn thân thả lỏng dần. Hợp cho lần massage đầu tiên, hoặc khi muốn thư giãn thật sự.',
+    'deep-tissue-massage': 'Lực ấn chắc, đi sâu vào chỗ căng cứng. Hợp khi cổ vai cứng vì ngồi lâu, hoặc cơ căng sau khi tập.',
+    'thai-dry-massage': 'Không dùng dầu, ấn kết hợp kéo giãn. Hợp khi cả người cứng mỏi, hoặc không muốn cởi đồ.',
+    'hot-stone-massage': 'Đá ấm kết hợp động tác chậm rãi. Hợp khi lưng vai căng, hoặc ngồi phòng máy lạnh cả ngày.',
+    'aromatherapy-massage': 'Tinh dầu thiên nhiên, động tác rất nhẹ nhàng. Hợp khi căng thẳng, hoặc khó ngủ về đêm.',
+    'shiatsu-massage': 'Ấn bằng ngón tay và lòng bàn tay kiểu Nhật, không dùng dầu. Hợp với những chỗ nhức mỏi lâu ngày, hoặc khi bạn thích lực mạnh hơn.',
+  },
+  checkTitle: 'Chúng tôi kiểm tra từng kỹ thuật viên thế nào',
+  checks: [
+    { key: 'licensed', title: 'Có chứng chỉ hành nghề', text: 'Kỹ thuật viên đều được đào tạo và có chứng chỉ. Hồ sơ của từng người đều được chúng tôi duyệt rồi mới được nhận đơn.' },
+    { key: 'id', title: 'Đã đối chiếu giấy tờ và ảnh selfie', text: 'Trước đơn đầu tiên, giấy tờ tùy thân và ảnh selfie của mỗi kỹ thuật viên đều được đối chiếu. Ảnh bạn thấy là ảnh thật của chính người đó.' },
+    { key: 'lessons', title: 'Học xong bài bắt buộc trước', text: 'Kỹ thuật viên mới phải học xong các bài bắt buộc trong app mới được nhận đơn đầu tiên.' },
+    { key: 'credit', title: 'Lỡ hẹn bị trừ điểm tín nhiệm', text: 'Kỹ thuật viên không đến, hoặc nhận đơn rồi hủy, đều bị trừ điểm tín nhiệm. Bị trừ nhiều sẽ tạm ngừng nhận đơn một thời gian.' },
+    {
+      key: 'badge',
+      title: 'Huy hiệu Vàng, Bạc từ đánh giá thật',
+      text: v.goldRate === null ? 'Sau mỗi buổi massage, khách đều chấm điểm kỹ thuật viên.' : `Chỉ kỹ thuật viên có trên ${v.goldRate}% đánh giá tốt gần đây mới được huy hiệu Vàng, Bạc.`,
+    },
+  ],
+  refer: {
+    title: 'Mời một lần, nhận thưởng hai năm',
+    text: 'Khách hàng hoặc kỹ thuật viên đăng ký qua link của bạn, trong 2 năm cứ hoàn tất mỗi đơn là bạn nhận ₱100, vào thẳng Ví của bạn.',
+    rest: 'Chỉ cần chia sẻ một lần. Họ còn đặt lịch, còn nhận đơn, bạn còn có thu nhập.',
+    boxTitle: 'Không phải thưởng một lần, mà là mỗi đơn',
+    examples: ['1 khách hàng, đặt 100 lần trong 2 năm', '1 kỹ thuật viên, hoàn tất 100 đơn trong 2 năm'],
+    toYou: 'về tay bạn',
+    noLimit: 'Không giới hạn. Mời càng nhiều, kiếm càng nhiều.',
+    calc: {
+      title: 'Máy tính tiền giới thiệu',
+      customers: 'Số khách hàng bạn mời',
+      custTimes: 'Mỗi người đặt mấy lần mỗi tháng',
+      therapists: 'Số kỹ thuật viên bạn mời',
+      therBookings: 'Mỗi người mấy đơn mỗi tháng',
+      result: 'Thêm {x} mỗi tháng',
+      total: 'Tổng {y} trong 2 năm',
+      fine: 'Ước tính theo số bạn nhập',
+      less: 'Giảm',
+      more: 'Tăng',
+    },
+    tryHint: 'Bấm + − để thử',
+    sample: 'Mẫu',
+    sampleNote: 'Tên và số tiền chỉ là ví dụ',
+    steps: [
+      { title: 'Bấm chia sẻ', text: 'Ở mục “Mời bạn”, bấm “Chia sẻ thẻ mời”, chọn mời khách hàng hay mời kỹ thuật viên.', src: REFER[0] },
+      { title: 'Gửi đi', text: 'Gửi qua Facebook, WhatsApp hoặc nhóm chat.', src: REFER[1] },
+      { title: 'Họ đăng ký', text: 'Tiến độ hiện “Đã đăng ký”.', src: REFER[2] },
+      { title: 'Họ đặt lịch', text: 'Tiến độ hiện “Đã đặt lịch”.', src: REFER[3] },
+      { title: 'Tiền về', text: 'Họ hoàn tất mỗi đơn, ₱100 vào Ví của bạn, có thông báo tiền về.', src: REFER[4] },
+      { title: 'Đơn nào cũng có ghi nhận', text: 'Mỗi khoản hoa hồng đều có chi tiết.', src: REFER[5] },
+      { title: 'Rút tiền', text: 'Từ ₱100 là rút được về GCash, Maya hoặc tài khoản ngân hàng, vài phút là có tiền.', src: REFER[6] },
+    ],
+    rules: [
+      'Chỉ áp dụng cho người dùng mới đăng ký.',
+      'Kỹ thuật viên được tính sau khi duyệt xong và bắt đầu nhận đơn.',
+      'Đơn bị hủy, hoàn tiền không được tính.',
+      '2 năm tính từ ngày người đó đăng ký.',
+      'Bấm link của ai trước thì tính cho người đó.',
+      'Hoa hồng do EasyGoSpa trả, không trừ vào thu nhập của kỹ thuật viên.',
+      'Mỗi lần rút tiền mất phí ₱15.',
+    ],
+  },
+  letterTitle: 'Gửi bạn, người lần đầu đặt lịch',
+  letter: {
+    body: [
+      'Xin chào.',
+      'Với massage tại nhà, ai cũng lo ba điều: người đến không giống ảnh, đến nơi mới tăng giá, và làm không đủ giờ.',
+      'EasyGoSpa được làm ra vì đúng ba điều đó: người đến không phải người trong ảnh thì hoàn tiền 100%; giá chốt trước khi đặt; báo mã bắt đầu rồi mới tính giờ, xem được trên app.',
+      'Kỹ thuật viên của chúng tôi đều đã xác minh danh tính, nhận đơn nhờ tay nghề và đánh giá. Mỗi đánh giá của bạn đều rất quan trọng.',
+      'Mệt rồi thì ở nhà, massage một buổi thật đã.',
+    ],
+    sign: '— Đội ngũ EasyGoSpa',
+  },
+  faqTitle: 'Câu hỏi thường gặp',
+  faqs: [
+    faq('same', 'Nếu người đến không phải kỹ thuật viên tôi đã đặt thì sao?', 'Hoàn tiền 100%. Người đến phải đúng là kỹ thuật viên bạn đã đặt trong app, cùng một người với ảnh.'),
+    faq('cancel', 'Hủy đơn thế nào?', 'Trước khi kỹ thuật viên nhận đơn, bạn tự hủy trong app, không mất phí. Sau khi nhận đơn, muốn hủy hãy liên hệ hỗ trợ. Hủy sau khi kỹ thuật viên đã xuất phát sẽ mất phí hủy.'),
+    faq('tomorrow', 'Có đặt cho ngày mai được không?', 'Được. Chọn “Đặt lịch” để đặt hôm nay hoặc ngày mai, sớm nhất sau 1 tiếng, mỗi khung 30 phút.'),
+    faq('paid', 'Đã thanh toán online, khi họ đến còn phải trả tiền mặt không?', 'Không. Báo mã bắt đầu trên trang đơn cho kỹ thuật viên là bắt đầu phục vụ.'),
+    faq('fee', 'Ai trả phí giao dịch?', 'Phí của nền tảng thanh toán khi trả online do EasyGoSpa chịu. App ghi bao nhiêu thì bạn trả bấy nhiêu.'),
+    faq('friend', 'Không muốn trả bằng điện thoại của mình?', 'Chọn “Nhờ bạn bè trả” và gửi link thanh toán cho bạn bè.'),
+    faq('time', 'Thời gian tính thế nào?', 'Bắt đầu massage mới bắt đầu tính giờ. Trong app thấy được còn bao nhiêu phút, mấy giờ kết thúc. Đặt 90 phút là đủ 90 phút.'),
+    faq('bring', 'Kỹ thuật viên mang theo gì?', 'Khăn và dầu massage do kỹ thuật viên mang, bạn không cần chuẩn bị. Kỹ thuật viên không mang giường massage. Chỉ cần một chỗ nằm được, thường là ngay trên giường của bạn.'),
+    faq('stay', 'Tôi ở khách sạn hoặc căn hộ, có đến được không?', 'Được. Ở khách sạn: ghi tên khách sạn và số phòng vào ghi chú địa chỉ, có khách sạn yêu cầu đăng ký khách ở quầy lễ tân. Ở căn hộ: có tòa nhà yêu cầu báo trước với sảnh hoặc bảo vệ là có khách đến.'),
+    faq('gender', 'Có kỹ thuật viên nam và nữ không?', 'Có cả hai. Trong app xem được ảnh và hồ sơ của từng kỹ thuật viên. Hiện gần bạn có ai, xem theo app hiển thị.'),
+    faq('tips', 'Có cần tip không?', 'Không cần, trả đúng số tiền app hiển thị là được. Nếu bạn muốn tip, toàn bộ là của kỹ thuật viên, EasyGoSpa không lấy đồng nào, kỹ thuật viên cũng không chủ động đòi.'),
+    faq('two', 'Hai chúng tôi đều muốn massage, đặt thế nào?', 'Đặt hai đơn, mỗi người một đơn, mỗi đơn một kỹ thuật viên, chọn cùng một giờ. Một đơn chỉ có một kỹ thuật viên đến. Tài khoản mới mỗi lần chỉ có 1 đơn, nên nếu là lần đầu, người còn lại hãy đặt bằng tài khoản của mình.'),
+    faq('health', 'Tôi đang mang thai hoặc bị chấn thương, phải làm sao?', 'Hãy nói thật với kỹ thuật viên, kể cả chấn thương, dị ứng hay tình trạng sức khỏe khác. Có thể ghi vào ghi chú cho kỹ thuật viên, hoặc nhắn tin sau khi họ nhận đơn. Nếu không phù hợp để massage, kỹ thuật viên có thể từ chối.'),
+    faq('areas', 'Đặt được ở những nơi nào?', `Toàn Philippines đều đặt được. Mở EasyGoSpa là thấy các kỹ thuật viên đang rảnh gần bạn; kỹ thuật viên đi xa nhất ${v.maxKm} km, app sẽ hiện ai đến được chỗ bạn.`),
+  ],
+  areasTitle: 'Khu vực phổ biến',
+  getApp: 'Tải EasyGoSpa, đặt lịch ngay',
+  tabs: { how: 'Cách đặt', promise: 'An tâm', prices: 'Giá', getApp: 'Tải app' },
+})

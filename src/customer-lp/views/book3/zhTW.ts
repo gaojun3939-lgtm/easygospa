@@ -1,0 +1,161 @@
+import type { Book3Copy, Vars } from '../BookView3'
+import { faq, referShots, SHOTS } from './shared'
+
+// 客人廣告頁第七版·繁體 /zh-tw/book（測試部署才有）。照簡體母版 zh.ts 一句一句譯，用台灣說法（不是逐字轉繁體）：
+// 到府按摩、網路銀行、飯店、大廳、管理員、櫃檯、訊息、力道……；App 裡的叫法照 App 繁體詞條：開工碼、加鐘、合作、分享邀請卡、錢包、提現、
+// 立即上門、預約上門、找朋友付、已註冊、已下單、生活照、自我介紹。截圖用主窗口 12-18 拍的繁體 App（public/images/book/zh-tw/）。
+/** 推荐七步的示例图：这个语言自己的 App 截图 */
+const REFER = referShots('zh-tw')
+
+export const BOOK3_ZH_TW = (v: Vars): Book3Copy => ({
+  shotLang: 'zh-tw',
+  badge: '全菲律賓到府按摩',
+  title: '足不出戶，享受按摩',
+  title2: 'EasyGoSpa 到府按摩服務',
+  lead: '下載 App，即可查看您附近的技師',
+  tap: `${v.minutes} 分鐘 ${v.from} 起`,
+  heroAlt: '傍晚在自家陽台的躺椅上，旁邊一杯紅酒，用手機在 EasyGoSpa App 上看技師',
+  trust: [
+    { key: 'legit', title: '正規專業', text: '僅提供正規按摩服務' },
+    { key: 'licensed', title: '證照齊全', text: '實名認證，資格逐一審核' },
+    { key: 'price', title: '明碼標價', text: '下單前確認總價' },
+    { key: 'person', title: '本人到府', text: '非本人到府，全額退款' },
+    { key: 'reviews', title: '真實評價', text: '僅限完成訂單的顧客評價' },
+  ],
+  howTitle: '如何預約',
+  howText: '五個步驟，在家享受專業按摩',
+  how: [
+    {
+      title: '查看附近技師',
+      text: '打開 EasyGoSpa，就能查看附近可預約的技師。',
+      shots: [{ name: SHOTS.nearby, alt: 'EasyGoSpa App：您附近的技師' }],
+    },
+    {
+      title: '認識技師',
+      text: '除了工作照，還能查看技師的生活照與自我介紹。',
+      shots: [
+        { name: SHOTS.detail, alt: 'EasyGoSpa App：技師資料頁與工作照' },
+        { name: SHOTS.life, alt: 'EasyGoSpa App：技師資料頁裡的生活照' },
+        { name: SHOTS.intro, alt: 'EasyGoSpa App：技師的自我介紹' },
+      ],
+      stack: true,
+    },
+    {
+      title: '選擇項目與付款方式',
+      text: '支援「立即上門」與「預約上門」。可用 GCash、Maya、GrabPay、ShopeePay、網路銀行、掃碼或現金付款。',
+      shots: [
+        { name: SHOTS.pick, alt: 'EasyGoSpa App：選擇項目與時長' },
+        { name: SHOTS.now, alt: 'EasyGoSpa App：選擇立即上門或預約上門' },
+        { name: SHOTS.pay, alt: 'EasyGoSpa App：付款方式' },
+      ],
+    },
+    {
+      title: '即時追蹤訂單',
+      text: '接單、出發、到達，訂單進度即時更新。',
+      shots: [{ name: SHOTS.onway, alt: 'EasyGoSpa App：預約進度' }],
+    },
+    {
+      title: '專屬開工碼，服務時間清楚可見',
+      text: '線上付款後會拿到專屬開工碼，見到技師本人後告知，即開始服務。服務時間即時顯示，想延長可在 App 內「加鐘」。服務結束後，你的評價對我們很重要。',
+      shots: [
+        { name: SHOTS.code, alt: 'EasyGoSpa App：訂單頁上的開工碼' },
+        { name: SHOTS.timer, alt: 'EasyGoSpa App：服務中，剩餘時間與加鐘' },
+      ],
+    },
+  ],
+  priceTitle: '項目與價格',
+  priceText: '每位技師價格都一樣。下單前，App 裡就會寫清楚總價。',
+  svcUse: {
+    'swedish-massage': '手法輕柔連貫，讓全身慢慢放鬆。適合第一次按摩、想好好放鬆。',
+    'deep-tissue-massage': '力道沉穩，按進緊繃的地方。適合久坐肩頸僵硬、運動後肌肉緊繃。',
+    'thai-dry-massage': '不用精油，按壓加伸展。適合全身僵硬、不想脫衣服。',
+    'hot-stone-massage': '溫熱的石頭搭配緩慢手法。適合肩背緊繃、在冷氣房待了一整天。',
+    'aromatherapy-massage': '天然精油，搭配非常輕柔的手法。適合壓力大、晚上不容易入睡。',
+    'shiatsu-massage': '日式手指與掌心按壓，不用精油。適合頑固的痠痛點、喜歡力道大一點。',
+  },
+  checkTitle: '每位技師我們如何把關',
+  checks: [
+    { key: 'licensed', title: '證照齊全', text: '技師都受過訓練、持有證照。每位技師的資料都經過我們審核，才能接單。' },
+    { key: 'id', title: '證件與自拍都核對過', text: '每位技師接第一張單之前，證件和自拍都核對過。你看到的是本人的真實照片。' },
+    { key: 'lessons', title: '先修完必修課', text: '新技師要先在 App 裡修完必修課，才能接第一張單。' },
+    { key: 'credit', title: '爽約要扣信用分', text: '技師爽約，或接了單又取消，都會扣信用分。扣太多會暫停接單一段時間。' },
+    {
+      key: 'badge',
+      title: '金牌銀牌靠真實好評',
+      text: v.goldRate === null ? '顧客每次按完都會給技師評分。' : `近期好評超過 ${v.goldRate}% 的技師，才拿得到金牌、銀牌。`,
+    },
+  ],
+  refer: {
+    title: '一次邀請，兩年分紅',
+    text: '透過你的連結註冊的顧客或技師，兩年內每完成一單，你都拿 ₱100，直接進你的錢包。',
+    rest: '分享一次就夠，對方一直在預約、一直在接單，你就一直有收入。',
+    boxTitle: '不是一次性獎勵，是每一單',
+    examples: ['1 位顧客，兩年內預約 100 次', '1 位技師，兩年內完成 100 單'],
+    toYou: '歸你',
+    noLimit: '不設上限，邀請得越多，賺得越多。',
+    calc: {
+      title: '推薦試算',
+      customers: '邀請幾位顧客',
+      custTimes: '每人每月預約幾次',
+      therapists: '邀請幾位技師',
+      therBookings: '每人每月幾單',
+      result: '每月多賺 {x}',
+      total: '兩年共 {y}',
+      fine: '依你填的數字估算',
+      less: '減少',
+      more: '增加',
+    },
+    tryHint: '點 ＋ − 試試看',
+    sample: '範例',
+    sampleNote: '名字和金額為範例',
+    steps: [
+      { title: '點分享', text: '在「合作」頁點「分享邀請卡」，選擇邀請顧客或邀請技師。', src: REFER[0] },
+      { title: '傳出去', text: '傳到 Facebook、WhatsApp 或群組。', src: REFER[1] },
+      { title: '對方註冊', text: '進度顯示「已註冊」。', src: REFER[2] },
+      { title: '對方下單', text: '進度顯示「已下單」。', src: REFER[3] },
+      { title: '錢到帳', text: '對方每完成一單，₱100 進你的錢包，並有到帳通知。', src: REFER[4] },
+      { title: '每一單都有紀錄', text: '每筆佣金都有明細。', src: REFER[5] },
+      { title: '提現', text: '滿 ₱100 可提現到 GCash、Maya 或銀行帳戶，幾分鐘就到帳。', src: REFER[6] },
+    ],
+    rules: [
+      '僅限新註冊用戶。',
+      '技師審核通過、開始接單後才算。',
+      '取消、退款的訂單不算。',
+      '兩年從對方註冊當天起算。',
+      '先點了誰的連結，就算誰的。',
+      '佣金由平台支付，不從技師收入中扣除。',
+      '每筆提現手續費 ₱15。',
+    ],
+  },
+  letterTitle: '寫給第一次使用的你',
+  letter: {
+    body: [
+      '你好。',
+      '到府按摩，大家最怕三件事：來的人跟照片不一樣、到了臨時加價、時間按不滿。',
+      'EasyGoSpa 就是針對這三件事打造的：來的人跟照片上不是同一位，就全額退款；價格下單前就確定；報了開工碼才開始計時，App 上看得到。',
+      '我們的技師都經過實名審核，靠手藝和評價接單，你的每一則評價都很重要。',
+      '累了，就在家好好按一次。',
+    ],
+    sign: '—— EasyGoSpa 團隊',
+  },
+  faqTitle: '常見問題',
+  faqs: [
+    faq('same', '來的不是我約的技師怎麼辦？', '全額退款。到府的必須是你在 App 裡預約的那一位，跟技師照片上是同一個人。'),
+    faq('cancel', '怎麼取消？', '技師接單前，可以在 App 裡自行取消，不收費。接單後要取消，請聯絡客服。技師出發後取消，會收取取消費。'),
+    faq('tomorrow', '可以約明天嗎？', '可以。選「預約上門」，可以約今天、明天，最早 1 小時後，每半小時一個時段。'),
+    faq('paid', '線上付過了，到了還要付現金嗎？', '不用。把訂單頁上的開工碼告訴技師，就開始服務。'),
+    faq('fee', '手續費誰出？', '線上付款的支付平台手續費由 EasyGoSpa 負擔，App 上寫多少就付多少。'),
+    faq('friend', '不想用自己的手機付款？', '選「找朋友付」，傳一個付款連結給朋友。'),
+    faq('time', '時間怎麼算？', '按摩開始才開始計時。App 裡看得到還剩幾分鐘、幾點結束。約 90 分鐘，就按足 90 分鐘。'),
+    faq('bring', '技師會帶什麼？', '毛巾和按摩油由技師帶，你不用準備。技師不帶按摩床，有個能躺的地方就行，通常就在你自己的床上。'),
+    faq('stay', '我住飯店或公寓，可以來嗎？', '可以。住飯店：把飯店名稱和房號寫進地址備註，有些飯店要在櫃檯登記訪客。住公寓：有些大樓要先跟大廳或管理員說一聲有訪客。'),
+    faq('gender', '有男技師、女技師嗎？', '都有。App 裡看得到每位技師的照片和資料。目前附近有哪些技師，以 App 裡顯示的為準。'),
+    faq('tips', '要給小費嗎？', '不用，依 App 上顯示的金額付款即可。你願意給小費的話，全部歸技師，EasyGoSpa 一毛不抽，技師也不會主動要。'),
+    faq('two', '我們兩個人都想按，怎麼約？', '約兩張單，一人一張，各約一位技師、選同一個時間。一張單只來一位技師。新帳號一次只能有 1 張單，所以第一次預約的話，另一位請用自己的帳號預約。'),
+    faq('health', '我懷孕了或有傷，怎麼辦？', '請如實告訴技師，包括受傷、過敏或其他身體狀況。可以寫在給技師的備註裡，也可以在技師接單後傳訊息告知。不適合按摩的，技師可以拒絕。'),
+    faq('areas', '哪些地方可以約？', `全菲律賓都能約。打開 EasyGoSpa 就能看到你附近有空的技師；技師最遠到 ${v.maxKm} 公里，App 裡會顯示誰能到你那裡。`),
+  ],
+  areasTitle: '熱門地區',
+  getApp: '下載 EasyGoSpa，現在就預約',
+  tabs: { how: '如何預約', promise: '保障', prices: '價格', getApp: '下載 App' },
+})

@@ -5,6 +5,7 @@ import { Download, Sparkles, Store, Tag } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Link, usePathname } from '@/i18n/navigation'
 import { useGoApp } from './AppButton'
+import { isCustomerBookPath } from '@/lib/customerLanding.mjs'
 
 // 手机底部浮起来的一排（11-15 照 easygospa.ph「像我们 App」那套，老板「照这个改」；照我们 App 的底栏）：
 // 服务项目 / 价格 / 门店（官网菜单里的栏目，四样以内），右边绿色「下载 App」——手机上直接去商店，商店没开回首页下载区。
@@ -27,6 +28,8 @@ export default function TabBar() {
   }, [pathname])
 
   if (pathname.startsWith('/r/') || pathname === '/r' || pathname.startsWith('/join/') || pathname.startsWith('/pay/')) return null
+  // 给客人的广告页 /book 有自己的底栏（怎么约 / 保障 / 价格 / 下载 App，只在本页里跳），全站这条不放（12-18）
+  if (isCustomerBookPath(pathname)) return null
 
   const items = [
     { href: '/services', label: t('services'), Icon: Sparkles },

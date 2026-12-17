@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { captureAdAttribution } from '@/lib/adAttribution.mjs';
 import { trackMetaEvent as trackEvent } from '@/lib/metaPixelTrack';
 import { isFriendPayPath } from '@/lib/friendPay.mjs';
+import { isCustomerBookPath, isLiveHost, stripLocale } from '@/lib/customerLanding.mjs';
 
 // Meta Pixel(批A 投流引擎的旁路眼睛):记录官网访客与下单动作,回传 Meta 让广告越投越准,
 // 并为将来"追官网来过没下单的人"攒受众。
@@ -18,7 +19,13 @@ const PIXEL_ID = String(process.env.NEXT_PUBLIC_META_PIXEL_ID || '').trim();
 export { trackMetaEvent, identifyMetaUser } from '@/lib/metaPixelTrack';
 
 // 2026-12-01 找朋友付付款页 /pay/<链接号>：链接号不进统计（不进我们的底稿、也不往 Meta 报），这一页两件事都不跑
-const skipHere = () => typeof window !== 'undefined' && isFriendPayPath(window.location.pathname.replace(/^\/(zh-hans|zh-hant|ja|ko|vi|th)(?=\/)/, ''));
+// 2026-12-18 给客人的广告页 /book：照 easygospa.ph，只在正式域名记（预览网址、本机都不记，免得各窗口测试时往老板的广告数据里报假的打开）
+const skipHere = () => {
+  if (typeof window === 'undefined') return false;
+  const path = stripLocale(window.location.pathname);
+  if (isFriendPayPath(path)) return true;
+  return isCustomerBookPath(path) && !isLiveHost(window.location.hostname);
+};
 
 export default function MetaPixel() {
   useEffect(() => {

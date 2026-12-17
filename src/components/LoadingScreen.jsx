@@ -5,12 +5,14 @@ import { useTranslations } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
 import BrandMark from "./BrandMark";
 import { isFriendPayPath } from "@/lib/friendPay.mjs";
+import { isCustomerBookPath } from "@/lib/customerLanding.mjs";
 
 export default function LoadingScreen() {
   const pathname = usePathname();
   // 推荐页不出全站加载画面：客人从聊天点进来要马上看到按钮（2026-11-03）
   // 找朋友付付款页（/pay/<链接号>）也不出：朋友点开要马上看到付多少（2026-12-01）
-  if (pathname === "/" || pathname?.startsWith("/r/") || pathname?.startsWith("/join/") || isFriendPayPath(pathname)) return null;
+  // 给客人的广告页 /book 也不出（12-18）：从脸书广告点进来要马上看到第一屏
+  if (pathname === "/" || pathname?.startsWith("/r/") || pathname?.startsWith("/join/") || isFriendPayPath(pathname) || isCustomerBookPath(pathname)) return null;
   return <LoadingOverlay />;
 }
 
