@@ -1671,6 +1671,14 @@ html[data-hero="in"] .header[data-solid="0"] .lang-pill:hover { background: rgba
    第二版（12-17 傍晚）：第一屏深色底 + 手机框技师墙截图 → 怎么约 4 步（每步 App 截图）→ 保障大块 → 技师怎么把关 → 技师 → 价钱 → 问答 → 下载
    ===================================================================== */
 .header[data-bare] .wrap { justify-content: space-between; }
+/* 客人广告页顶栏「下载 App」小按钮（12-18 老板「加」，照 easygospa.ph b139eb4）：选语言左边，深橄榄实底白字，比选语言显眼、比第一屏商店大按钮小。
+   官网版只在宽 ≥ 768 出（跟底下那条 .eg-tabbar 同一个断点，任何宽度钉住的下载按钮只有一个）；宽 < 768 顶栏跟原来一模一样 */
+.bk-get { display: inline-flex; flex: none; align-items: center; height: 44px; margin-left: auto; padding: 0 20px; border-radius: 999px; background: var(--brand-deep); color: #fff; font-size: 15px; font-weight: 600; line-height: 1; white-space: nowrap; text-decoration: none; box-shadow: 0 6px 16px -8px rgba(85, 99, 63, 0.7); transition: background 0.2s, transform 0.2s; }
+.bk-get:hover { background: var(--ink); }
+.bk-get:active { transform: scale(0.97); }
+.bk-get:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+@media (min-width: 768px) { .header[data-bare] .wrap { gap: 14px; } .header[data-bare] .brand { flex: none; } }
+@media (max-width: 767px) { .bk-get { display: none; } }
 /* 客人广告页 /book 右上角的八种语言菜单（12-18 老板「为什么 不加语言选择」，BookLangMenu）：照爱彼迎、客路——
    地球图标 + 当前语言的胶囊按钮（44 高好点）；电脑点开是按钮下面一块下拉小面板，手机是从底下弹上来的一块，一行 54 高 */
 .bk-lang { position: relative; flex: none; }

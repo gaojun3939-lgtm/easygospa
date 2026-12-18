@@ -158,4 +158,5 @@ export const BOOK3_KO = (v: Vars): Book3Copy => ({
   areasTitle: '인기 지역',
   getApp: 'EasyGoSpa 다운로드하고 지금 예약하세요',
   tabs: { how: '예약 방법', promise: '안심', prices: '가격', getApp: '앱 받기' },
+  headGet: { full: '앱 다운로드', short: '앱 받기' },
 })

@@ -158,4 +158,5 @@ export const BOOK3_JA = (v: Vars): Book3Copy => ({
   areasTitle: '人気のエリア',
   getApp: 'EasyGoSpa をダウンロードして、今すぐ予約',
   tabs: { how: 'ご予約の流れ', promise: '安心', prices: '料金', getApp: 'アプリを入手' },
+  headGet: { full: 'アプリをダウンロード', short: 'ダウンロード', tiny: 'アプリ' },
 })

@@ -90,6 +90,8 @@ export type Book3Copy = {
   areasTitle: string
   getApp: string
   tabs: { how: string; promise: string; prices: string; getApp: string }
+  /** 顶栏右边「下载 App」小按钮（12-18 老板「加」）：官网只用 full（只在电脑、平板宽 ≥ 768 出，手机有底下那条）；short、tiny 跟 easygospa.ph 同一个形状，那边手机用 */
+  headGet: { full: string; short: string; tiny?: string }
 }
 
 const CHECK_ICONS = { licensed: BadgeCheck, id: IdCard, lessons: GraduationCap, credit: CalendarX, badge: Medal }
@@ -132,7 +134,22 @@ export default async function BookView3({ lang, copy }: { lang: Lang; copy: (v: 
   return (
     <>
       {/* 这页顶上没有深色图：顶栏一直是实底深字（solid），第一屏自己让出顶栏的高度 */}
-      <SiteHeader lang={siteLang} solid bare langPick={<BookLangMenu lang={lang} title={g.header.langAria} closeLabel={g.header.closeMenu} />} />
+      {/* 顶栏右边：「下载 App」小按钮 + 选语言（12-18 老板看顶栏问「为什么这个地方没加 下载app？」→「加」，照 easygospa.ph b139eb4）。
+          官网版跟底下那条（如何预约 / 保障 / 价格 / 下载 App）同一个断点：宽 ≥ 768 底下那条不出，才出这个按钮；宽 < 768 顶栏跟原来一模一样
+          （主窗口 12-18：任何宽度钉住的下载按钮只有一个）。记号 lp-customer-com-<语言>-header，跟第一屏、底下那条分得开 */}
+      <SiteHeader
+        lang={siteLang}
+        solid
+        bare
+        langPick={
+          <>
+            <a className="bk-get" href={appHref(`${via}-header`, lang)} rel="nofollow" data-spot="header">
+              {t.headGet.full}
+            </a>
+            <BookLangMenu lang={lang} title={g.header.langAria} closeLabel={g.header.closeMenu} />
+          </>
+        }
+      />
       <main className="bk bk3 bk5">
         {/* 第一屏卖感觉（12-18 老板改定「换成阳台」）：傍晚半躺在阳台躺椅上看手机笑（手机里是我们 App 首页真截图），小桌上红酒和书，背后城市和夕阳。
             电脑图整张靠右、不裁，左边米色接着图左边的天空，字压在天空那块，红酒杯（图宽 51–56%）、手机屏幕（58–63%）、脸一点不盖；

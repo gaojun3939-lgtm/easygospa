@@ -158,4 +158,5 @@ export const BOOK3_VI = (v: Vars): Book3Copy => ({
   areasTitle: 'Khu vực phổ biến',
   getApp: 'Tải EasyGoSpa, đặt lịch ngay',
   tabs: { how: 'Cách đặt', promise: 'An tâm', prices: 'Giá', getApp: 'Tải app' },
+  headGet: { full: 'Tải ứng dụng', short: 'Tải app' },
 })

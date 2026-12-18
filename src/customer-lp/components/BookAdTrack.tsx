@@ -61,7 +61,8 @@ export default function BookAdTrack() {
       // 只在点击（含中键）时记，右键菜单不算
       if (e.type === 'auxclick' && e.button !== 1) return
       if (!isLiveHost(window.location.hostname)) return
-      trackMetaEvent('Lead', { content_name: 'customer_app_download', platform: appLinkPlatform() })
+      // placement：哪个按钮（顶栏那个带 data-spot="header"，12-18）；广告进来的人链接记号换成了 fb-…，靠这个分
+      trackMetaEvent('Lead', { content_name: 'customer_app_download', platform: appLinkPlatform(), placement: a.dataset.spot || 'page' })
     }
     // 抢在浏览器跳走之前改好链接、记好事件
     document.addEventListener('click', onClick, true)

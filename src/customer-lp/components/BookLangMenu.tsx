@@ -89,7 +89,9 @@ export default function BookLangMenu({ lang, title, closeLabel }: { lang: Lang; 
         onClick={() => setOpen((o) => (o ? null : window.matchMedia(SHEET_MQ).matches ? 'sheet' : 'drop'))}
       >
         <Globe size={18} strokeWidth={1.8} aria-hidden="true" />
-        <span lang={HREFLANG[lang]}>{NAME[lang]}</span>
+        <span className="bk-lang-name" lang={HREFLANG[lang]}>
+          {NAME[lang]}
+        </span>
         <ChevronDown className="bk-lang-chev" size={16} strokeWidth={2} aria-hidden="true" />
       </button>
       {open === 'drop' ? (
