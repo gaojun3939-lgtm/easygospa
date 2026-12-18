@@ -1,21 +1,21 @@
 {
   "site": {
-    "title": "EasyGoSpa | Manila 高端上门按摩服务",
-    "description": "EasyGoSpa 专业上门按摩：预约持证上岗、实名认证的技师，上门到家中、公寓或酒店。现已在马尼拉开通。",
-    "keywords": "马尼拉上门按摩, 马尼拉按摩, 马尼拉酒店按摩, 菲律宾上门按摩, 上门SPA, 瑞典按摩, 深层按摩, 泰式按摩, 精油按摩, EasyGoSpa",
-    "ogTitle": "EasyGoSpa | Manila 专业上门按摩",
-    "ogDescription": "专业上门按摩，技师上门到家中、公寓或酒店。现已在马尼拉开通。",
-    "twitterTitle": "EasyGoSpa | Manila 上门按摩",
-    "twitterDescription": "在 Metro Manila 预约专业上门按摩服务。"
+    "title": "EasyGoSpa | 全菲律宾高端上门按摩服务",
+    "description": "EasyGoSpa 专业上门按摩：预约持证上岗、实名认证的技师，上门到家中、公寓或酒店。全菲律宾均可预约。",
+    "keywords": "菲律宾上门按摩, 菲律宾按摩, 菲律宾酒店按摩, 上门SPA, 瑞典按摩, 深层按摩, 泰式按摩, 精油按摩, EasyGoSpa",
+    "ogTitle": "EasyGoSpa | 全菲律宾专业上门按摩",
+    "ogDescription": "专业上门按摩，技师上门到家中、公寓或酒店。全菲律宾均可预约。",
+    "twitterTitle": "EasyGoSpa | 全菲律宾上门按摩",
+    "twitterDescription": "全菲律宾预约专业上门按摩服务。"
   },
   "services": {
     "title": "高端服务 | EasyGoSpa 高端上门按摩",
-    "description": "Metro Manila 上门按摩，所有项目明码标价：瑞典按摩、深层按摩、指压按摩、泰式按摩、热石按摩及芳香疗法按摩，由持证上岗、实名认证的技师 24/7 上门到您的酒店、公寓或家中。",
-    "ogDescription": "Metro Manila 专业上门按摩——查看所有项目及价格。"
+    "description": "全菲律宾上门按摩，所有项目明码标价：瑞典按摩、深层按摩、指压按摩、泰式按摩、热石按摩及芳香疗法按摩，由持证上岗、实名认证的技师 24/7 上门到您的酒店、公寓或家中。",
+    "ogDescription": "全菲律宾专业上门按摩——查看所有项目及价格。"
   },
   "pricing": {
-    "title": "价格 | EasyGoSpa Manila 上门按摩",
-    "description": "Metro Manila 上门按摩的真实价格。无需小费，可到场付现金或在 App 里线上付款。"
+    "title": "价格 | EasyGoSpa 全菲律宾上门按摩",
+    "description": "全菲律宾上门按摩的真实价格。无需小费，可到场付现金或在 App 里线上付款。"
   },
   "contact": {
     "title": "联系我们"
