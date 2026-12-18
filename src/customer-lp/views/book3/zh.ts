@@ -170,5 +170,5 @@ export const BOOK3_ZH = (v: Vars): Book3Copy => ({
   areasTitle: '热门地区',
   getApp: '下载 EasyGoSpa，现在就约',
   tabs: { how: '如何预约', promise: '保障', prices: '价格', getApp: '下载 App' },
-  headGet: { full: '下载 App', short: '下载 App', tiny: '下载' },
+  headGet: '下载 App',
 })

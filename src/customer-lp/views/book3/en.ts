@@ -156,5 +156,5 @@ export const BOOK3_EN = (v: Vars): Book3Copy => ({
   areasTitle: 'Popular areas',
   getApp: 'Get EasyGoSpa and book now',
   tabs: { how: 'How to book', promise: 'Safety', prices: 'Prices', getApp: 'Get the app' },
-  headGet: { full: 'Get the app', short: 'Get app' },
+  headGet: 'Get the app',
 })

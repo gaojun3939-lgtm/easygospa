@@ -157,5 +157,5 @@ export const BOOK3_TL = (v: Vars): Book3Copy => ({
   areasTitle: 'Mga sikat na lugar',
   getApp: 'I-download ang EasyGoSpa at mag-book na',
   tabs: { how: 'Mag-book', promise: 'Kaligtasan', prices: 'Presyo', getApp: 'I-download' },
-  headGet: { full: 'I-download ang app', short: 'I-download', tiny: 'Get app' },
+  headGet: 'I-download ang app',
 })

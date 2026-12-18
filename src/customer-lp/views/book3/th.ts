@@ -159,5 +159,5 @@ export const BOOK3_TH = (v: Vars): Book3Copy => ({
   areasTitle: 'พื้นที่ยอดนิยม',
   getApp: 'ดาวน์โหลด EasyGoSpa จองเลย',
   tabs: { how: 'วิธีจอง', promise: 'มั่นใจ', prices: 'ราคา', getApp: 'ดาวน์โหลด' },
-  headGet: { full: 'ดาวน์โหลดแอป', short: 'ดาวน์โหลด', tiny: 'โหลดแอป' },
+  headGet: 'ดาวน์โหลดแอป',
 })

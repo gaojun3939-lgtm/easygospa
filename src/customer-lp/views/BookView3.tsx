@@ -90,8 +90,8 @@ export type Book3Copy = {
   areasTitle: string
   getApp: string
   tabs: { how: string; promise: string; prices: string; getApp: string }
-  /** 顶栏右边「下载 App」小按钮（12-18 老板「加」）：官网只用 full（只在电脑、平板宽 ≥ 768 出，手机有底下那条）；short、tiny 跟 easygospa.ph 同一个形状，那边手机用 */
-  headGet: { full: string; short: string; tiny?: string }
+  /** 顶栏右边「下载 App」小按钮（12-18 老板「加」）：只在电脑、平板（宽 ≥ 768）出，手机上底下那条已经有 */
+  headGet: string
 }
 
 const CHECK_ICONS = { licensed: BadgeCheck, id: IdCard, lessons: GraduationCap, credit: CalendarX, badge: Medal }
@@ -144,7 +144,7 @@ export default async function BookView3({ lang, copy }: { lang: Lang; copy: (v: 
         langPick={
           <>
             <a className="bk-get" href={appHref(`${via}-header`, lang)} rel="nofollow" data-spot="header">
-              {t.headGet.full}
+              {t.headGet}
             </a>
             <BookLangMenu lang={lang} title={g.header.langAria} closeLabel={g.header.closeMenu} />
           </>

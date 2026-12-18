@@ -1677,7 +1677,6 @@ html[data-hero="in"] .header[data-solid="0"] .lang-pill:hover { background: rgba
 .bk-get:hover { background: var(--ink); }
 .bk-get:active { transform: scale(0.97); }
 .bk-get:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-@media (min-width: 768px) { .header[data-bare] .wrap { gap: 14px; } .header[data-bare] .brand { flex: none; } }
 @media (max-width: 767px) { .bk-get { display: none; } }
 /* 客人广告页 /book 右上角的八种语言菜单（12-18 老板「为什么 不加语言选择」，BookLangMenu）：照爱彼迎、客路——
    地球图标 + 当前语言的胶囊按钮（44 高好点）；电脑点开是按钮下面一块下拉小面板，手机是从底下弹上来的一块，一行 54 高 */
