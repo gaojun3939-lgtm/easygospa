@@ -7,7 +7,7 @@
   "pages": {
     "home": {
       "name": "首頁",
-      "description": "Metro Manila 各地專業到府按摩"
+      "description": "全菲律賓各地專業到府按摩"
     },
     "services": {
       "name": "服務項目",
@@ -43,7 +43,7 @@
     },
     "coverage": {
       "name": "服務範圍",
-      "description": "我們在 Metro Manila 的服務地區"
+      "description": "我們在菲律賓的服務地區"
     }
   },
   "treatmentNotes": {

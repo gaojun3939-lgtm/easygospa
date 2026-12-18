@@ -7,7 +7,7 @@
   "pages": {
     "home": {
       "name": "ホーム",
-      "description": "Metro Manila全域のプロの訪問マッサージ"
+      "description": "フィリピン全土のプロの訪問マッサージ"
     },
     "services": {
       "name": "メニュー",
@@ -43,7 +43,7 @@
     },
     "coverage": {
       "name": "対応エリア",
-      "description": "Metro Manilaの対応エリア"
+      "description": "フィリピンの対応エリア"
     }
   },
   "treatmentNotes": {

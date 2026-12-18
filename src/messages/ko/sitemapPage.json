@@ -7,7 +7,7 @@
   "pages": {
     "home": {
       "name": "홈",
-      "description": "Metro Manila 전역 전문 방문 마사지"
+      "description": "필리핀 전역 전문 방문 마사지"
     },
     "services": {
       "name": "서비스",
@@ -43,7 +43,7 @@
     },
     "coverage": {
       "name": "서비스 지역",
-      "description": "Metro Manila 내 서비스 지역"
+      "description": "필리핀 내 서비스 지역"
     }
   },
   "treatmentNotes": {

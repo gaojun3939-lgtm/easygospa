@@ -2,9 +2,9 @@
   "hero": {
     "title1": "Stay in.",
     "title2": "Enjoy a massage.",
-    "available": "Now in Metro Manila",
+    "available": "Now Across the Philippines",
     "scan": "Scan with your phone to get the app",
-    "videoLabel": "Opening film: a booking is confirmed in the app, the camera dives into the map pin, pulls out to the Earth and flies down into Manila; therapist Mia walks through a hotel lobby, arrives at the room door, warms the oil in her hands and smiles at the camera",
+    "videoLabel": "Opening film: a booking is confirmed in the app, the camera dives into the map pin, pulls out to the Earth and flies down into a city in the Philippines; therapist Mia walks through a hotel lobby, arrives at the room door, warms the oil in her hands and smiles at the camera",
     "badgePlay": "GET IT ON",
     "badgeApple": "Download on the",
     "ch1": "Book",
@@ -70,7 +70,7 @@
   "services": {
     "pill": "Our Services",
     "title1": "Home Massage Services",
-    "title2": "in Metro Manila",
+    "title2": "across the Philippines",
     "lead": "Every treatment and price, listed. Choose your therapist when you book.",
     "all": "Explore All Services"
   },
@@ -78,7 +78,7 @@
     "pill": "Why EasyGoSpa",
     "title1": "Premium Home Massage,",
     "title2": "Delivered to Your Door",
-    "lead": "Professional massage at your hotel, condo or home across Metro Manila, with clear prices. Pay in cash when your therapist arrives, or online in the app.",
+    "lead": "Professional massage at your hotel, condo or home across the Philippines, with clear prices. Pay in cash when your therapist arrives, or online in the app.",
     "from": {
       "label": "60-minute massage"
     },
@@ -130,14 +130,14 @@
     "eyebrow": "Professional Home Massage",
     "title1": "The EasyGoSpa Standard",
     "title2": "Professional Service You Can Trust",
-    "lead": "EasyGoSpa brings professional massage to your home, condo or hotel. Now available in Manila, with more cities on the way.",
+    "lead": "EasyGoSpa brings professional massage to your home, condo or hotel. Available across the Philippines.",
     "verified": {
       "title": "Licensed & Verified Therapists",
       "text": "Professionally trained and carefully screened therapists."
     },
     "fast": {
       "title": "Fast Arrival",
-      "text": "Quick therapist dispatch across Metro Manila."
+      "text": "Quick therapist dispatch across the Philippines."
     },
     "private": {
       "title": "Safe & Private",
@@ -169,7 +169,7 @@
     "scanAny": "Scan with your phone to get the app"
   },
   "areas": {
-    "title": "Serving Metro Manila, Day and Night"
+    "title": "Serving the Philippines, Day and Night"
   },
   "faq": {
     "title": "Good to Know",
@@ -187,7 +187,7 @@
     },
     "where": {
       "q": "Where do you come?",
-      "a": "To your home, condo or hotel room in our service areas across Metro Manila, day or night.",
+      "a": "To your home, condo or hotel room in our service areas across the Philippines, day or night.",
       "tag": "Service area"
     },
     "choose": {

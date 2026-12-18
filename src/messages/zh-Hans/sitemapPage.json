@@ -7,7 +7,7 @@
   "pages": {
     "home": {
       "name": "首页",
-      "description": "Metro Manila 全区专业上门按摩"
+      "description": "全菲律宾专业上门按摩"
     },
     "services": {
       "name": "服务项目",
@@ -43,7 +43,7 @@
     },
     "coverage": {
       "name": "服务范围",
-      "description": "我们在 Metro Manila 的服务区域"
+      "description": "我们在菲律宾的服务区域"
     }
   },
   "treatmentNotes": {

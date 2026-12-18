@@ -7,7 +7,7 @@
   "pages": {
     "home": {
       "name": "หน้าแรก",
-      "description": "บริการนวดถึงบ้านแบบมืออาชีพทั่ว Metro Manila"
+      "description": "บริการนวดถึงบ้านแบบมืออาชีพทั่วฟิลิปปินส์"
     },
     "services": {
       "name": "บริการ",
@@ -43,7 +43,7 @@
     },
     "coverage": {
       "name": "พื้นที่ให้บริการ",
-      "description": "พื้นที่ที่เราให้บริการทั่ว Metro Manila"
+      "description": "พื้นที่ที่เราให้บริการทั่วฟิลิปปินส์"
     }
   },
   "treatmentNotes": {
