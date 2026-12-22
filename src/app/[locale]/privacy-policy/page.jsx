@@ -67,6 +67,8 @@ export default async function PrivacyPolicyPage({ params }) {
               <li>{t("collect.therapists.safety", { brand: BRAND })}</li>
               {/* 2026-12-14 技师「新人必学」的手写签名，跟 App help.privacy.collect.b4.7 一字不差 */}
               <li>{t("collect.therapists.basics")}</li>
+              {/* 2026-12-23 Meta 招募广告（技师登录手机号加密后给 Meta 找相似的人），跟 App help.privacy.collect.b4.8 一字不差 */}
+              <li>{t("collect.therapists.recruitAds")}</li>
             </ul>
           </Section>
 
@@ -112,6 +114,8 @@ export default async function PrivacyPolicyPage({ params }) {
               <li>{t("providers.apple")}</li>
               {/* 12-14 App 内置客服接 AI 助手（迁移 447），跟 App 隐私政策 help.privacy.third.b2.11 同一句 */}
               <li>{t("providers.anthropic")}</li>
+              {/* 12-23 Meta 招募广告，跟 App 隐私政策 help.privacy.third.b2.12 同一句 */}
+              <li>{t("providers.metaRecruit")}</li>
             </ul>
           </Section>
 

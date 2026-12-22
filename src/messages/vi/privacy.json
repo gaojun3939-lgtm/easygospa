@@ -2,7 +2,7 @@
   "title": "Chính sách quyền riêng tư",
   "metaDescription": "Cách {brand} thu thập, sử dụng và bảo vệ thông tin cá nhân của bạn trên trang web và trong ứng dụng {brand}.",
   "lastUpdated": "Cập nhật lần cuối: {date}",
-  "updatedDate": "18 tháng 12 năm 2026",
+  "updatedDate": "23 tháng 12 năm 2026",
   "languageNotice": "Trang này là bản dịch. Nếu có khác biệt giữa bản tiếng Anh và bản dịch, bản tiếng Anh được ưu tiên áp dụng.",
   "intro": "{company} (“{brand}”, “chúng tôi”, “của chúng tôi”) vận hành trang web {brand}, ứng dụng {brand} và dịch vụ massage tại nhà trên toàn Philippines. Chính sách này giải thích chúng tôi thu thập những thông tin cá nhân nào, vì sao thu thập, ai có thể xem, lưu giữ trong bao lâu và bạn có những quyền gì. Chính sách áp dụng cho cả trang web và ứng dụng. Chúng tôi tuân thủ Đạo luật Quyền riêng tư dữ liệu năm 2012 của Philippines (Đạo luật Cộng hòa số 10173).",
   "collect": {
@@ -27,7 +27,8 @@
       "jobRecords": "Lịch sử công việc: thời gian và vị trí đến nơi, tiến độ công việc, thu nhập, phí nền tảng, số dư đã nạp và giao dịch ví, cùng bản ghi điểm tín nhiệm (chẳng hạn các đơn đã từ chối hoặc bỏ lỡ).",
       "liveLocation": "Vị trí trực tiếp trên đường đi: từ lúc chạm “Khởi hành” cho đến khi đến nơi, vị trí của kỹ thuật viên được chia sẻ với khách hàng của đơn đó, kể cả khi ứng dụng chạy nền (trong thời gian này có thông báo hiển thị). Việc chia sẻ dừng khi đến nơi và chúng tôi chỉ giữ vị trí gần nhất, không giữ lộ trình.",
       "safety": "An toàn: người liên hệ khẩn cấp bạn thêm (tên, số điện thoại và mối quan hệ) — chúng tôi chỉ có thể gọi cho người này khi bạn phát cảnh báo an toàn, và không bao giờ nhắn tin cho họ; nếu bạn giữ nút “Báo động khẩn cấp”, vị trí của bạn sẽ liên tục được gửi đến {brand} — không gửi cho khách hàng — cho đến khi đội ngũ của chúng tôi đóng cảnh báo.",
-      "basics": "Bài học bắt buộc: chữ ký tay của bạn, thời điểm ký, thời gian học và các yêu cầu hiển thị trên màn hình khi ký, dùng để xác nhận bạn đã học xong và đồng ý."
+      "basics": "Bài học bắt buộc: chữ ký tay của bạn, thời điểm ký, thời gian học và các yêu cầu hiển thị trên màn hình khi ký, dùng để xác nhận bạn đã học xong và đồng ý.",
+      "recruitAds": "Quảng cáo tuyển dụng: chúng tôi gửi số điện thoại đăng nhập của bạn ở dạng đã mã hóa (băm) cho Meta (Facebook, Instagram). Meta dùng số này để nhận ra tài khoản của bạn, hiển thị quảng cáo tuyển dụng của chúng tôi cho những người tương tự kỹ thuật viên hiện tại và ngừng hiển thị các quảng cáo đó cho bạn. Không áp dụng cho tài khoản đã từng đăng ký hoặc đăng nhập trên iPhone. Nếu không muốn tham gia, hãy báo cho chúng tôi bất cứ lúc nào qua “Trung tâm trợ giúp” trong ứng dụng, chúng tôi sẽ xóa số của bạn khỏi danh sách."
     }
   },
   "use": {
@@ -63,7 +64,8 @@
     "paymongo": "PayMongo — xử lý thanh toán trực tuyến và hoàn tiền của khách hàng, phí nền tảng kỹ thuật viên nộp trực tuyến, và chuyển tiền khi kỹ thuật viên và người giới thiệu rút tiền (về GCash, Maya hoặc tài khoản ngân hàng).",
     "googleTranslate": "Google Dịch (Cloud Translation) — dịch văn bản sang ngôn ngữ ứng dụng của bạn, chỉ dùng trong hai trường hợp: tin nhắn người kia gửi trong cuộc trò chuyện đơn hàng khi bật «Tự động dịch», và đánh giá của khách hàng cùng phần giới thiệu của kỹ thuật viên trên trang hồ sơ kỹ thuật viên (Google nhận diện ngôn ngữ trước, nếu khác ngôn ngữ ứng dụng của bạn thì dịch sang ngôn ngữ của bạn). Chỉ gửi những đoạn văn bản đó, không kèm tên, số điện thoại hay thông tin tài khoản khác; bản dịch được lưu trên máy chủ của chúng tôi, bản dịch tin nhắn được xóa cùng lịch sử trò chuyện.",
     "apple": "Apple — đăng nhập bằng Apple trên iPhone.",
-    "anthropic": "Anthropic — trợ lý AI trả lời câu hỏi hỗ trợ (xử lý tin nhắn hỗ trợ bạn gửi và thông tin đơn liên quan)."
+    "anthropic": "Anthropic — trợ lý AI trả lời câu hỏi hỗ trợ (xử lý tin nhắn hỗ trợ bạn gửi và thông tin đơn liên quan).",
+    "metaRecruit": "Meta (Facebook, Instagram): quảng cáo tuyển dụng, dùng số điện thoại đã mã hóa (băm) của kỹ thuật viên để tìm những người tương tự (chỉ tài khoản kỹ thuật viên)."
   },
   "storage": {
     "title": "5. Lưu trữ ngoài Philippines",
