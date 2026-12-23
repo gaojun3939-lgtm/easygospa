@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useEffect } from "react";
-import { useSearchParams } from "next/navigation";
+import React, { useEffect, useState } from "react";
 import ServiceCard from "./site/ServiceCard";
 import { NEED_ORDER, needOf } from "./site/serviceText";
 
@@ -10,10 +9,14 @@ import { NEED_ORDER, needOf } from "./site/serviceText";
 // 11-12 老板「你这个里面放这个 合适不合适？」→「执行」：六个按钮正好对六个项目，点哪个都只剩一张卡、右边一大片空 → 按钮去掉，
 // 六个项目一直全部摆出来，每张卡上带「身体需要什么」小标签（放松、肌肉紧绷……）；首页那排卡片点进来带 ?need=，滚到对应那张、加一圈绿边。
 // 旧网址 ?category=massage 照旧显示全部。
+// 12-23 ?need= 改成打开后再读网址：原来用 useSearchParams，整块要等浏览器跑完才出来，搜索引擎直接读的网页里没有项目和价钱。
 export default function ServicesPage({ services = [] }) {
-  const searchParams = useSearchParams();
-  const fromUrl = searchParams.get("need");
-  const target = fromUrl && NEED_ORDER.includes(fromUrl) ? fromUrl : "";
+  const [target, setTarget] = useState("");
+
+  useEffect(() => {
+    const need = new URLSearchParams(window.location.search).get("need");
+    if (need && NEED_ORDER.includes(need)) setTarget(need);
+  }, []);
 
   useEffect(() => {
     if (!target) return;

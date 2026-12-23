@@ -1,8 +1,8 @@
-import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ServicesPage from '@/components/ServicesPage'
 import PageShell from '@/components/site/PageShell';
-import { loadPublicServiceMenu } from '@/lib/publicServiceMenu.mjs';
+import CatTabs from '@/components/site/CatTabs';
+import { loadServiceCats } from '@/lib/serviceCats';
 import { alternatesFor } from '@/i18n/routing';
 import { OG_IMAGE } from '@/lib/shareImage';
 
@@ -29,19 +29,22 @@ export async function generateMetadata({ params }) {
 export default async function Services({ params }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const services = await loadPublicServiceMenu();
+  const cats = await loadServiceCats(locale);
   const t = await getTranslations({ locale, namespace: 'services' });
+  const tb = await getTranslations({ locale, namespace: 'beauty' });
   return (
     <PageShell
       pill={t('eyebrow')}
       title={t('title')}
+      titleClass="eg-keep"
       lead={t('lead')}
       image="/global/photos/svc-swedish.webp"
       cta={{ title: t('ctaTitle'), text: t('ctaText'), button: t('ctaButton') }}
     >
-      <Suspense fallback={null}>
-        <ServicesPage services={services}/>
-      </Suspense>
+      {/* 12-23 三大类带图入口，点哪类看哪类；六个按摩项目照旧在「按摩」里 */}
+      <CatTabs aria={tb('aria')} tabs={cats.map(({ id, title, price, img, tabPos }) => ({ id, title, price, img, tabPos }))}>
+        {cats.map((cat) => <ServicesPage key={cat.id} services={cat.services}/>)}
+      </CatTabs>
     </PageShell>
   )
 }

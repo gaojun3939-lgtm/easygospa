@@ -1,0 +1,81 @@
+{
+  "aria": "Nhóm dịch vụ",
+  "massage": {
+    "title": "Massage",
+    "sub": "Massage 60 phút"
+  },
+  "beauty": {
+    "title": "Làm đẹp",
+    "sub": "Nail, wax lông, tẩy da chết toàn thân"
+  },
+  "styling": {
+    "title": "Tạo kiểu",
+    "sub": "Trang điểm, cắt tóc, tạo kiểu tóc"
+  },
+  "hotel": {
+    "title": "Massage tại khách sạn",
+    "text": "Đặt lịch đến phòng sau chuyến bay hay một ngày họp dài."
+  },
+  "items": {
+    "gel-manicure": {
+      "name": "Sơn gel tay",
+      "text": "Tạo dáng móng, làm sạch da quanh móng, rồi sơn gel và hong khô bằng chiếc đèn nhỏ thợ mang theo. Khô ngay, độ bóng thường giữ được hai đến ba tuần."
+    },
+    "gel-pedicure": {
+      "name": "Sơn gel chân",
+      "text": "Cắt và dũa móng chân, làm sạch da quanh móng, rồi sơn gel và hong khô. Hợp trước chuyến đi, đi biển hoặc dịp quan trọng."
+    },
+    "nail-extensions": {
+      "name": "Nối móng",
+      "text": "Nối dài trên móng thật của bạn, tạo độ dài và dáng móng bạn muốn."
+    },
+    "underarm-waxing": {
+      "name": "Wax lông nách",
+      "text": "Làm sạch lông nách, thoáng mát và giữ được lâu hơn cạo."
+    },
+    "full-leg-waxing": {
+      "name": "Wax lông chân toàn phần",
+      "text": "Làm sạch lông toàn bộ chân, cho làn da mềm mại, mịn màng."
+    },
+    "full-arm-waxing": {
+      "name": "Wax lông tay toàn phần",
+      "text": "Làm sạch lông toàn bộ cánh tay, từ vai đến cổ tay."
+    },
+    "stomach-waxing": {
+      "name": "Wax lông bụng",
+      "text": "Làm sạch lông vùng bụng để da luôn mịn màng."
+    },
+    "bikini-waxing": {
+      "name": "Wax bikini",
+      "text": "Làm gọn đường bikini, sẵn sàng đi biển hoặc hồ bơi."
+    },
+    "chest-waxing": {
+      "name": "Wax lông ngực",
+      "text": "Làm sạch lông ngực, cho làn da mịn màng hơn."
+    },
+    "korean-full-body-scrub": {
+      "name": "Tẩy da chết toàn thân kiểu Hàn",
+      "text": "Chà sạch da chết trên toàn thân, để lại làn da mềm và sáng hơn."
+    },
+    "event-makeup": {
+      "name": "Trang điểm sự kiện",
+      "text": "Trang điểm trọn gói cho tiệc, sinh nhật, lễ trưởng thành tuổi 18, dạ hội hoặc đi dự đám cưới: làm sạch da, nền, mắt, chân mày và môi, hợp với trang phục."
+    },
+    "photoshoot-makeup": {
+      "name": "Trang điểm chụp ảnh",
+      "text": "Lớp trang điểm lên hình rõ nét dưới đèn flash và đèn studio, hợp với ảnh tốt nghiệp, ảnh cưới và các buổi chụp khác."
+    },
+    "bridal-makeup": {
+      "name": "Trang điểm cô dâu",
+      "text": "Trang điểm cho cô dâu trong ngày cưới, làm tại nhà hoặc phòng khách sạn trước buổi lễ và giữ được cả ngày."
+    },
+    "haircut": {
+      "name": "Cắt tóc",
+      "text": "Cắt tóc cho nữ, nam và trẻ em. Trước khi bắt đầu, hãy nói rõ độ dài và kiểu tóc bạn muốn."
+    },
+    "hairstyling": {
+      "name": "Tạo kiểu tóc",
+      "text": "Cắt tạo kiểu, uốn sóng, uốn xoăn hoặc búi tóc theo kiểu bạn muốn, hợp đi tiệc, chụp ảnh hoặc đi chơi tối."
+    }
+  }
+}

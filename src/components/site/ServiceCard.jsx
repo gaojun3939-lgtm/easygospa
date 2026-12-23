@@ -59,7 +59,7 @@ export default function ServiceCard({ service, index = 0, fullText = false, need
         {view.description ? <p className={`eg-svc-desc text-gray-600 text-sm leading-relaxed mb-4 ${fullText ? '' : 'line-clamp-3'}`}>{view.description}</p> : null}
         <div className="eg-svc-foot mt-auto">
           {view.options.length ? (
-            <div className="grid grid-cols-3 gap-2 mb-4">
+            <div className={`grid gap-2 mb-4 ${view.options.length === 1 ? 'grid-cols-1' : 'grid-cols-3'}`}>
               {view.options.map((option) => (
                 <div key={option.durationMinutes} className="rounded-xl bg-[#F8F2EC] px-2 py-2 text-center">
                   <span className="block text-[11px] text-gray-500">{t('minutes', { count: option.durationMinutes })}</span>

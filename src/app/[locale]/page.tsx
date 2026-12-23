@@ -1,5 +1,5 @@
-import { setRequestLocale } from "next-intl/server";
-import { loadPublicServiceMenu } from "@/lib/publicServiceMenu.mjs";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { loadServiceCats } from "@/lib/serviceCats";
 import { APP_STORE_URL, PACKAGE, isOnAppStore, isOnGooglePlay, playStoreUrl } from "@/lib/appStores.mjs";
 import { appQrSvg } from "@/lib/appQr.mjs";
 import { alternatesFor, SITE } from "@/i18n/routing";
@@ -21,7 +21,7 @@ import QuickCard from "@/components/site/home/QuickCard";
 // 首页（2026-11-10 老板：用建站模版 serinity 当骨架，模版首页每一块都留着，按原顺序，只换成我们的内容）。
 // 模版顺序：首屏+圆章 → 为什么选我们 → 项目 → 大图数字 → 横走卡片 → 横走图标 → 标准 → 横幅 → 品牌条 → 评价。
 // 首屏 2026-11-11 换成整屏开场片 + 下载 App（老板「官网顶部显示的就说 app」），模版的三张轮播去掉。
-// 项目卡显示后台真价（Xendit 审核要一眼看到价格）；每 60 秒最多重算一次，读不到后台时继续给上一次的页面（lib/publicServiceMenu.mjs）。
+// 三大类入口上写着后台真价的起步价（Xendit 审核要一眼看到价格）；每 60 秒最多重算一次，读不到后台时继续给上一次的页面（lib/publicServiceMenu.mjs）。
 export const revalidate = 60;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -50,17 +50,20 @@ function appSchema(onPlay: boolean, onApple: boolean) {
 }
 
 type MenuService = { durationOptions?: { durationMinutes?: number; price?: number }[] };
+type ServiceCat = { id: string; title: string; sub: string; price: string; img: string; pos?: string; services: MenuService[] };
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [services, onPlay, onApple] = await Promise.all([
-    loadPublicServiceMenu() as Promise<MenuService[]>,
+  const [cats, tb, onPlay, onApple] = await Promise.all([
+    loadServiceCats(locale) as Promise<ServiceCat[]>,
+    getTranslations({ locale, namespace: "beauty" }),
     isOnGooglePlay(),
     isOnAppStore(),
   ]);
-  // 大图那块的起步价：所有项目 60 分钟里最便宜的一档
-  const sixty = services.flatMap((s) => s.durationOptions || []).filter((o) => Number(o.durationMinutes) === 60).map((o) => Number(o.price)).filter((p) => p > 0);
+  // 大图那块写的是「60 分钟按摩」的起步价：只看按摩，60 分钟里最便宜的一档
+  const massage = cats.find((cat) => cat.id === "massage")?.services || [];
+  const sixty = massage.flatMap((s) => s.durationOptions || []).filter((o) => Number(o.durationMinutes) === 60).map((o) => Number(o.price)).filter((p) => p > 0);
   const fromPrice = sixty.length ? Math.min(...sixty) : null;
   // 电脑上扫码：/app 按手机系统跳对应商店（两家都没上架就不出二维码）
   const qrSvg = onPlay || onApple ? await appQrSvg(SITE) : "";
@@ -80,7 +83,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <WhyChoose />
           {/* 11-12 老板「官网里面 没有看到 门店下单啊？」→ 上门 / 到店两种方式，到店进门店页 */}
           <Ways />
-          <Services services={services} />
+          {/* 浏览器端只要入口上的字和图，不把 21 个项目整份塞过去 */}
+          <Services cats={cats.map(({ id, title, sub, price, img, pos }) => ({ id, title, sub, price, img, pos }))} hotel={{ title: tb("hotel.title"), text: tb("hotel.text") }} />
           <Stats fromPrice={fromPrice} />
         </div>
         <Journeys />

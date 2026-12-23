@@ -2,7 +2,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Car, HandCoins, Wallet } from 'lucide-react';
 import PageShell from '@/components/site/PageShell';
 import PriceList from '@/components/site/PriceList';
-import { loadPublicServiceMenu } from '@/lib/publicServiceMenu.mjs';
+import CatTabs from '@/components/site/CatTabs';
+import { loadServiceCats } from '@/lib/serviceCats';
 import { alternatesFor } from '@/i18n/routing';
 
 // ⚠ 2026-07-29 重写。这一页原来把价格**硬写死在代码里**,而且全是建站时的示例假数据:
@@ -25,7 +26,8 @@ export default async function PricingPage({ params }) {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'pricing' });
   const tc = await getTranslations({ locale, namespace: 'common' });
-  const services = await loadPublicServiceMenu();
+  const tb = await getTranslations({ locale, namespace: 'beauty' });
+  const cats = await loadServiceCats(locale);
 
   return (
     <PageShell
@@ -40,7 +42,11 @@ export default async function PricingPage({ params }) {
         <span className="inline-flex items-center gap-2 rounded-full bg-white border border-[#64734F]/20 px-4 py-2 text-sm text-[#55633F]"><Wallet className="w-4 h-4" aria-hidden="true" />{t('cash')}</span>
         <span className="inline-flex items-center gap-2 rounded-full bg-white border border-[#64734F]/20 px-4 py-2 text-sm text-[#55633F]"><HandCoins className="w-4 h-4" aria-hidden="true" />{t('tips')}</span>
       </div>
-      {services.length ? <PriceList services={services} /> : <p className="text-center text-gray-600">{t('empty')}</p>}
+      {cats.length ? (
+        <CatTabs aria={tb('aria')} tabs={cats.map(({ id, title, price, img, tabPos }) => ({ id, title, price, img, tabPos }))}>
+          {cats.map((cat) => <PriceList key={cat.id} services={cat.services} />)}
+        </CatTabs>
+      ) : <p className="text-center text-gray-600">{t('empty')}</p>}
       {/* 11-12 老板「免小费，这个 夜班费跟车费 算是么？全球站这么写合适么？」→ 价目下面写明马尼拉的车费、夜间费（规矩照服务条款第 3 条和 App 确认页） */}
       <p className="mt-8 max-w-3xl mx-auto text-center text-sm text-gray-500 leading-relaxed flex items-start justify-center gap-1.5">
         <Car className="w-4 h-4 mt-0.5 flex-none text-[#64734F]" aria-hidden="true" />

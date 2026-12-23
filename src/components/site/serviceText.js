@@ -35,10 +35,12 @@ export function serviceView(service, { tn, ti, tAlt }) {
   const options = service?.durationOptions || []
   const prices = options.map((o) => Number(o.price)).filter((p) => Number.isFinite(p) && p > 0)
   const minutes = options.map((o) => Number(o.durationMinutes)).filter((m) => Number.isFinite(m) && m > 0)
+  // 美容美甲、造型那 15 项：名字、介绍、图在服务器上按语言配好了（lib/serviceCats.js）
+  const local = service?.local
   return {
-    name: tn.has(raw) ? tn(raw) : niceName(raw),
-    description: ti.has(raw) ? ti(raw) : service?.description || '',
-    photo: { src: photo.src, alt: tAlt(photo.key) },
+    name: local?.name || (tn.has(raw) ? tn(raw) : niceName(raw)),
+    description: local?.description ?? (ti.has(raw) ? ti(raw) : service?.description || ''),
+    photo: local?.photo || { src: photo.src, alt: tAlt(photo.key) },
     options,
     fromPrice: prices.length ? Math.min(...prices) : null,
     minMinutes: minutes.length ? Math.min(...minutes) : null,

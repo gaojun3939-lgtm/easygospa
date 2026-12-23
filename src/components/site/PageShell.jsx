@@ -18,7 +18,7 @@ export function BottomCta({ title, text, button }) {
   )
 }
 
-export default function PageShell({ pill, title, lead, image = '/global/photos/band-living.webp', cta, width = 'max-w-7xl', children }) {
+export default function PageShell({ pill, title, lead, image = '/global/photos/band-living.webp', cta, width = 'max-w-7xl', titleClass = '', children }) {
   return (
     <div className="pt-32 pb-24 bg-gradient-to-b from-[#F8F2EC] to-white min-h-screen relative">
       <span data-nav-over-dark hidden />
@@ -33,7 +33,7 @@ export default function PageShell({ pill, title, lead, image = '/global/photos/b
               <span className="text-base font-medium text-[#55633F]">{pill}</span>
             </div>
           ) : null}
-          <h1 className="font-serif text-[clamp(2.1rem,5vw,3.75rem)] text-[#0F0F0F] mb-6 leading-tight max-w-5xl mx-auto">{nums(title)}</h1>
+          <h1 className={`font-serif text-[clamp(2.1rem,5vw,3.75rem)] text-[#0F0F0F] mb-6 leading-tight max-w-5xl mx-auto ${titleClass}`}>{nums(title)}</h1>
           {lead ? <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-[1.618]">{lead}</p> : null}
         </header>
         {children}

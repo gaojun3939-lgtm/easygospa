@@ -68,6 +68,57 @@ h1.font-serif, h2.font-serif, h3.font-serif, h4.font-serif, .font-serif.font-bol
 :lang(th) .eg-hero-title { line-height: 1.32; }
 :lang(th) .eg-hero-eyebrow { margin-bottom: 20px; }
 
+/* 12-23 首页「服务项目」三张大图入口 + 一条酒店按摩（老板发 easygospa.ph 首页「官网你要改成这样的入口才好看」，尺寸照那边）。
+   手机上一张一行，电脑上一排三张；字在左上角、箭头在左下角 */
+.eg-cats { display: grid; gap: 12px; }
+.eg-cat { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; min-height: 200px; padding: 22px; border-radius: 20px; background: #3b4630; color: #fff; text-align: left; }
+.eg-cat img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.eg-cat::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(22, 26, 17, 0.62) 0%, rgba(22, 26, 17, 0.12) 50%, rgba(22, 26, 17, 0.4) 100%); }
+.eg-cat:hover img { transform: scale(1.03); }
+.eg-cat:focus-visible, .eg-ct-tab:focus-visible { outline: 3px solid #55633f; outline-offset: 3px; }
+.eg-cat-text { display: block; max-width: 100%; }
+.eg-cat-t { display: block; margin-bottom: 6px; font-size: 24px; font-weight: 600; line-height: 1.2; }
+.eg-cat-s { display: block; max-width: 320px; font-size: 14px; line-height: 1.45; color: #eef1e8; }
+.eg-cat-go { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, 0.28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.eg-cat-go svg { width: 22px; height: 22px; }
+.eg-cats-wide { margin-top: 12px; }
+.eg-cats-wide .eg-cat { flex-direction: row; align-items: center; min-height: 124px; }
+.eg-cats-wide .eg-cat-text { flex: 1; min-width: 0; }
+.eg-cats-wide .eg-cat-t { font-size: 20px; }
+.eg-cats-wide .eg-cat-go { width: 44px; height: 44px; margin-left: 14px; }
+.eg-cats-wide .eg-cat::before { background: linear-gradient(90deg, rgba(22, 26, 17, 0.72) 0%, rgba(22, 26, 17, 0.38) 60%, rgba(22, 26, 17, 0.3) 100%); }
+/* 标题折行不拆词（中文只在标点后面断，韩文只在空格断，日文按词断） */
+:is(.eg-keep, #services .eg-title):is(:lang(zh-Hans), :lang(zh-Hant), :lang(ko)) { word-break: keep-all; overflow-wrap: anywhere; }
+:is(.eg-keep, #services .eg-title):lang(ja) { word-break: auto-phrase; }
+/* 手机上卡片宽，第二行字收窄一点，不压到指甲和脸 */
+@media (max-width: 767px) { .eg-cats .eg-cat-s { max-width: 170px; } }
+@media (min-width: 768px) {
+  .eg-cats { gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .eg-cats[data-n="1"] { grid-template-columns: minmax(0, 1fr); }
+  .eg-cat { min-height: 320px; padding: 28px; border-radius: 24px; }
+  .eg-cats-wide { margin-top: 16px; }
+  .eg-cats-wide .eg-cat { min-height: 168px; }
+}
+
+/* 「服务项目」「价格」两页最上面的三个带图入口：手机上一排三个、不用滑；选中的那个里面一圈绿边 */
+.eg-ct { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 24px; }
+.eg-ct[data-n="1"] { display: none; }
+.eg-ct-tab { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; min-height: 132px; padding: 10px; border: 0; border-radius: 16px; background: #3b4630; color: #fff; text-align: left; cursor: pointer; }
+.eg-ct-tab img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.eg-ct-tab::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(22, 26, 17, 0.06) 25%, rgba(22, 26, 17, 0.74) 100%); }
+.eg-ct-tab::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 0 #64734f; transition: box-shadow 0.2s; }
+.eg-ct-tab[aria-selected="true"]::after { box-shadow: inset 0 0 0 4px #64734f, inset 0 0 0 6px #fff; }
+.eg-ct-tab:hover img { transform: scale(1.03); }
+.eg-ct-t { padding: 0 4px; font-size: 17px; font-weight: 600; line-height: 1.2; }
+.eg-ct-s { padding: 0 4px 4px; margin-top: 3px; font-size: 13px; line-height: 1.3; color: #eef1e8; }
+@media (max-width: 359px) { .eg-ct-t { padding: 0 2px; font-size: 15px; } .eg-ct-s { padding: 0 2px 4px; font-size: 12px; } }
+@media (min-width: 768px) {
+  .eg-ct { gap: 16px; margin-bottom: 40px; }
+  .eg-ct-tab { min-height: 220px; padding: 20px; border-radius: 24px; }
+  .eg-ct-t { font-size: 24px; }
+  .eg-ct-s { font-size: 15px; }
+}
+
 /* =====================================================================
    手机版「像我们 App」（2026-11-15 老板在 .ph 上看过效果图说「照这个改」，又「交给窗口 5」：官网照 easygospa.ph 那套改）
    只在 768 以下生效，电脑版一个像素不动。标题靠左小一号粗体 + 右边「全部 ›」；首屏下一张白卡；白卡片、一行一行的列表；
