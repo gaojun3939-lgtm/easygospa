@@ -2,7 +2,6 @@ import { setRequestLocale } from "next-intl/server";
 import { loadPublicServiceMenu } from "@/lib/publicServiceMenu.mjs";
 import { APP_STORE_URL, PACKAGE, isOnAppStore, isOnGooglePlay, playStoreUrl } from "@/lib/appStores.mjs";
 import { appQrSvg } from "@/lib/appQr.mjs";
-import { INSTAGRAM_URL } from "@/lib/contactConfig";
 import { alternatesFor, SITE } from "@/i18n/routing";
 import ClientText from "@/components/site/ClientText";
 import Hero from "@/components/site/home/Hero";
@@ -30,45 +29,24 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { alternates: alternatesFor(locale, "/") };
 }
 
-// 12-23 给搜索引擎和 AI 看的资料：公司一份、App 一份，跟 easygospa.ph 首页那两份写法一致（公司名、社媒、商店链接都一样，别互相打架）。
-// ChatGPT 曾把我们写成「只有苹果版」、配别家的图标，所以系统、两个下载链接、图标都写明。不写评分、下载量这类数字
-const PLAY_URL = `https://play.google.com/store/apps/details?id=${PACKAGE}`;
-
-function siteSchema(onPlay: boolean, onApple: boolean) {
-  const stores = [...(onPlay ? [PLAY_URL] : []), ...(onApple ? [APP_STORE_URL] : [])];
-  const org = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": `${SITE}/#organization`,
-    name: "EasyGoSpa",
-    legalName: "EASYGOSPA HOME MASSAGE SERVICES OPC",
-    url: SITE,
-    logo: `${SITE}/brand/lotus-mark.png`,
-    areaServed: "Philippines",
-    sameAs: [
-      "https://easygospa.ph",
-      "https://www.facebook.com/easygospa",
-      INSTAGRAM_URL,
-      "https://www.google.com/maps?cid=17123112383852714850",
-      ...stores,
-    ],
-  };
-  const app = {
+// 12-23 给搜索引擎看的 App 资料：名字、图标、两家商店的下载链接。不写评分、下载量这类数字
+function appSchema(onPlay: boolean, onApple: boolean) {
+  const stores = [
+    ...(onApple ? [APP_STORE_URL] : []),
+    ...(onPlay ? [`https://play.google.com/store/apps/details?id=${PACKAGE}`] : []),
+  ];
+  return {
     "@context": "https://schema.org",
     "@type": "MobileApplication",
     "@id": `${SITE}/#app`,
     name: "EasyGoSpa",
-    description:
-      "Book professional home massage at your home, condo or hotel anywhere in the Philippines. Choose your therapist, see the price before you book, and pay in cash or online. Free on Android phones and iPhone.",
     url: `${SITE}/`,
     image: `${SITE}/easygospa-app-icon.png`,
-    operatingSystem: [...(onPlay ? ["Android"] : []), ...(onApple ? ["iOS"] : [])].join(", "),
+    operatingSystem: "iOS, Android",
     applicationCategory: "HealthApplication",
-    downloadUrl: stores,
-    offers: { "@type": "Offer", price: 0, priceCurrency: "PHP" },
-    publisher: { "@id": `${SITE}/#organization` },
+    installUrl: stores,
+    sameAs: stores,
   };
-  return [org, app];
 }
 
 type MenuService = { durationOptions?: { durationMinutes?: number; price?: number }[] };
@@ -89,7 +67,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <ClientText namespaces={["home"]}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema(onPlay, onApple)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema(onPlay, onApple)) }} />
       {/* eg-home：手机版「像我们 App」的样式都挂在它下面（site.css 末尾，只在 768 以下生效） */}
       <div className="eg-home">
         <div className="relative">
