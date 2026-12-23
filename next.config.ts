@@ -47,6 +47,13 @@ const nextConfig: NextConfig = {
       { source: "/join", destination: "/", permanent: false },
     ];
   },
+  async rewrites() {
+    return [
+      // 2026-12-23 老板「也装上」：改了页自动告诉必应（IndexNow）。必应来核对时打开 /<32 位钥匙>.txt，
+      // 转到 api/indexnow-key，钥匙对得上网站后台设置 INDEXNOW_KEY 才给看。仓库是公开的，钥匙别写进代码。
+      { source: "/:key([0-9a-f]{32}).txt", destination: "/api/indexnow-key/:key" },
+    ];
+  },
   async headers() {
     return [
       {
