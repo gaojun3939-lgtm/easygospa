@@ -166,7 +166,8 @@
     "storeNone": "Coming soon to Google Play and the App Store.",
     "scanAndroid": "Scan with your Android phone to get the app",
     "scanIphone": "Scan with your iPhone to get the app",
-    "scanAny": "Scan with your phone to get the app"
+    "scanAny": "Scan with your phone to get the app",
+    "iconAlt": "EasyGoSpa app icon"
   },
   "areas": {
     "title": "Serving the Philippines, Day and Night"

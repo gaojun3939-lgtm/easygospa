@@ -166,7 +166,8 @@
     "storeNone": "即将登陆 Google Play 和 App Store。",
     "scanAndroid": "用安卓手机扫码下载 App",
     "scanIphone": "用 iPhone 扫码下载 App",
-    "scanAny": "用手机扫码下载 App"
+    "scanAny": "用手机扫码下载 App",
+    "iconAlt": "EasyGoSpa App 图标"
   },
   "areas": {
     "title": "白天黑夜，服务全菲律宾"

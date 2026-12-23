@@ -166,7 +166,8 @@
     "storeNone": "Google Play와 App Store 출시 예정.",
     "scanAndroid": "Android 휴대폰으로 스캔해 앱 받기",
     "scanIphone": "iPhone으로 스캔해 앱 받기",
-    "scanAny": "휴대폰으로 스캔해 앱 받기"
+    "scanAny": "휴대폰으로 스캔해 앱 받기",
+    "iconAlt": "EasyGoSpa 앱 아이콘"
   },
   "areas": {
     "title": "필리핀 전역, 낮이든 밤이든"

@@ -166,7 +166,8 @@
     "storeNone": "เร็ว ๆ นี้บน Google Play และ App Store",
     "scanAndroid": "สแกนด้วยมือถือ Android เพื่อรับแอป",
     "scanIphone": "สแกนด้วย iPhone เพื่อรับแอป",
-    "scanAny": "สแกนด้วยมือถือเพื่อรับแอป"
+    "scanAny": "สแกนด้วยมือถือเพื่อรับแอป",
+    "iconAlt": "ไอคอนแอป EasyGoSpa"
   },
   "areas": {
     "title": "ให้บริการทั่วฟิลิปปินส์ ทั้งกลางวันและกลางคืน"

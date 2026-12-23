@@ -198,6 +198,10 @@ h1.font-serif, h2.font-serif, h3.font-serif, h4.font-serif, .font-serif.font-bol
   .eg-badges .eg-badge { flex: 1; min-width: 0; height: 46px; padding: 0 10px; gap: 8px; border-radius: 12px; }
   .eg-badges .eg-badge b { font-size: 15px; }
   .eg-badges .eg-badge small { font-size: 8px; }
+  /* 12-23 App 图标：两个按钮已经占满一行，图标放卡片右上角、标题旁边的空处；标题给它让位，日文标题长，小两号才放得下 */
+  .eg-badges .eg-appicon { position: absolute; top: -6px; right: -6px; width: 40px; height: 40px; border-radius: 10px; }
+  .eg-getapp-title { padding-right: 48px; }
+  .eg-getapp-title:lang(ja) { font-size: 24px !important; }
 
   /* 服务范围：区名换成小胶囊，不再横着走 */
   .eg-areas .max-w-7xl { text-align: left !important; }

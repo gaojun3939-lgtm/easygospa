@@ -68,6 +68,8 @@ export default function AppBanner({ onPlay, onApple, playHref, appleHref, qrSvg 
           </ul>
 
           <div className="eg-badges flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 pt-6">
+            {/* 12-23 老板「放」：App 图标，用普通图片和固定网址，好让必应 / ChatGPT 认到我们自己的图标。电脑上排在两个按钮左边，手机上在卡片右上角（site.css 的 eg-appicon） */}
+            <img src="/easygospa-app-icon.png" alt={t('iconAlt')} width="512" height="512" loading="lazy" decoding="async" className="eg-appicon w-14 h-14 rounded-[13px] shadow-xl ring-1 ring-white/20" />
             <StoreBadge kind="play" live={onPlay} href={playHref} tb={tb} />
             <StoreBadge kind="apple" live={onApple} href={appleHref} tb={tb} />
           </div>

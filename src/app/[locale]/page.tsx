@@ -1,6 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
 import { loadPublicServiceMenu } from "@/lib/publicServiceMenu.mjs";
-import { APP_STORE_URL, isOnAppStore, isOnGooglePlay, playStoreUrl } from "@/lib/appStores.mjs";
+import { APP_STORE_URL, PACKAGE, isOnAppStore, isOnGooglePlay, playStoreUrl } from "@/lib/appStores.mjs";
 import { appQrSvg } from "@/lib/appQr.mjs";
 import { alternatesFor, SITE } from "@/i18n/routing";
 import ClientText from "@/components/site/ClientText";
@@ -29,6 +29,26 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { alternates: alternatesFor(locale, "/") };
 }
 
+// 12-23 给搜索引擎看的 App 资料：名字、图标、两家商店的下载链接。不写评分、下载量这类数字
+function appSchema(onPlay: boolean, onApple: boolean) {
+  const stores = [
+    ...(onApple ? [APP_STORE_URL] : []),
+    ...(onPlay ? [`https://play.google.com/store/apps/details?id=${PACKAGE}`] : []),
+  ];
+  return {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "@id": `${SITE}/#app`,
+    name: "EasyGoSpa",
+    url: `${SITE}/`,
+    image: `${SITE}/easygospa-app-icon.png`,
+    operatingSystem: "iOS, Android",
+    applicationCategory: "HealthApplication",
+    installUrl: stores,
+    sameAs: stores,
+  };
+}
+
 type MenuService = { durationOptions?: { durationMinutes?: number; price?: number }[] };
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
@@ -47,6 +67,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <ClientText namespaces={["home"]}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema(onPlay, onApple)) }} />
       {/* eg-home：手机版「像我们 App」的样式都挂在它下面（site.css 末尾，只在 768 以下生效） */}
       <div className="eg-home">
         <div className="relative">
