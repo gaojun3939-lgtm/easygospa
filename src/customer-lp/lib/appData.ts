@@ -41,14 +41,16 @@ async function rest<T>(path: string, init?: RequestInit): Promise<T> {
 
 export async function getServices(): Promise<Service[]> {
   const [rows, priceRows] = await Promise.all([
-    rest<{ service_id: string; service_name: string; description: string | null; sort_order: number }[]>(
-      `app_services?select=service_id,service_name,description,sort_order&tenant_id=eq.${TENANT}&order=sort_order`,
+    rest<{ service_id: string; service_name: string; description: string | null; sort_order: number; category: string | null }[]>(
+      `app_services?select=service_id,service_name,description,sort_order,category&tenant_id=eq.${TENANT}&order=sort_order`,
     ),
     rest<{ service_id: string; duration_minutes: number; price: number }[]>(
       `app_service_prices?select=service_id,duration_minutes,price&tenant_id=eq.${TENANT}&order=sort_order`,
     ),
   ])
+  // 只取按摩（跟 .ph 这页一样）：12-22 App 同一张表加了美容美甲、造型 15 项，不挡就会没图没介绍地混进这页的按摩列表
   const services = rows
+    .filter((r) => (r.category ?? 'Massage').trim().toLowerCase() === 'massage')
     .map((r) => ({
       id: r.service_id,
       name: r.service_name,
