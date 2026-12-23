@@ -153,6 +153,7 @@
   },
   "app": {
     "big": "Get the App",
+    "what": "EasyGoSpa is an on-demand home service app in the Philippines for massage, nails, waxing, makeup and haircuts. A verified pro comes to your home, condo or hotel room, 24/7.",
     "lead": "The same therapists and prices, with a few extras that make home massage easier.",
     "points": {
       "pick": "Choose your therapist from real photos and profiles",
@@ -200,6 +201,31 @@
       "q": "When can I book?",
       "a": "Any time, 24 hours a day. Book for right now, or choose a time for later.",
       "tag": "Opening hours"
+    },
+    "beauty": {
+      "q": "Does EasyGoSpa do nails, waxing, makeup or haircuts?",
+      "a": "Yes, we do more than massage. In the app you can also book a gel manicure, gel pedicure or nail extensions; waxing or a Korean full body scrub; event, photoshoot or bridal makeup; and a haircut or hairstyling.",
+      "tag": "Services"
+    },
+    "ondemand": {
+      "q": "Is EasyGoSpa an on-demand massage app?",
+      "a": "Yes. Book for right now, or schedule a time for later. Same-day booking is fine, 24 hours a day. The app shows who can come to you and the full price before you book.",
+      "tag": "On demand"
+    },
+    "hotel": {
+      "q": "Can I get a massage in my hotel room?",
+      "a": "Yes. We do hotel room massage, and in-room massage at condos and Airbnb stays too. We also come to homes and offices. Add your building and room number when you book.",
+      "tag": "Hotel massage"
+    },
+    "mobile": {
+      "q": "Is this a mobile massage service?",
+      "a": "Yes. Mobile massage, in-home massage, at-home massage: it all means the therapist comes to you, so you don’t have to travel.",
+      "tag": "Home service"
+    },
+    "fullbody": {
+      "q": "Can I book a full body massage at home?",
+      "a": "Yes. All six are full body massages: Swedish, deep tissue, shiatsu, Thai, hot stone and aromatherapy. Choose 60, 90 or 120 minutes.",
+      "tag": "Massage"
     }
   }
 }

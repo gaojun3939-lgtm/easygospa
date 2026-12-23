@@ -29,8 +29,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { alternates: alternatesFor(locale, "/") };
 }
 
-// 12-23 给搜索引擎看的 App 资料：名字、图标、两家商店的下载链接。不写评分、下载量这类数字
-function appSchema(onPlay: boolean, onApple: boolean) {
+// 12-23 给搜索引擎看的 App 资料：名字、一句介绍（跟下载那块看得见的是同一句）、图标、两家商店的下载链接。不写评分、下载量这类数字
+function appSchema(onPlay: boolean, onApple: boolean, description: string) {
   const stores = [
     ...(onApple ? [APP_STORE_URL] : []),
     ...(onPlay ? [`https://play.google.com/store/apps/details?id=${PACKAGE}`] : []),
@@ -40,6 +40,7 @@ function appSchema(onPlay: boolean, onApple: boolean) {
     "@type": "MobileApplication",
     "@id": `${SITE}/#app`,
     name: "EasyGoSpa",
+    description,
     url: `${SITE}/`,
     image: `${SITE}/easygospa-app-icon.png`,
     operatingSystem: "iOS, Android",
@@ -55,9 +56,10 @@ type ServiceCat = { id: string; title: string; sub: string; price: string; img: 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [cats, tb, onPlay, onApple] = await Promise.all([
+  const [cats, tb, ta, onPlay, onApple] = await Promise.all([
     loadServiceCats(locale) as Promise<ServiceCat[]>,
     getTranslations({ locale, namespace: "beauty" }),
+    getTranslations({ locale, namespace: "home.app" }),
     isOnGooglePlay(),
     isOnAppStore(),
   ]);
@@ -70,7 +72,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <ClientText namespaces={["home"]}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema(onPlay, onApple)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema(onPlay, onApple, ta("what"))) }} />
       {/* eg-home：手机版「像我们 App」的样式都挂在它下面（site.css 末尾，只在 768 以下生效） */}
       <div className="eg-home">
         <div className="relative">

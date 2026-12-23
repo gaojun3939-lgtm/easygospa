@@ -54,6 +54,8 @@ export default function AppBanner({ onPlay, onApple, playHref, appleHref, qrSvg 
         <motion.div initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: 'easeOut' }} viewport={{ once: true }} className="eg-getapp-in space-y-6">
           <h2 className="eg-getapp-title font-serif text-5xl md:text-7xl lg:text-8xl text-white mb-4" style={{ textShadow: '2px 2px 8px rgba(0,0,0,0.35)' }}>{nums(t('big'))}</h2>
           <div className="space-y-2">
+            {/* 12-23 一句话说清我们是什么（不只按摩）；同一句也写进首页的 App 资料（page.tsx 的 appSchema） */}
+            <p className="eg-getapp-what font-sans text-lg md:text-xl text-white max-w-4xl mx-auto md:pt-3 md:pb-2">{t('what')}</p>
             <p className="font-sans text-xl md:text-2xl font-light text-white/90 tracking-wide">{t('lead')}</p>
             <p className="font-sans text-lg md:text-xl font-semibold text-white">{storeLine}</p>
           </div>

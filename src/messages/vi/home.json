@@ -153,6 +153,7 @@
   },
   "app": {
     "big": "Tải ứng dụng",
+    "what": "EasyGoSpa là ứng dụng gọi dịch vụ tận nơi tại Philippines: massage, làm nail, wax lông, trang điểm và cắt tóc. Người làm đã xác minh danh tính đến nhà, căn hộ hoặc phòng khách sạn của bạn, 24/7.",
     "lead": "Cùng kỹ thuật viên và mức giá, thêm vài tiện ích giúp massage tại nhà dễ dàng hơn.",
     "points": {
       "pick": "Chọn kỹ thuật viên qua ảnh thật và hồ sơ",
@@ -200,6 +201,31 @@
       "q": "Khi nào tôi có thể đặt lịch?",
       "a": "Bất cứ lúc nào, 24 giờ mỗi ngày. Đặt ngay, hoặc chọn một giờ sau.",
       "tag": "Giờ phục vụ"
+    },
+    "beauty": {
+      "q": "Có làm nail, wax lông, trang điểm, cắt tóc không?",
+      "a": "Có, không chỉ massage. Trong ứng dụng bạn còn đặt được sơn gel tay, sơn gel chân, nối móng; wax lông và tẩy da chết toàn thân kiểu Hàn; trang điểm sự kiện, chụp ảnh, cô dâu; cắt tóc và tạo kiểu tóc.",
+      "tag": "Dịch vụ"
+    },
+    "ondemand": {
+      "q": "EasyGoSpa có phải ứng dụng gọi massage ngay không?",
+      "a": "Đúng vậy. Bạn có thể gọi ngay hoặc hẹn giờ sau, đặt trong ngày cũng được, 24 giờ mỗi ngày. Trước khi đặt, ứng dụng cho biết ai có thể đến và tổng giá.",
+      "tag": "Gọi là có"
+    },
+    "hotel": {
+      "q": "Tôi có thể massage ngay tại phòng khách sạn không?",
+      "a": "Có. Kỹ thuật viên đến phòng khách sạn, căn hộ, chỗ ở Airbnb, nhà riêng và cả văn phòng. Khi đặt, bạn chỉ cần ghi tên tòa nhà và số phòng.",
+      "tag": "Massage khách sạn"
+    },
+    "mobile": {
+      "q": "Đây có phải dịch vụ massage tận nơi không?",
+      "a": "Đúng vậy. Massage tận nơi hay massage tại nhà đều cùng một nghĩa: kỹ thuật viên đến chỗ bạn, bạn không cần đi đâu.",
+      "tag": "Phục vụ tận nơi"
+    },
+    "fullbody": {
+      "q": "Tôi có thể đặt massage toàn thân tại nhà không?",
+      "a": "Có. Cả sáu loại đều là massage toàn thân: Thụy Điển, mô sâu, Shiatsu, Thái, đá nóng và tinh dầu. Bạn chọn 60, 90 hoặc 120 phút.",
+      "tag": "Massage"
     }
   }
 }

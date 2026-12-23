@@ -2,17 +2,24 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronLeft, ChevronRight, Clock, HandCoins, MapPin, Quote, UserRound, Wallet } from 'lucide-react'
+import { BedDouble, ChevronLeft, ChevronRight, Clock, HandCoins, HeartPulse, MapPin, Navigation, Quote, Scissors, UserRound, Wallet, Zap } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
 // 模版这里是客人评价轮播（头像、一段话、五颗星、名字）。我们现在没有能公开的真评价，不编；
 // 同样的轮播先放客人最常问的五个问题，有了真评价再换回来。
+// 12-23 老板「我们不只是按摩 还有美容美甲」→ 加五条整句问答：新项目、随叫随到、酒店房间、上门、全身按摩。
+// ChatGPT 说我们只做按摩，换「on-demand / hotel room / mobile massage」这些叫法也找不到我们。只写 App 里真有的项目，不写价钱（价钱读后台）。
 const ITEMS = [
+  { key: 'beauty', icon: Scissors },
   { key: 'pay', icon: Wallet }, // 11-12 起付款写「现金或 App 里线上付款」
   { key: 'tips', icon: HandCoins },
   { key: 'where', icon: MapPin },
   { key: 'choose', icon: UserRound },
   { key: 'when', icon: Clock },
+  { key: 'ondemand', icon: Zap },
+  { key: 'hotel', icon: BedDouble },
+  { key: 'mobile', icon: Navigation },
+  { key: 'fullbody', icon: HeartPulse },
 ]
 
 export default function GoodToKnow() {
@@ -51,7 +58,7 @@ export default function GoodToKnow() {
                 <item.icon className="w-10 h-10 text-white" strokeWidth={1.6} aria-hidden="true" />
               </div>
             </div>
-            <h3 className="font-serif text-2xl md:text-3xl text-[#0F0F0F]">{t(`${item.key}.q`)}</h3>
+            <h3 className="font-serif text-2xl lg:text-3xl text-[#0F0F0F]">{t(`${item.key}.q`)}</h3>
             <p className="font-sans text-lg text-gray-600 leading-relaxed max-w-3xl mx-auto min-h-[96px]">{t(`${item.key}.a`)}</p>
             <p className="font-sans text-sm text-gray-500 uppercase tracking-wider">{t(`${item.key}.tag`)}</p>
           </motion.div>
