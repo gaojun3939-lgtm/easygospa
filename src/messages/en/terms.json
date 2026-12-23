@@ -1,14 +1,14 @@
 {
   "title": "Terms of Service",
-  "metaDescription": "The terms that govern your use of {brand} home massage booking services in the Philippines.",
+  "metaDescription": "The terms that govern your use of {brand} home massage, beauty and nail care, and makeup and hairstyling booking services in the Philippines.",
   "lastUpdated": "Last updated: {date}",
-  "updatedDate": "December 18, 2026",
+  "updatedDate": "December 23, 2026",
   "languageNotice": "This page is a translation. If there is any difference between the English version and a translation, the English version applies.",
   "intro": "Welcome to {brand}. By booking or using our website and services, you agree to these Terms of Service. Please read them carefully. If you do not agree, please do not use our services.",
   "appliesToApp": "These Terms also apply to the {appName} mobile app on Google Play and the App Store.",
   "services": {
     "title": "1. Our services",
-    "body": "{brand} arranges professional home massage services delivered by trained therapists to your hotel, condo, home, or office across the Philippines. Service availability depends on therapist schedules, your location, and the time of booking."
+    "body": "{brand} arranges professional massage, beauty and nail care, and makeup and hairstyling services delivered by trained therapists to your hotel, condo, home, or office across the Philippines. Service availability depends on therapist schedules, your location, and the time of booking."
   },
   "booking": {
     "title": "2. Booking and confirmation",
@@ -32,7 +32,7 @@
   },
   "conduct": {
     "title": "5. Professional service and conduct",
-    "body": "{brand} provides strictly professional, non-sexual therapeutic massage. Any request for sexual services, harassment, or abusive behaviour toward a therapist is strictly prohibited and will result in immediate cancellation without refund and possible refusal of future service. Our therapists may end a session if they feel unsafe or disrespected."
+    "body": "{brand} provides only professional, strictly non-sexual services: therapeutic massage, beauty and nail care, and makeup and hairstyling. Any request for sexual services, harassment, or abusive behaviour toward a therapist is strictly prohibited and will result in immediate cancellation without refund and possible refusal of future service. Our therapists may end a session if they feel unsafe or disrespected."
   },
   "health": {
     "title": "6. Health and safety",
