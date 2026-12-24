@@ -8,7 +8,7 @@ import FriendPay from './FriendPay'
 // 找朋友付付款页 /pay/<链接号>（2026-12-01 老板「开始做」，效果图 ai-office-admin/artifacts/找朋友付-效果图.png ⑨–⑭，
 // 做法在共享笔记夹 窗口3-给窗口5-找朋友付官网付款页-2026-12-01.md）。朋友不装 App、不登录，在这里付整单。
 // 语言跟朋友的手机 / 浏览器走（链接本身不带语言）：src/middleware.js 按手机语言在里面换成那种语言的页，网址带了语言前缀就按前缀。不进搜索、不进网站地图；
-// 菜单、页脚、底栏、加载画面、统计在这一页都不出现（ChromeGate / LoadingScreen / TabBar / MetaPixel 认 isFriendPayPath）。
+// 菜单、页脚、底栏、统计在这一页都不出现（ChromeGate / TabBar / MetaPixel 认 isFriendPayPath）。
 // 只给朋友看名字、项目、技师、上门时间、地区、金额——没有门牌、电话、订单号，也不去别处拿。
 export const dynamic = 'force-dynamic'
 

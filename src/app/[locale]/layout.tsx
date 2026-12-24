@@ -10,7 +10,6 @@ import Navbar from "@/components/navbar";
 import BookingModal from "@/components/BookingModal";
 // 悬浮 WhatsApp 球已撤(老板 2026-07-21:别把要下单的人引去聊天),入口收进页脚社交图标。
 import CustomerOrders from "@/components/CustomerOrders";
-import LoadingScreen from "@/components/LoadingScreen";
 import MetaPixel from "@/components/MetaPixel";
 import Footer from "@/components/site/Footer";
 import TabBar from "@/components/site/TabBar";
@@ -106,7 +105,6 @@ export default async function LocaleLayout({
         <JsonLd items={schema} />
         <NextIntlClientProvider locale={locale} messages={clientMessages} timeZone="Asia/Manila">
           <MetaPixel />
-          <LoadingScreen />
           {/* 12-01 找朋友付付款页 /pay/<链接号> 不放菜单和页脚（ChromeGate） */}
           <Suspense fallback={null}>
             <ChromeGate>

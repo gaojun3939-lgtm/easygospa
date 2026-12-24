@@ -42,7 +42,7 @@ export default async function Sitemap({ params }) {
   const more = (await loadServiceCats(locale)).filter((cat) => cat.id !== "massage");
   const sections = [
     { title: t("main"), pages: MAIN_PAGES.map((page) => ({ url: page.url, name: t(`pages.${page.key}.name`), description: t(`pages.${page.key}.description`) })) },
-    { title: t("treatments"), pages: TREATMENTS.map((name) => ({ url: "/pricing", name: niceName(tn.has(name) ? tn(name) : name), description: t(`treatmentNotes.${name}`) })) },
+    { title: t("treatments"), pages: TREATMENTS.map((name) => ({ url: "/pricing", name: tn.has(name) ? tn(name) : niceName(name), description: t(`treatmentNotes.${name}`) })) },
     ...more.map((cat) => ({ title: cat.title, pages: cat.services.map((service) => ({ url: `/pricing#${cat.id}`, name: service.local.name, description: service.local.description })) })),
   ];
 
