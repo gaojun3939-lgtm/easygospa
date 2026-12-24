@@ -1,3 +1,4 @@
+import { preload } from 'react-dom'
 import BrandMark from '@/components/BrandMark'
 import AppButton from './AppButton'
 import { nums } from './nums'
@@ -19,6 +20,8 @@ export function BottomCta({ title, text, button }) {
 }
 
 export default function PageShell({ pill, title, lead, image = '/global/photos/band-living.webp', cta, width = 'max-w-7xl', titleClass = '', children }) {
+  // 顶上那条大图写在样式里，浏览器要等样式到了才知道去下；这里先说一声
+  preload(image, { as: 'image', fetchPriority: 'high' })
   return (
     <main className="pt-32 pb-24 bg-gradient-to-b from-[#F8F2EC] to-white min-h-screen relative">
       <span data-nav-over-dark hidden />

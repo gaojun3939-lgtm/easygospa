@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
 import { AppleLogo, PlayLogo } from '../StoreLogos'
 import { heroFontVars } from './heroFonts'
@@ -134,10 +133,14 @@ export default function Hero({ onPlay, onApple, playHref, appleHref, qrSvg }) {
   return (
     <section ref={rootRef} className={`${heroFontVars} relative h-[88svh] min-h-[560px] w-full overflow-hidden bg-[#0E100B]`}>
       <span data-nav-over-dark hidden />
+      {/* 封面图垫在片子下面：网页一到就显示，不用等程序；手机、电脑各下各的那张（12-25，以前手机要多下一张电脑的） */}
+      <picture>
+        <source media="(max-width: 768px)" srcSet="/global/video/hero-m.webp" />
+        <img src="/global/video/hero-d.webp" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-[50%_25%]" fetchPriority="high" decoding="async" />
+      </picture>
       <video
         ref={videoRef}
         className="absolute inset-0 w-full h-full object-cover object-[50%_25%]"
-        poster="/global/video/hero-d.webp"
         muted
         loop
         playsInline
@@ -155,7 +158,8 @@ export default function Hero({ onPlay, onApple, playHref, appleHref, qrSvg }) {
 
       {/* 底下留出圆章的位置：圆章压在首屏下沿正中，往上露出 70 / 80 / 90 像素（手机 / 平板 / 电脑），进度条和暂停键不能被它盖住 */}
       <div className="relative z-10 h-full max-w-7xl mx-auto px-5 sm:px-8 flex items-end pb-24 md:pb-[100px] lg:pb-[108px]">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: 'easeOut' }} className="w-full md:max-w-[640px]">
+        {/* 用样式浮上来（globals.css 的 eg-rise），不等程序：慢手机上大标题和下载按钮以前要到第 5–6 秒才出来（12-25） */}
+        <div style={{ animationDuration: '0.9s' }} className="eg-rise w-full md:max-w-[640px]">
           <p className="eg-hero-eyebrow text-white/80 mb-3.5">{t('available')}</p>
           <h1 className="eg-hero-title text-white">
             {t('title1')}<br />{t('title2')}
@@ -198,7 +202,7 @@ export default function Hero({ onPlay, onApple, playHref, appleHref, qrSvg }) {
               )}
             </button>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

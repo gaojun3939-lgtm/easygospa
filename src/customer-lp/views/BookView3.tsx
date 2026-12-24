@@ -156,7 +156,13 @@ export default async function BookView3({ lang, copy }: { lang: Lang; copy: (v: 
             手机图在上（从偏右 80% 裁，看得到图宽 20–95%：酒杯、手机屏幕、整个头都在框里）、字和下载按钮在下 */}
         <section className="bk5-hero">
           <div className="bk5-hero-pic">
-            <Image src="/images/lpc1218/book/hero-balcony.webp" alt={t.heroAlt} width={2720} height={1530} sizes="(min-width: 900px) 90vw, 100vw" unoptimized priority />
+            {/* 12-25 手机单独一张：就是屏幕上看得到的那一块（从偏右 80% 裁成 4:3），画面一样，245 KB → 不到一半；电脑、平板照旧大图 */}
+            <link rel="preload" as="image" type="image/webp" href="/images/lpc1218/book/hero-balcony-m1225.webp" media="(max-width: 600px)" fetchPriority="high" />
+            <link rel="preload" as="image" type="image/webp" href="/images/lpc1218/book/hero-balcony.webp" media="(min-width: 600.02px)" fetchPriority="high" />
+            <picture>
+              <source media="(max-width: 600px)" srcSet="/images/lpc1218/book/hero-balcony-m1225.webp" width={1320} height={990} />
+              <img src="/images/lpc1218/book/hero-balcony.webp" alt={t.heroAlt} width={2720} height={1530} fetchPriority="high" decoding="async" />
+            </picture>
           </div>
           <div className="wrap bk5-hero-in">
             <div className="bk5-hero-text">

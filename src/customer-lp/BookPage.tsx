@@ -4,7 +4,7 @@ import type { Lang } from './i18n/core'
 import { HREFLANG } from './i18n/core'
 import BookView3 from './views/BookView3'
 import { BOOK3 } from './views/book3'
-import { BOOK_FONTS, preloadFonts } from '@/fonts/preload'
+import { bookFonts, preloadFonts } from '@/fonts/preload'
 import '@/fonts/book.css'
 import './lp.css'
 
@@ -26,7 +26,7 @@ const hasAppData = () => Boolean(process.env.APP_SUPABASE_URL && process.env.APP
 
 export default function BookPage({ lang }: { lang: Lang }) {
   if (!hasAppData()) notFound()
-  preloadFonts(BOOK_FONTS)
+  preloadFonts(bookFonts(lang))
   return (
     // eg-lp：官网 site.css 有两条全站标题规矩（中日韩泰标题字距、手机上 .eg-title 改粗体），靠这个类名跳过这一页
     <div lang={HREFLANG[lang]} className="eg-lp">

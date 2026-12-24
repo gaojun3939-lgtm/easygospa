@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { OG_IMAGE, TWITTER_IMAGE } from "@/lib/shareImage";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import siteFonts from "@/fonts/site.module.css";
-import { preloadFonts, SITE_FONTS } from "@/fonts/preload";
+import { preloadFonts, siteFonts as sitePreload } from "@/fonts/preload";
 import Navbar from "@/components/navbar";
 import BookingModal from "@/components/BookingModal";
 // 悬浮 WhatsApp 球已撤(老板 2026-07-21:别把要下单的人引去聊天),入口收进页脚社交图标。
@@ -86,7 +85,7 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  preloadFonts(SITE_FONTS);
+  preloadFonts(sitePreload(locale));
   const messages = await getMessages();
   const schema = await siteSchema(locale);
   const clientMessages = Object.fromEntries(CLIENT_NAMESPACES.map((name) => [name, messages[name] || {}]));
@@ -106,11 +105,9 @@ export default async function LocaleLayout({
         <NextIntlClientProvider locale={locale} messages={clientMessages} timeZone="Asia/Manila">
           <MetaPixel />
           {/* 12-01 找朋友付付款页 /pay/<链接号> 不放菜单和页脚（ChromeGate） */}
-          <Suspense fallback={null}>
-            <ChromeGate>
-              <Navbar />
-            </ChromeGate>
-          </Suspense>
+          <ChromeGate>
+            <Navbar />
+          </ChromeGate>
           {children}
           <ChromeGate>
             <Footer />

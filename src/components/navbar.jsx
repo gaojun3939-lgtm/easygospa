@@ -1,7 +1,6 @@
 "use client"
 import { Check, Globe, MapPin, X, Menu } from "lucide-react";
 import React from 'react'
-import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { LANGUAGES } from "@/i18n/routing";
@@ -57,7 +56,6 @@ export default function Navbar() {
 
   // usePathname 来自多语言那一层：给的是不带语言前缀的网址（/ja/services 给 /services）
   const pathname = usePathname();
-  const searchParams = useSearchParams();
   const locale = useLocale();
   const t = useTranslations("nav");
   // 手机上点「下载 App」直接去商店，跟页面里、底栏那几个同一条路（12-25 查出只有这两个要多点一下）；电脑上还是去首页下载区扫码
@@ -68,8 +66,9 @@ export default function Navbar() {
     event.preventDefault();
     goApp();
   };
+  // 换语言时带上网址后面的参数。点开菜单时才读：用 useSearchParams 的话，整条菜单要等程序装好才出来，慢手机上要五六秒（12-25）
   // 邀请页的 ?l=zh 只是说「这条链接出简体」，换语言时不带过去，不然换不动
-  const rest = new URLSearchParams(searchParams.toString());
+  const rest = new URLSearchParams(isLangOpen || isMenuOpen ? window.location.search : "");
   rest.delete("l");
   const query = rest.toString();
   const here = query ? `${pathname}?${query}` : pathname;
