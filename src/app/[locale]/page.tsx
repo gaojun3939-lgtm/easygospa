@@ -20,7 +20,7 @@ import Ways from "@/components/site/home/Ways";
 import QuickCard from "@/components/site/home/QuickCard";
 import JsonLd from "@/components/site/JsonLd";
 import { FAQ_KEYS } from "@/components/site/home/faqKeys";
-import { HOME_FONTS, preloadFonts } from "@/fonts/preload";
+import { HERO_CSS, HOME_FONTS } from "@/fonts/preload";
 
 // 首页（2026-11-10 老板：用建站模版 serinity 当骨架，模版首页每一块都留着，按原顺序，只换成我们的内容）。
 // 模版顺序：首屏+圆章 → 为什么选我们 → 项目 → 大图数字 → 横走卡片 → 横走图标 → 标准 → 横幅 → 品牌条 → 评价。
@@ -39,7 +39,6 @@ type ServiceCat = { id: string; title: string; sub: string; price: string; img: 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  preloadFonts(HOME_FONTS);
   const [cats, tb, app, faq, onPlay, onApple] = await Promise.all([
     loadServiceCats(locale) as Promise<ServiceCat[]>,
     getTranslations({ locale, namespace: "beauty" }),
@@ -55,6 +54,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <ClientText namespaces={["home"]}>
+      {/* 首屏大标题的字体。写成标签、不用 preloadFonts()：那样别的页面预读首页时也会跟着下载 */}
+      {HERO_CSS[locale] ? <link rel="stylesheet" href={HERO_CSS[locale]} precedence="default" /> : null}
+      {HOME_FONTS.map((f) => <link key={f} rel="preload" as="font" type="font/woff2" crossOrigin="" href={`/fonts/${f}`} />)}
+      {/* 手机首屏的封面图：原来要等程序跑起来才开始下载（Hero.jsx），这里先下 */}
+      <link rel="preload" as="image" type="image/webp" href="/global/video/hero-m.webp" media="(max-width: 768px)" fetchPriority="high" />
       <JsonLd items={[app, faq]} />
       {/* eg-home：手机版「像我们 App」的样式都挂在它下面（site.css 末尾，只在 768 以下生效） */}
       <div className="eg-home">
