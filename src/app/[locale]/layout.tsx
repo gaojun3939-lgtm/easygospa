@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
-import { Geist, Geist_Mono, Inter, Playfair_Display } from "next/font/google";
+import siteFonts from "@/fonts/site.module.css";
+import { preloadFonts, SITE_FONTS } from "@/fonts/preload";
 import Navbar from "@/components/navbar";
 import BookingModal from "@/components/BookingModal";
 // 悬浮 WhatsApp 球已撤(老板 2026-07-21:别把要下单的人引去聊天),入口收进页脚社交图标。
@@ -20,29 +21,6 @@ import { routing, languageOf, SITE } from "@/i18n/routing";
 import { CLIENT_NAMESPACES } from "@/i18n/namespaces";
 import "../globals.css";
 import "../site.css";
-
-const gaSerif = Playfair_Display({
-  variable: "--font-ga-serif",
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-});
-
-// 越南文要 vietnamese 这一套字形，不然带声调的字母会掉到别的字体
-const gaSans = Inter({
-  variable: "--font-ga-sans",
-  subsets: ["latin", "latin-ext", "vietnamese"],
-});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -109,13 +87,14 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  preloadFonts(SITE_FONTS);
   const messages = await getMessages();
   const schema = await siteSchema(locale);
   const clientMessages = Object.fromEntries(CLIENT_NAMESPACES.map((name) => [name, messages[name] || {}]));
 
   return (
-    <html lang={locale} className={`${gaSerif.variable} ${gaSans.variable}`} suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <html lang={locale} className={`${siteFonts.gaSerif} ${siteFonts.gaSans}`} suppressHydrationWarning>
+      <body className={`${siteFonts.geistSans} ${siteFonts.geistMono} antialiased`}>
         {/* 预热兜底:页面刚加载、React 还没接管时,带 data-open-booking 的按钮
             也能被这条原生监听接住(先记 flag,Navbar 挂载后补开弹窗)。 */}
         <script

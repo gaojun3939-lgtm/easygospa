@@ -56,6 +56,8 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      // 官网自己的字体：文件名带内容指纹，内容不会变，浏览器存着不用再问
+      { source: "/fonts/:file*.woff2", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       {
         source: "/.well-known/apple-app-site-association",
         headers: [{ key: "Content-Type", value: "application/json" }],
