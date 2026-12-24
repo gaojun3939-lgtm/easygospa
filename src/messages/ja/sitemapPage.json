@@ -11,7 +11,7 @@
     },
     "services": {
       "name": "メニュー",
-      "description": "すべてのマッサージメニューと料金"
+      "description": "マッサージ・美容・ヘアメイクの全メニューと料金"
     },
     "pricing": {
       "name": "料金",

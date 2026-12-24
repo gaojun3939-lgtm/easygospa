@@ -9,12 +9,11 @@ import { whatsappLink } from "@/lib/contactConfig";
 // 老板 2026-07-19:模版原来是假的(等 2 秒假成功,啥都没发)。现在点「发送」= 打开公司 WhatsApp、把内容预填好，
 // 客人在 WhatsApp 里再点一次发送才真发出去，所以成功那句写「已打开 WhatsApp」，不写「已发送」。
 // 预填的话保持英文（客服看英文），客人看到的字跟着语言走。
-const SERVICES = ['Deep tissue', 'Hot Stone Massage', 'Relaxing Premium Aromatherapy Body Massage', 'Shiatsu Massage(without Oil)', 'Swedish Massage', 'Thai Body Massage'];
 const EMPTY = { firstName: '', lastName: '', email: '', phone: '', service: '', message: '' };
 
-export default function ContactForm() {
+// groups：后台在售的项目，按按摩 / 美容美甲 / 造型分好（contact/page.jsx 读后台给的），后台加减项目这里跟着变
+export default function ContactForm({ groups }) {
   const t = useTranslations("contact");
-  const tn = useTranslations("serviceNames");
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [done, setDone] = useState(false);
@@ -99,7 +98,11 @@ export default function ContactForm() {
           {/* 选项的值是后台原名（预填给客服看），显示的字跟着语言走 */}
           <select id="service" name="service" value={form.service} onChange={change} className={field('service')}>
             <option value="">{t('form.selectService')}</option>
-            {SERVICES.map((name) => <option key={name} value={name}>{tn.has(name) ? tn(name) : name}</option>)}
+            {groups.map((group) => (
+              <optgroup key={group.id} label={group.title}>
+                {group.services.map((service) => <option key={service.value} value={service.value}>{service.label}</option>)}
+              </optgroup>
+            ))}
             <option value="Consultation">{t('form.consultation')}</option>
           </select>
         </div>

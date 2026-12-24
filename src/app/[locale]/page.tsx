@@ -61,7 +61,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <link rel="preload" as="image" type="image/webp" href="/global/video/hero-m.webp" media="(max-width: 768px)" fetchPriority="high" />
       <JsonLd items={[app, faq]} />
       {/* eg-home：手机版「像我们 App」的样式都挂在它下面（site.css 末尾，只在 768 以下生效） */}
-      <div className="eg-home">
+      <main className="eg-home">
         <div className="relative">
           <Hero onPlay={onPlay} onApple={onApple} playHref={playStoreUrl("utm_source=website&utm_medium=hero")} appleHref={APP_STORE_URL} qrSvg={qrSvg} />
           <Seal />
@@ -84,7 +84,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <Areas />
           <GoodToKnow />
         </div>
-      </div>
+      </main>
     </ClientText>
   );
 }

@@ -7,6 +7,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { LANGUAGES } from "@/i18n/routing";
 import BrandMark from "@/components/BrandMark";
 import { isInvitePath } from "@/lib/invite.mjs";
+import { onPhone, useGoApp } from "@/components/site/AppButton";
 
 // 顶上菜单（2026-11-10 换回建站模版 serinity 的样子：压在大图上是透明白字，往下滑变成米色毛玻璃）。
 // 比模版多三样：语言（七种，跟 App 一样）、我的订单、下载 App。
@@ -59,6 +60,14 @@ export default function Navbar() {
   const searchParams = useSearchParams();
   const locale = useLocale();
   const t = useTranslations("nav");
+  // 手机上点「下载 App」直接去商店，跟页面里、底栏那几个同一条路（12-25 查出只有这两个要多点一下）；电脑上还是去首页下载区扫码
+  const goApp = useGoApp("nav");
+  const getApp = (event) => {
+    setIsMenuOpen(false);
+    if (!onPhone()) return;
+    event.preventDefault();
+    goApp();
+  };
   // 邀请页的 ?l=zh 只是说「这条链接出简体」，换语言时不带过去，不然换不动
   const rest = new URLSearchParams(searchParams.toString());
   rest.delete("l");
@@ -180,6 +189,7 @@ export default function Navbar() {
               <div className="hidden sm:block">{languageMenu()}</div>
               <Link
                 href={APP_URL}
+                onClick={getApp}
                 className="bg-[#64734F] text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-full text-sm font-medium hover:bg-[#0F0F0F] transition-all duration-300 hover:scale-105 shadow-lg whitespace-nowrap"
               >
                 {t("getApp")}
@@ -216,7 +226,7 @@ export default function Navbar() {
             <div className="pt-2">{languageMenu(true)}</div>
             <Link
               href={APP_URL}
-              onClick={() => setIsMenuOpen(false)}
+              onClick={getApp}
               className="mt-4 bg-[#64734F] text-white px-8 py-4 rounded-full text-lg font-medium hover:bg-[#0F0F0F] transition-all duration-300 hover:scale-105 shadow-lg"
             >
               {t("getApp")}

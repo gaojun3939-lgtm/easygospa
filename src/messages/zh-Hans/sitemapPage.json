@@ -11,7 +11,7 @@
     },
     "services": {
       "name": "服务项目",
-      "description": "所有按摩项目及价格"
+      "description": "按摩、美容美甲、造型的所有项目及价格"
     },
     "pricing": {
       "name": "价格",

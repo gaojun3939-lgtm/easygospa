@@ -11,7 +11,7 @@
     },
     "services": {
       "name": "Services",
-      "description": "All massage treatments with prices"
+      "description": "All massage, beauty and styling services with prices"
     },
     "pricing": {
       "name": "Pricing",

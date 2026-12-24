@@ -20,7 +20,7 @@ export function BottomCta({ title, text, button }) {
 
 export default function PageShell({ pill, title, lead, image = '/global/photos/band-living.webp', cta, width = 'max-w-7xl', titleClass = '', children }) {
   return (
-    <div className="pt-32 pb-24 bg-gradient-to-b from-[#F8F2EC] to-white min-h-screen relative">
+    <main className="pt-32 pb-24 bg-gradient-to-b from-[#F8F2EC] to-white min-h-screen relative">
       <span data-nav-over-dark hidden />
       <div style={{ backgroundImage: `url(${image})` }} className="w-full h-80 bg-center bg-cover bg-no-repeat md:bg-fixed -mt-[280px] mb-6" aria-hidden="true">
         <div className="w-full h-full bg-black/70" />
@@ -39,6 +39,6 @@ export default function PageShell({ pill, title, lead, image = '/global/photos/b
         {children}
         {cta ? <BottomCta {...cta} /> : null}
       </div>
-    </div>
+    </main>
   )
 }

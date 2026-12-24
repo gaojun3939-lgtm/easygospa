@@ -5,6 +5,11 @@ import ContactForm from '@/components/site/ContactForm';
 import { CONTACT_EMAIL, COMPANY_PHONE, FACEBOOK_URL, INSTAGRAM_URL } from '@/lib/contactConfig';
 import { PageLd } from '@/components/site/JsonLd';
 import { alternatesFor } from '@/i18n/routing';
+import { loadServiceCats } from '@/lib/serviceCats';
+import { niceName } from '@/components/site/serviceText';
+
+// 「意向服务」读后台在售的项目，最多每 60 秒重算一次；读不到后台时继续给上一次的页面
+export const revalidate = 60;
 
 // 联系页（建站模版 serinity 的样子：左边四张信息卡 + 关注我们，右边留言表单）
 export async function generateMetadata({ params }) {
@@ -30,7 +35,13 @@ function InfoCard({ icon: Icon, title, children }) {
 export default async function Contact({ params }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: 'contact' });
+  const [t, tn, cats] = await Promise.all([getTranslations({ locale, namespace: 'contact' }), getTranslations({ locale, namespace: 'serviceNames' }), loadServiceCats(locale)]);
+  // value 是后台原名（预填给客服看，保持英文），label 跟着语言走
+  const groups = cats.map((cat) => ({
+    id: cat.id,
+    title: cat.title,
+    services: cat.services.map((service) => ({ value: niceName(service.name), label: service.local?.name || (tn.has(service.name) ? tn(service.name) : niceName(service.name)) })),
+  }));
   const strong = 'block text-gray-800 font-medium break-words';
   const note = 'text-sm text-gray-500 mt-1 leading-relaxed';
   return (
@@ -63,7 +74,7 @@ export default async function Contact({ params }) {
           </div>
         </div>
         <div className="bg-white rounded-3xl p-6 md:p-10 shadow-lg self-start">
-          <ContactForm />
+          <ContactForm groups={groups} />
         </div>
       </div>
     </PageShell>

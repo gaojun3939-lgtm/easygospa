@@ -4,6 +4,8 @@ import { Link } from "@/i18n/navigation";
 import PageShell from "@/components/site/PageShell";
 import { PageLd } from "@/components/site/JsonLd";
 import { alternatesFor } from "@/i18n/routing";
+import { loadServiceCats } from "@/lib/serviceCats";
+import { niceName } from "@/components/site/serviceText";
 
 // 网站目录页（建站模版 serinity 有这一页，换成模版内页的样子）。
 // 2026-10-26 重新申请 Xendit 前，模版的假相册、假团队页下线过；11-10 老板要模版的页一样不少，
@@ -23,6 +25,9 @@ const MAIN_PAGES = [
 ];
 const TREATMENTS = ["Deep tissue", "Hot Stone Massage", "Relaxing Premium Aromatherapy Body Massage", "Shiatsu Massage(without Oil)", "Swedish Massage", "Thai Body Massage"];
 
+// 美容美甲、造型两类读后台在售的项目，最多每 60 秒重算一次
+export const revalidate = 60;
+
 export async function generateMetadata({ params }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta.sitemap" });
@@ -34,9 +39,11 @@ export default async function Sitemap({ params }) {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "sitemapPage" });
   const tn = await getTranslations({ locale, namespace: "serviceNames" });
+  const more = (await loadServiceCats(locale)).filter((cat) => cat.id !== "massage");
   const sections = [
     { title: t("main"), pages: MAIN_PAGES.map((page) => ({ url: page.url, name: t(`pages.${page.key}.name`), description: t(`pages.${page.key}.description`) })) },
-    { title: t("treatments"), pages: TREATMENTS.map((name) => ({ url: "/pricing", name: tn.has(name) ? tn(name) : name, description: t(`treatmentNotes.${name}`) })) },
+    { title: t("treatments"), pages: TREATMENTS.map((name) => ({ url: "/pricing", name: niceName(tn.has(name) ? tn(name) : name), description: t(`treatmentNotes.${name}`) })) },
+    ...more.map((cat) => ({ title: cat.title, pages: cat.services.map((service) => ({ url: `/pricing#${cat.id}`, name: service.local.name, description: service.local.description })) })),
   ];
 
   return (

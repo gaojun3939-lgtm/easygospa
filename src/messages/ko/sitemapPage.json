@@ -11,7 +11,7 @@
     },
     "services": {
       "name": "서비스",
-      "description": "모든 마사지 서비스와 가격"
+      "description": "마사지·뷰티·스타일링 전체 서비스와 가격"
     },
     "pricing": {
       "name": "가격",

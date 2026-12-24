@@ -11,7 +11,7 @@
     },
     "services": {
       "name": "Dịch vụ",
-      "description": "Tất cả liệu trình massage kèm bảng giá"
+      "description": "Tất cả dịch vụ massage, làm đẹp và tạo kiểu kèm bảng giá"
     },
     "pricing": {
       "name": "Bảng giá",

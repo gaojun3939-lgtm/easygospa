@@ -22,6 +22,7 @@ export default async function Footer() {
   const t = await getTranslations('footer')
   const tn = await getTranslations('serviceNames')
   const tb = await getTranslations('referral.badges')
+  const tc = await getTranslations('beauty')
   const [onPlay, onApple] = await Promise.all([isOnGooglePlay(), isOnAppStore()])
   const social = [
     { href: INSTAGRAM_URL, label: 'Instagram', icon: Instagram },
@@ -59,6 +60,8 @@ export default async function Footer() {
             <h2 className="font-serif text-lg mb-6 text-[#C9D4B4]">{t('popularTreatments')}</h2>
             <ul className="space-y-3 text-sm">
               {TREATMENTS.map((name) => <li key={name}><Link href="/pricing" className={linkCls}>{tn.has(name) ? tn(name) : niceName(name)}</Link></li>)}
+              {/* 12-25 补上美容美甲、造型两类，叫法跟首页三个大图入口同一份，点了直接打开那一类 */}
+              {['beauty', 'styling'].map((id) => <li key={id}><Link href={`/services#${id}`} className={linkCls}>{tc(`${id}.sub`)}</Link></li>)}
               <li><Link href="/services" className={linkCls}>{t('homeHotel')}</Link></li>
             </ul>
           </div>
