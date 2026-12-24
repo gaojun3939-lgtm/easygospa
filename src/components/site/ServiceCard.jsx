@@ -24,15 +24,18 @@ export default function ServiceCard({ service, index = 0, fullText = false, need
   const span = view.minMinutes && view.maxMinutes
     ? (view.minMinutes === view.maxMinutes ? t('minutes', { count: view.minMinutes }) : t('minutesRange', { min: view.minMinutes, max: view.maxMinutes }))
     : ''
+  // 打开就看得到的前三张用样式自己浮上来（eg-rise），不等程序装好；以前手机上要空着等四五秒（12-25）。下面的照旧滑到才浮出来
+  const first = index < 3
   return (
     <motion.div
-      initial={{ opacity: 0, y: 60 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={first ? false : { opacity: 0, y: 60 }}
+      whileInView={first ? undefined : { opacity: 1, y: 0 }}
+      style={first ? { animationDelay: `${index * 0.1}s` } : undefined}
       transition={{ duration: 0.8, delay: (index % 3) * 0.1, ease: 'easeOut' }}
       viewport={{ once: true }}
       whileHover={{ y: -8 }}
       id={anchor}
-      className={`eg-svc group bg-white rounded-3xl overflow-hidden shadow-lg flex flex-col scroll-mt-28 ${highlight ? 'ring-[3px] ring-[#64734F] ring-offset-4 ring-offset-[#FAF7F2] shadow-2xl' : ''}`}
+      className={`eg-svc ${first ? 'eg-rise ' : ''}group bg-white rounded-3xl overflow-hidden shadow-lg flex flex-col scroll-mt-28 ${highlight ? 'ring-[3px] ring-[#64734F] ring-offset-4 ring-offset-[#FAF7F2] shadow-2xl' : ''}`}
     >
       <div className="eg-svc-img relative h-64 overflow-hidden">
         <img src={view.photo.src} alt={view.photo.alt} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy" decoding="async" />

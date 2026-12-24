@@ -38,16 +38,18 @@ export default function GalleryGrid({ groups, labels }) {
           <div className="grid lg:grid-cols-3 md:grid-cols-2 gap-[clamp(1rem,2vw,2.5rem)]">
             {group.images.map((image, k) => {
               const i = starts[g] + k
+              const first = i < 3 // 打开就看得到的前三张不等程序，样式自己浮上来（跟 ServiceCard 一样）
               return (
                 <motion.button
                   key={image.src + image.title}
                   type="button"
                   onClick={() => setOpen(i)}
-                  initial={{ opacity: 0, y: 60 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={first ? false : { opacity: 0, y: 60 }}
+                  whileInView={first ? undefined : { opacity: 1, y: 0 }}
+                  style={first ? { animationDelay: `${k * 0.1}s` } : undefined}
                   transition={{ duration: 0.8, delay: (k % 3) * 0.1, ease: 'easeOut' }}
                   viewport={{ once: true }}
-                  className="group text-left"
+                  className={`${first ? 'eg-rise ' : ''}group text-left`}
                   aria-label={image.title}
                 >
                   <div className="relative overflow-hidden rounded-3xl bg-white shadow-lg hover:shadow-2xl transition-all duration-500 group-hover:-translate-y-2">
