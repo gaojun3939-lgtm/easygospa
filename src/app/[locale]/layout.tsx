@@ -14,6 +14,8 @@ import MetaPixel from "@/components/MetaPixel";
 import Footer from "@/components/site/Footer";
 import TabBar from "@/components/site/TabBar";
 import ChromeGate from "@/components/site/ChromeGate";
+import JsonLd from "@/components/site/JsonLd";
+import { siteSchema } from "@/lib/schema";
 import { routing, languageOf, SITE } from "@/i18n/routing";
 import { CLIENT_NAMESPACES } from "@/i18n/namespaces";
 import "../globals.css";
@@ -108,6 +110,7 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const messages = await getMessages();
+  const schema = await siteSchema(locale);
   const clientMessages = Object.fromEntries(CLIENT_NAMESPACES.map((name) => [name, messages[name] || {}]));
 
   return (
@@ -121,6 +124,7 @@ export default async function LocaleLayout({
               "document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-open-booking]'):null;if(t){window.__egOpenBooking=true;try{window.dispatchEvent(new CustomEvent('open-booking-modal'))}catch(err){}}});"
           }}
         />
+        <JsonLd items={schema} />
         <NextIntlClientProvider locale={locale} messages={clientMessages} timeZone="Asia/Manila">
           <MetaPixel />
           <LoadingScreen />

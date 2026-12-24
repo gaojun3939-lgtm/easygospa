@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { loadServiceCats } from "@/lib/serviceCats";
-import { APP_STORE_URL, PACKAGE, isOnAppStore, isOnGooglePlay, playStoreUrl } from "@/lib/appStores.mjs";
+import { loadServiceCats, massageFrom } from "@/lib/serviceCats";
+import { appSchema, faqSchema } from "@/lib/schema";
+import { APP_STORE_URL, isOnAppStore, isOnGooglePlay, playStoreUrl } from "@/lib/appStores.mjs";
 import { appQrSvg } from "@/lib/appQr.mjs";
 import { alternatesFor, SITE } from "@/i18n/routing";
 import ClientText from "@/components/site/ClientText";
@@ -17,6 +18,8 @@ import Areas from "@/components/site/home/Areas";
 import GoodToKnow from "@/components/site/home/GoodToKnow";
 import Ways from "@/components/site/home/Ways";
 import QuickCard from "@/components/site/home/QuickCard";
+import JsonLd from "@/components/site/JsonLd";
+import { FAQ_KEYS } from "@/components/site/home/faqKeys";
 
 // 首页（2026-11-10 老板：用建站模版 serinity 当骨架，模版首页每一块都留着，按原顺序，只换成我们的内容）。
 // 模版顺序：首屏+圆章 → 为什么选我们 → 项目 → 大图数字 → 横走卡片 → 横走图标 → 标准 → 横幅 → 品牌条 → 评价。
@@ -29,50 +32,28 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { alternates: alternatesFor(locale, "/") };
 }
 
-// 12-23 给搜索引擎看的 App 资料：名字、一句介绍（跟下载那块看得见的是同一句）、图标、两家商店的下载链接。不写评分、下载量这类数字
-function appSchema(onPlay: boolean, onApple: boolean, description: string) {
-  const stores = [
-    ...(onApple ? [APP_STORE_URL] : []),
-    ...(onPlay ? [`https://play.google.com/store/apps/details?id=${PACKAGE}`] : []),
-  ];
-  return {
-    "@context": "https://schema.org",
-    "@type": "MobileApplication",
-    "@id": `${SITE}/#app`,
-    name: "EasyGoSpa",
-    description,
-    url: `${SITE}/`,
-    image: `${SITE}/easygospa-app-icon.png`,
-    operatingSystem: "iOS, Android",
-    applicationCategory: "HealthApplication",
-    installUrl: stores,
-    sameAs: stores,
-  };
-}
-
 type MenuService = { durationOptions?: { durationMinutes?: number; price?: number }[] };
-type ServiceCat = { id: string; title: string; sub: string; price: string; img: string; pos?: string; services: MenuService[] };
+type ServiceCat = { id: string; title: string; sub: string; price: string; img: string; alt: string; pos?: string; services: MenuService[] };
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [cats, tb, ta, onPlay, onApple] = await Promise.all([
+  const [cats, tb, app, faq, onPlay, onApple] = await Promise.all([
     loadServiceCats(locale) as Promise<ServiceCat[]>,
     getTranslations({ locale, namespace: "beauty" }),
-    getTranslations({ locale, namespace: "home.app" }),
+    appSchema(locale),
+    faqSchema(locale, FAQ_KEYS),
     isOnGooglePlay(),
     isOnAppStore(),
   ]);
   // 大图那块写的是「60 分钟按摩」的起步价：只看按摩，60 分钟里最便宜的一档
-  const massage = cats.find((cat) => cat.id === "massage")?.services || [];
-  const sixty = massage.flatMap((s) => s.durationOptions || []).filter((o) => Number(o.durationMinutes) === 60).map((o) => Number(o.price)).filter((p) => p > 0);
-  const fromPrice = sixty.length ? Math.min(...sixty) : null;
+  const fromPrice = massageFrom(cats);
   // 电脑上扫码：/app 按手机系统跳对应商店（两家都没上架就不出二维码）
   const qrSvg = onPlay || onApple ? await appQrSvg(SITE) : "";
 
   return (
     <ClientText namespaces={["home"]}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema(onPlay, onApple, ta("what"))) }} />
+      <JsonLd items={[app, faq]} />
       {/* eg-home：手机版「像我们 App」的样式都挂在它下面（site.css 末尾，只在 768 以下生效） */}
       <div className="eg-home">
         <div className="relative">
@@ -86,7 +67,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           {/* 11-12 老板「官网里面 没有看到 门店下单啊？」→ 上门 / 到店两种方式，到店进门店页 */}
           <Ways />
           {/* 浏览器端只要入口上的字和图，不把 21 个项目整份塞过去 */}
-          <Services cats={cats.map(({ id, title, sub, price, img, pos }) => ({ id, title, sub, price, img, pos }))} hotel={{ title: tb("hotel.title"), text: tb("hotel.text") }} />
+          <Services cats={cats.map(({ id, title, sub, price, img, alt, pos }) => ({ id, title, sub, price, img, alt, pos }))} hotel={{ title: tb("hotel.title"), text: tb("hotel.text"), alt: tb("hotel.alt") }} />
           <Stats fromPrice={fromPrice} />
         </div>
         <Journeys />

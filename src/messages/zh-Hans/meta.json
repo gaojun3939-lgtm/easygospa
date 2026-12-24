@@ -9,22 +9,25 @@
     "twitterDescription": "全菲律宾预约专业上门按摩服务。"
   },
   "services": {
-    "title": "高端服务 | EasyGoSpa 高端上门按摩",
-    "description": "全菲律宾上门按摩，所有项目明码标价：瑞典按摩、深层按摩、指压按摩、泰式按摩、热石按摩及芳香疗法按摩，由持证上岗、实名认证的技师 24/7 上门到您的酒店、公寓或家中。另有美甲、脱毛、化妆、剪发。",
+    "title": "上门按摩、美甲、脱毛、化妆、剪发 | EasyGoSpa",
+    "description": "全菲律宾上门按摩、美甲、脱毛、化妆、剪发，技师到您家、公寓或酒店。60 分钟按摩 {price} 起，无需小费，打开 App 就能约。",
     "ogDescription": "全菲律宾专业上门按摩——查看所有项目及价格。"
   },
   "pricing": {
-    "title": "价格 | EasyGoSpa 全菲律宾上门按摩",
-    "description": "全菲律宾上门按摩的真实价格。无需小费，可到场付现金或在 App 里线上付款。另有美甲、脱毛、化妆、剪发。"
+    "title": "菲律宾上门按摩价格，{price} 起 | EasyGoSpa",
+    "description": "上门按摩、美甲、脱毛、化妆、剪发的完整价目表，全菲律宾上门。无需小费，可到场付现金或在 App 里线上付款。"
   },
   "contact": {
-    "title": "联系我们"
+    "title": "联系我们：电话、WhatsApp、邮箱",
+    "description": "电话或 WhatsApp {phone}，邮箱 {email}。客服每天早上 10 点到晚上 11 点回复，在线预约 24 小时开放。"
   },
   "coverage": {
-    "title": "服务范围"
+    "title": "菲律宾上门按摩服务范围",
+    "description": "EasyGoSpa 在全菲律宾上门服务，家中、公寓、酒店都可以，白天晚上都行。看看我们服务哪些地区，例如 {areas}。"
   },
   "sitemap": {
-    "title": "网站地图"
+    "title": "网站地图",
+    "description": "EasyGoSpa 官网的全部页面：服务项目、价格、门店、服务范围、联系方式和条款。"
   },
   "notFound": {
     "title": "页面未找到 | EasyGoSpa"

@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/site/PageShell';
 import GalleryGrid from '@/components/site/GalleryGrid';
 import { niceName } from '@/components/site/serviceText';
+import { PageLd } from '@/components/site/JsonLd';
 import { alternatesFor } from '@/i18n/routing';
 
 // 相册页（建站模版 serinity 有这一页；2026-11-10 老板「不要删减页面」，用我们自己的图放回来）。
@@ -10,7 +11,7 @@ import { alternatesFor } from '@/i18n/routing';
 //    挑技师、下单、技师出发（App 真截图，主窗口用调试包演示单截的，技师换成 Mia）→ 到您门口（开场片竖拍的酒店门口）→ 开始按摩（开场片搓精油，两手合在一起那一帧）→ 按完评分。
 //    11-12 老板「你这个 app 显示的都没完全显示出来 这不扯淡么」→ 这一组格子改成竖的 9:16，App 截图用整屏（不裁），整部手机从顶上时间到底下按钮全露出来。
 //    App 截图只有中文和英文两种：中文页用中文图，其他语言用英文图。
-// 二、按摩项目：后台六个项目各一张，图和名字都跟服务项目页同一份（svc-*、serviceNames）；泰式干推是地垫不用油，指压是一只手大拇指按毛巾、不用油（老板「指压那张也换了」）。
+// 二、按摩项目：后台六个项目各一张，图、名字、图片说明都跟服务项目页同一份（svc-*、serviceNames、services.photoAlt）；泰式干推是地垫不用油，指压是一只手大拇指按毛巾、不用油（老板「指压那张也换了」）。
 const appShot = (name) => (locale) => `/global/photos/${name}-${locale.startsWith('zh') ? 'zh' : 'en'}.webp`;
 const STEPS = [
   { key: 'pick', src: appShot('gal-step-pick') },
@@ -41,6 +42,7 @@ export default async function GalleryPage({ params }) {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'gallery' });
   const tn = await getTranslations({ locale, namespace: 'serviceNames' });
+  const tAlt = await getTranslations({ locale, namespace: 'services.photoAlt' });
   const groups = [
     {
       title: t('groups.steps'),
@@ -55,7 +57,7 @@ export default async function GalleryPage({ params }) {
     },
     {
       title: t('groups.treatments'),
-      images: TREATMENTS.map((image) => ({ src: image.src, pos: image.pos, title: tn.has(image.name) ? tn(image.name) : niceName(image.name), alt: t(`items.${image.key}.alt`) })),
+      images: TREATMENTS.map((image) => ({ src: image.src, pos: image.pos, title: tn.has(image.name) ? tn(image.name) : niceName(image.name), alt: tAlt(image.key) })),
     },
   ];
   return (
@@ -66,6 +68,7 @@ export default async function GalleryPage({ params }) {
       image="/global/photos/band-living.webp"
       cta={{ title: t('ctaTitle'), text: t('ctaText'), button: t('ctaButton') }}
     >
+      <PageLd locale={locale} page="gallery" path="/gallery" />
       <GalleryGrid groups={groups} labels={{ close: t('close'), prev: t('prev'), next: t('next'), count: t.raw('count') }} />
     </PageShell>
   );

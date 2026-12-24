@@ -3,13 +3,14 @@ import { Clock, Facebook, Instagram, Mail, MapPin, MessageCircle } from 'lucide-
 import PageShell from '@/components/site/PageShell';
 import ContactForm from '@/components/site/ContactForm';
 import { CONTACT_EMAIL, COMPANY_PHONE, FACEBOOK_URL, INSTAGRAM_URL } from '@/lib/contactConfig';
+import { PageLd } from '@/components/site/JsonLd';
 import { alternatesFor } from '@/i18n/routing';
 
 // 联系页（建站模版 serinity 的样子：左边四张信息卡 + 关注我们，右边留言表单）
 export async function generateMetadata({ params }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'meta.contact' });
-  return { title: t('title'), alternates: alternatesFor(locale, '/contact') };
+  return { title: t('title'), description: t('description', { phone: COMPANY_PHONE, email: CONTACT_EMAIL }), alternates: alternatesFor(locale, '/contact') };
 }
 
 function InfoCard({ icon: Icon, title, children }) {
@@ -34,6 +35,7 @@ export default async function Contact({ params }) {
   const note = 'text-sm text-gray-500 mt-1 leading-relaxed';
   return (
     <PageShell pill={t('eyebrow')} title={t('title')} lead={t('lead')} image="/global/photos/place-condo.webp">
+      <PageLd locale={locale} page="contact" path="/contact" />
       <div className="grid lg:grid-cols-2 gap-[clamp(1rem,2vw,2.5rem)] animate-fadeInUp">
         <div className="space-y-6">
           <InfoCard icon={MapPin} title={t('area.title')}>

@@ -9,22 +9,25 @@
     "twitterDescription": "全菲律賓預約專業到府按摩服務。"
   },
   "services": {
-    "title": "頂級服務｜EasyGoSpa 頂級到府按摩",
-    "description": "全菲律賓到府按摩，各項目價格公開透明：瑞典按摩、深層按摩、日式指壓、泰式乾推、熱石按摩與芳香療法按摩。持有證照、實名認證的技師 24/7 到您的飯店、公寓或住家服務。另有美甲、除毛、彩妝、剪髮。",
+    "title": "到府按摩、美甲、除毛、彩妝、剪髮｜EasyGoSpa",
+    "description": "全菲律賓到府按摩（上門按摩）、美甲、除毛、彩妝、剪髮，技師到您家、公寓或飯店。60 分鐘按摩 {price} 起，免小費，用 App 預約。",
     "ogDescription": "全菲律賓專業到府按摩——查看所有項目與價格。"
   },
   "pricing": {
-    "title": "價格｜EasyGoSpa 全菲律賓到府按摩",
-    "description": "全菲律賓到府按摩的實際價格。免小費，可到場付現金或在 App 裡線上付款。另有美甲、除毛、彩妝、剪髮。"
+    "title": "菲律賓到府按摩價格，{price} 起｜EasyGoSpa",
+    "description": "到府按摩（上門按摩）、美甲、除毛、彩妝、剪髮的完整價目表，全菲律賓到府服務。免小費，可到場付現金或在 App 裡線上付款。"
   },
   "contact": {
-    "title": "聯絡我們"
+    "title": "聯絡我們：電話、WhatsApp、電子郵件",
+    "description": "電話或 WhatsApp {phone}，電子郵件 {email}。客服每天早上 10 點到晚上 11 點回覆，線上預約 24 小時開放。"
   },
   "coverage": {
-    "title": "服務範圍"
+    "title": "菲律賓到府按摩服務範圍",
+    "description": "EasyGoSpa 在全菲律賓到府服務，住家、公寓、飯店都可以，白天晚上都行。看看我們服務哪些地區，例如 {areas}。"
   },
   "sitemap": {
-    "title": "網站地圖"
+    "title": "網站地圖",
+    "description": "EasyGoSpa 官網的所有頁面：服務項目、價格、門市、服務範圍、聯絡方式與條款。"
   },
   "notFound": {
     "title": "找不到頁面｜EasyGoSpa"

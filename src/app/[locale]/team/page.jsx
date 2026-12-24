@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import BrandMark from '@/components/BrandMark';
 import PageShell from '@/components/site/PageShell';
 import { niceName } from '@/components/site/serviceText';
+import { PageLd } from '@/components/site/JsonLd';
 import { alternatesFor } from '@/i18n/routing';
 
 // 技师页（建站模版 serinity 的「Our Team」；2026-11-10 老板「不要删减页面」放回来）。
@@ -42,6 +43,7 @@ export default async function TeamPage({ params }) {
       image="/global/photos/team-banner.webp"
       cta={{ title: t('ctaTitle'), text: t('ctaText'), button: t('ctaButton') }}
     >
+      <PageLd locale={locale} page="team" path="/team" />
       <div className="grid lg:grid-cols-2 gap-[clamp(1rem,2vw,2.5rem)]">
         {CARDS.map((card) => (
           <div key={card.key} className="group animate-fadeInUp">

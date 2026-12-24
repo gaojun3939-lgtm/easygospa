@@ -4,23 +4,15 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { BedDouble, ChevronLeft, ChevronRight, Clock, HandCoins, HeartPulse, MapPin, Navigation, Quote, Scissors, UserRound, Wallet, Zap } from 'lucide-react'
 import { useTranslations } from 'next-intl'
+import { FAQ_KEYS } from './faqKeys'
 
 // 模版这里是客人评价轮播（头像、一段话、五颗星、名字）。我们现在没有能公开的真评价，不编；
 // 同样的轮播先放客人最常问的五个问题，有了真评价再换回来。
 // 12-23 老板「我们不只是按摩 还有美容美甲」→ 加五条整句问答：新项目、随叫随到、酒店房间、上门、全身按摩。
 // ChatGPT 说我们只做按摩，换「on-demand / hotel room / mobile massage」这些叫法也找不到我们。只写 App 里真有的项目，不写价钱（价钱读后台）。
-const ITEMS = [
-  { key: 'beauty', icon: Scissors },
-  { key: 'pay', icon: Wallet }, // 11-12 起付款写「现金或 App 里线上付款」
-  { key: 'tips', icon: HandCoins },
-  { key: 'where', icon: MapPin },
-  { key: 'choose', icon: UserRound },
-  { key: 'when', icon: Clock },
-  { key: 'ondemand', icon: Zap },
-  { key: 'hotel', icon: BedDouble },
-  { key: 'mobile', icon: Navigation },
-  { key: 'fullbody', icon: HeartPulse },
-]
+// 11-12 起付款写「现金或 App 里线上付款」。顺序在 faqKeys.js
+const ICONS = { beauty: Scissors, pay: Wallet, tips: HandCoins, where: MapPin, choose: UserRound, when: Clock, ondemand: Zap, hotel: BedDouble, mobile: Navigation, fullbody: HeartPulse }
+const ITEMS = FAQ_KEYS.map((key) => ({ key, icon: ICONS[key] }))
 
 export default function GoodToKnow() {
   const t = useTranslations('home.faq')

@@ -6,12 +6,12 @@
   "ctaText": "Đặt lịch ngay hôm nay — chọn kỹ thuật viên, trả tiền mặt khi đến hoặc thanh toán trực tuyến trong ứng dụng.",
   "ctaButton": "Tải ứng dụng để đặt lịch",
   "photoAlt": {
-    "swedish": "Dầu massage rót từ chai thủy tinh màu hổ phách vào đĩa đồng, bên cạnh là khăn gấp gọn và cành ô liu",
-    "deep": "Đôi tay kỹ thuật viên đặt phẳng trên khăn gấp gọn, cổ tay áo đồng phục viền màu ô liu",
-    "thai": "Tấm nệm cotton màu ngà trải trên sàn gỗ, có gối tròn, khăn gấp và cành ô liu — không dùng dầu",
-    "shiatsu": "Bàn tay kỹ thuật viên ấn ngón cái lên khăn gấp — không dùng dầu",
-    "stone": "Ba viên đá massage đen ấm đặt trên khăn gấp gọn, một viên nằm trong đĩa đồng",
-    "aroma": "Hai chai tinh dầu và một bát dầu thả lá ô liu, bên cạnh là cành ô liu",
+    "swedish": "Massage Thụy Điển: dầu massage rót từ chai thủy tinh màu hổ phách vào đĩa đồng, bên cạnh là khăn gấp gọn và cành ô liu",
+    "deep": "Massage mô sâu: đôi tay kỹ thuật viên đặt phẳng trên khăn gấp gọn, cổ tay áo đồng phục viền màu ô liu",
+    "thai": "Massage Thái: tấm nệm cotton màu ngà trải trên sàn gỗ, có gối tròn, khăn gấp và cành ô liu — không dùng dầu",
+    "shiatsu": "Massage Shiatsu: bàn tay kỹ thuật viên ấn ngón cái lên khăn gấp — không dùng dầu",
+    "stone": "Massage đá nóng: ba viên đá massage đen ấm đặt trên khăn gấp gọn, một viên nằm trong đĩa đồng",
+    "aroma": "Massage tinh dầu: hai chai tinh dầu và một bát dầu thả lá ô liu, bên cạnh là cành ô liu",
     "other": "Hai chai tinh dầu và một bát dầu thả lá ô liu, bên cạnh là cành ô liu"
   },
   "needs": {
@@ -21,5 +21,13 @@
     "pressure": "Ấn mạnh, không dầu",
     "warmth": "Đá nóng",
     "calm": "Tĩnh tâm"
+  },
+  "commonNames": {
+    "swedish": "Massage Thụy Điển",
+    "deep": "Massage mô sâu",
+    "thai": "Massage Thái",
+    "shiatsu": "Massage Shiatsu",
+    "stone": "Massage đá nóng",
+    "aroma": "Massage tinh dầu"
   }
 }

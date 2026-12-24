@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { Facebook, Globe, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import BrandMark from '@/components/BrandMark'
-import { CONTACT_EMAIL, COMPANY_PHONE, FACEBOOK_URL, INSTAGRAM_URL, whatsappLink } from '@/lib/contactConfig'
+import { COMPANY, CONTACT_EMAIL, COMPANY_PHONE, FACEBOOK_URL, INSTAGRAM_URL, whatsappLink } from '@/lib/contactConfig'
 import { APP_STORE_URL, isOnAppStore, isOnGooglePlay, playStoreUrl } from '@/lib/appStores.mjs'
 import { phDistricts } from './phDistricts.mjs'
 import { niceName } from './serviceText'
@@ -10,9 +10,7 @@ import { niceName } from './serviceText'
 // 页脚（2026-11-10 换回建站模版 serinity 的黑底四列：品牌 / 项目 / 联系 / 第四列）。
 // 模版第四列是「订阅优惠」，我们不搞促销，换成「下载 App」+ 脸书。
 // 公司名、注册号、地址、给客服的 WhatsApp 预填话不翻译（客服看英文）。
-const COMPANY = 'EASYGOSPA HOME MASSAGE SERVICES OPC'
-const SEC_NO = '2026060255013-01'
-const ADDRESS = 'Unit 706, Medical Towers Makati, 103 Rufino Street, Legazpi Village, Bel-Air, Makati City, Metro Manila 1209'
+const ADDRESS = `${COMPANY.street}, ${COMPANY.city}, ${COMPANY.region} ${COMPANY.postalCode}`
 const WHATSAPP_TEXT = 'Hi EasyGoSpa, I would like to ask about a home massage booking.'
 const TREATMENTS = ['Deep tissue', 'Hot Stone Massage', 'Relaxing Premium Aromatherapy Body Massage', 'Shiatsu Massage(without Oil)', 'Swedish Massage', 'Thai Body Massage']
 
@@ -101,8 +99,8 @@ export default async function Footer() {
 
         <div className="eg-footer-bottom mt-12 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center md:items-end gap-6 text-center md:text-left">
           <p className="text-sm text-gray-400 leading-relaxed">
-            {t('rights', { company: COMPANY })}<br />
-            {t('secReg', { number: SEC_NO })}<br />
+            {t('rights', { company: COMPANY.name })}<br />
+            {t('secReg', { number: COMPANY.secNo })}<br />
             {ADDRESS}<br />
             {/* 2026-11-06 老板定(窗口 8 转):链到菲律宾本地站,普通链接,不加 nofollow */}
             {t('philippines')} <a href="https://easygospa.ph/" className="underline hover:text-[#C9D4B4]">easygospa.ph</a>

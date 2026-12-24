@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import PageShell from "@/components/site/PageShell";
+import { PageLd } from "@/components/site/JsonLd";
 import { alternatesFor } from "@/i18n/routing";
 
 // 网站目录页（建站模版 serinity 有这一页，换成模版内页的样子）。
@@ -25,7 +26,7 @@ const TREATMENTS = ["Deep tissue", "Hot Stone Massage", "Relaxing Premium Aromat
 export async function generateMetadata({ params }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta.sitemap" });
-  return { title: t("title"), alternates: alternatesFor(locale, "/sitemap") };
+  return { title: t("title"), description: t("description"), alternates: alternatesFor(locale, "/sitemap") };
 }
 
 export default async function Sitemap({ params }) {
@@ -46,6 +47,7 @@ export default async function Sitemap({ params }) {
       image="/global/photos/closing-corridor.webp"
       cta={{ title: t("ctaTitle"), text: t("ctaText"), button: t("ctaButton") }}
     >
+      <PageLd locale={locale} page="sitemap" path="/sitemap" />
       {sections.map((section) => (
         <section key={section.title} className="mb-14 animate-fadeInUp">
           <h2 className="font-serif text-3xl text-[#0F0F0F] mb-6">{section.title}</h2>

@@ -9,7 +9,7 @@ import { rise } from '../motion'
 
 // 首页「服务项目」：12-23 老板发 easygospa.ph 首页「官网你要改成这样的入口才好看」→ 三张大图入口（按摩 / 美容美甲 / 造型）一排，
 // 下面一条酒店按摩；点进去是「服务项目」页那一类。原来这里的六张按摩项目卡都在服务项目页「按摩」那一类里，一张不少。
-/** @param {{ cats?: any[], hotel?: { title: string, text: string } }} props */
+/** @param {{ cats?: any[], hotel?: { title: string, text: string, alt: string } }} props */
 export default function Services({ cats = [], hotel }) {
   const t = useTranslations('home.services')
   const tc = useTranslations('common')
@@ -19,11 +19,11 @@ export default function Services({ cats = [], hotel }) {
         <SectionHead pill={t('pill')} title1={t('title1')} title2={t('title2')} lead={t('lead')} more={{ href: '/services', label: tc('seeAll') }} />
         <motion.div {...rise()}>
           <div className="eg-cats" data-n={cats.length}>
-            {cats.map((cat) => <CatCard key={cat.id} href={`/services#${cat.id}`} title={cat.title} lines={[cat.price, cat.sub]} img={cat.img} pos={cat.pos} />)}
+            {cats.map((cat) => <CatCard key={cat.id} href={`/services#${cat.id}`} title={cat.title} lines={[cat.price, cat.sub]} img={cat.img} alt={cat.alt} pos={cat.pos} />)}
           </div>
           {hotel ? (
             <div className="eg-cats-wide">
-              <CatCard href="/services#massage" title={hotel.title} lines={[hotel.text]} img="/global/photos/place-hotel.webp" />
+              <CatCard href="/services#massage" title={hotel.title} lines={[hotel.text]} img="/global/photos/place-hotel.webp" alt={hotel.alt} />
             </div>
           ) : null}
         </motion.div>
@@ -37,11 +37,11 @@ export default function Services({ cats = [], hotel }) {
   )
 }
 
-/** @param {{ href: string, title: string, lines: string[], img: string, pos?: string }} props */
-function CatCard({ href, title, lines, img, pos }) {
+/** @param {{ href: string, title: string, lines: string[], img: string, alt: string, pos?: string }} props */
+function CatCard({ href, title, lines, img, alt, pos }) {
   return (
     <Link href={href} className="eg-cat">
-      <img src={img} alt="" loading="lazy" decoding="async" style={pos ? { objectPosition: pos } : undefined} />
+      <img src={img} alt={alt} loading="lazy" decoding="async" style={pos ? { objectPosition: pos } : undefined} />
       <span className="eg-cat-text">
         <span className="eg-cat-t">{title}</span>
         {lines.map((line) => <span key={line} className="eg-cat-s">{line}</span>)}

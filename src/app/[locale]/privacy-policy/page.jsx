@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CONTACT_EMAIL, COMPANY_PHONE } from "@/lib/contactConfig";
+import { PageLd } from "@/components/site/JsonLd";
 import { alternatesFor } from "@/i18n/routing";
 
 // 2026-10-19：跟 App 里「条款与政策 › 隐私政策」对齐（D:\APP\src\content\helpArticles.ts，英文为准）。
@@ -32,6 +33,7 @@ export default async function PrivacyPolicyPage({ params }) {
     // 2026-11-10 换成建站模版 serinity 的内页样子：顶上深色条垫菜单，正文放一张白卡片
     <main className="pt-32 pb-24 bg-gradient-to-b from-[#F8F2EC] to-white min-h-screen relative">
       <span data-nav-over-dark hidden />
+      <PageLd locale={locale} page="privacy" path="/privacy-policy" />
       <div style={{ backgroundImage: "url(/global/photos/band-living.webp)" }} className="w-full h-80 bg-center bg-cover -mt-[280px] mb-10" aria-hidden="true">
         <div className="w-full h-full bg-black/70" />
       </div>

@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CONTACT_EMAIL, COMPANY_PHONE } from "@/lib/contactConfig";
+import { PageLd } from "@/components/site/JsonLd";
 import { alternatesFor } from "@/i18n/routing";
 
 // 2026-11-09 多语言：文字在 src/messages/<语言>/terms.json，英文那份一字不许改（谷歌、苹果、收款方看的就是它）。
@@ -28,6 +29,7 @@ export default async function TermsOfServicePage({ params }) {
     // 2026-11-10 换成建站模版 serinity 的内页样子：顶上深色条垫菜单，正文放一张白卡片
     <main className="pt-32 pb-24 bg-gradient-to-b from-[#F8F2EC] to-white min-h-screen relative">
       <span data-nav-over-dark hidden />
+      <PageLd locale={locale} page="terms" path="/terms-of-service" />
       <div style={{ backgroundImage: "url(/global/photos/band-living.webp)" }} className="w-full h-80 bg-center bg-cover -mt-[280px] mb-10" aria-hidden="true">
         <div className="w-full h-full bg-black/70" />
       </div>

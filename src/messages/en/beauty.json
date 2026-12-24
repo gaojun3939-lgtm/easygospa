@@ -6,76 +6,94 @@
   },
   "beauty": {
     "title": "Beauty",
-    "sub": "Nails, waxing and body scrub"
+    "sub": "Nails, waxing and body scrub",
+    "alt": "A hand with mauve gel nails holding a cream mug, olive leaves behind"
   },
   "styling": {
     "title": "Styling",
-    "sub": "Makeup, haircut and hairstyling"
+    "sub": "Makeup, haircut and hairstyling",
+    "alt": "A woman with layered brown waves looking over her shoulder"
   },
   "hotel": {
     "title": "Hotel massage",
-    "text": "Book to your room after a flight or a long day of meetings."
+    "text": "Book to your room after a flight or a long day of meetings.",
+    "alt": "Hotel room at dusk with the EasyGoSpa bag, folded towels, an oil bottle and an olive sprig"
   },
   "items": {
     "gel-manicure": {
       "name": "Gel manicure",
-      "text": "Nails shaped and cuticles tidied, then gel polish set under a small lamp your technician brings. It is dry right away and often stays glossy for two to three weeks."
+      "text": "Nails shaped and cuticles tidied, then gel polish set under a small lamp your technician brings. It is dry right away and often stays glossy for two to three weeks.",
+      "alt": "Gel manicure: two hands with glossy nude-pink nails resting on a grey towel"
     },
     "gel-pedicure": {
       "name": "Gel pedicure",
-      "text": "Toenails trimmed and shaped, cuticles tidied, then gel polish set under the lamp. A good choice before a trip, the beach or a big event."
+      "text": "Toenails trimmed and shaped, cuticles tidied, then gel polish set under the lamp. A good choice before a trip, the beach or a big event.",
+      "alt": "Gel pedicure: toenails in glossy pink polish with small white flowers"
     },
     "nail-extensions": {
       "name": "Nail extensions",
-      "text": "Extensions added to your own nails and shaped to the length and shape you like."
+      "text": "Extensions added to your own nails and shaped to the length and shape you like.",
+      "alt": "Nail extensions: a hand with long, pale pink almond-shaped nails"
     },
     "underarm-waxing": {
       "name": "Underarm waxing",
-      "text": "Removes underarm hair for a clean, fresh feel that lasts longer than shaving."
+      "text": "Removes underarm hair for a clean, fresh feel that lasts longer than shaving.",
+      "alt": "Underarm waxing: a woman raising one arm to show a smooth underarm"
     },
     "full-leg-waxing": {
       "name": "Full leg waxing",
-      "text": "Hair removed from the whole leg, leaving the skin soft and smooth."
+      "text": "Hair removed from the whole leg, leaving the skin soft and smooth.",
+      "alt": "Full leg waxing: a pair of smooth legs with a hand resting on one"
     },
     "full-arm-waxing": {
       "name": "Full arm waxing",
-      "text": "Hair removed from the whole arm, from the shoulder to the wrist."
+      "text": "Hair removed from the whole arm, from the shoulder to the wrist.",
+      "alt": "Full arm waxing: a hand resting on a smooth, bare arm"
     },
     "stomach-waxing": {
       "name": "Stomach waxing",
-      "text": "Removes unwanted hair on the stomach to keep the skin smooth."
+      "text": "Removes unwanted hair on the stomach to keep the skin smooth.",
+      "alt": "Stomach waxing: a smooth midriff between a white top and pink trousers"
     },
     "bikini-waxing": {
       "name": "Bikini waxing",
-      "text": "Tidies the bikini line so you are ready for the beach or the pool."
+      "text": "Tidies the bikini line so you are ready for the beach or the pool.",
+      "alt": "Bikini waxing: smooth skin along the bikini line of an ivory swimsuit"
     },
     "chest-waxing": {
       "name": "Chest waxing",
-      "text": "Removes chest hair for smoother skin."
+      "text": "Removes chest hair for smoother skin.",
+      "alt": "Chest waxing: a man’s smooth chest with a white towel over one shoulder"
     },
     "korean-full-body-scrub": {
       "name": "Korean full body scrub",
-      "text": "A full-body scrub that lifts dead skin and leaves your skin soft and bright."
+      "text": "A full-body scrub that lifts dead skin and leaves your skin soft and bright.",
+      "alt": "Korean full body scrub: scrub grains on a woman’s shoulder beside a jar of pink scrub"
     },
     "event-makeup": {
       "name": "Event makeup",
-      "text": "Full makeup for a party, a birthday, a debut, a prom or a wedding you are attending: skin prep, base, eyes, brows and lips, matched to your outfit."
+      "text": "Full makeup for a party, a birthday, a debut, a prom or a wedding you are attending: skin prep, base, eyes, brows and lips, matched to your outfit.",
+      "alt": "Event makeup: a woman with full makeup and long waves in a teal off-shoulder dress"
     },
     "photoshoot-makeup": {
       "name": "Photoshoot makeup",
-      "text": "Makeup that holds up under flash and studio lights, for graduation pictures, pre-nup shoots and photo sessions."
+      "text": "Makeup that holds up under flash and studio lights, for graduation pictures, pre-nup shoots and photo sessions.",
+      "alt": "Photoshoot makeup: a studio portrait of a woman with defined eyes and dark waves"
     },
     "bridal-makeup": {
       "name": "Bridal makeup",
-      "text": "Makeup for the bride on the wedding day, done at home or in the hotel room before the ceremony and made to last all day."
+      "text": "Makeup for the bride on the wedding day, done at home or in the hotel room before the ceremony and made to last all day.",
+      "alt": "Bridal makeup: a brush finishing the eye makeup of a bride with pinned-up hair"
     },
     "haircut": {
       "name": "Haircut",
-      "text": "Cuts for women, men and kids. Tell your stylist the length and style you want before they start."
+      "text": "Cuts for women, men and kids. Tell your stylist the length and style you want before they start.",
+      "alt": "Haircut: scissors, a comb and a lock of brown hair"
     },
     "hairstyling": {
       "name": "Hairstyling",
-      "text": "A styled cut, waves, curls or an updo, shaped to the look you want for an event, a shoot or a night out."
+      "text": "A styled cut, waves, curls or an updo, shaped to the look you want for an event, a shoot or a night out.",
+      "alt": "Hairstyling: a woman with layered brown waves looking over her shoulder"
     }
   }
 }

@@ -23,7 +23,7 @@ export default async function PriceList({ services = [] }) {
         {views.map((view) => (
           <li key={view.key} className={`px-5 md:px-8 py-5 md:grid ${cols} md:gap-4 md:items-center ${one ? 'max-md:flex max-md:items-center max-md:justify-between max-md:gap-3' : ''}`}>
             <div className={`flex items-center gap-4 md:mb-0 ${one ? 'min-w-0' : 'mb-4'}`}>
-              <img src={view.photo.src} alt="" className="w-14 h-14 rounded-full object-cover flex-shrink-0" loading="lazy" />
+              <img src={view.photo.src} alt={view.photo.alt} className="w-14 h-14 rounded-full object-cover flex-shrink-0" loading="lazy" />
               <h2 className="font-serif text-lg md:text-xl text-[#0F0F0F]">{view.name}</h2>
             </div>
             <div className={`${one ? 'flex-none min-w-[5.5rem]' : 'grid grid-cols-3 gap-2'} md:contents`}>

@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/site/PageShell';
 import { STORES, storesByCity } from '@/components/site/stores';
 import { NoStoresYet, StoreCard } from '@/components/site/StoreParts';
+import { PageLd } from '@/components/site/JsonLd';
 import { alternatesFor } from '@/i18n/routing';
 
 // 门店总页（2026-11-12 老板「官网里面 没有看到 门店下单啊？」「我们以后肯定不止一家店」→「先做起来」）。
@@ -26,6 +27,7 @@ export default async function StoresPage({ params }) {
       image="/global/photos/band-living.webp"
       cta={{ title: t('ctaTitle'), text: t('ctaText'), button: t('ctaButton') }}
     >
+      <PageLd locale={locale} page="stores" path="/stores" />
       {groups.length ? (
         groups.map((group) => (
           <section key={group.city} className="mb-[clamp(3rem,6vw,5rem)] last:mb-0">

@@ -6,12 +6,12 @@
   "ctaText": "Book your appointment today — choose your therapist and pay in cash on arrival or online in the app.",
   "ctaButton": "Get the App to Book",
   "photoAlt": {
-    "swedish": "Massage oil pouring from an amber bottle into a brass dish, with a folded towel and an olive sprig",
-    "deep": "A therapist’s hands resting flat on a folded towel, olive piping on the uniform cuffs",
-    "thai": "An ivory cotton floor mat on a wooden floor with a round bolster, a folded towel and an olive sprig — no oil",
-    "shiatsu": "A therapist pressing her thumb into a folded towel, fingers relaxed — no oil",
-    "stone": "Three warm dark massage stones on a folded towel, one resting in a brass dish",
-    "aroma": "Two essential-oil bottles and a bowl of oil with floating olive leaves, beside an olive branch",
+    "swedish": "Swedish massage: massage oil pouring from an amber bottle into a brass dish, with a folded towel and an olive sprig",
+    "deep": "Deep tissue massage: a therapist’s hands resting flat on a folded towel, olive piping on the uniform cuffs",
+    "thai": "Thai massage: an ivory cotton floor mat on a wooden floor with a round bolster, a folded towel and an olive sprig — no oil",
+    "shiatsu": "Shiatsu massage: a therapist pressing her thumb into a folded towel, fingers relaxed — no oil",
+    "stone": "Hot stone massage: three warm dark massage stones on a folded towel, one resting in a brass dish",
+    "aroma": "Aromatherapy massage: two essential-oil bottles and a bowl of oil with floating olive leaves, beside an olive branch",
     "other": "Two essential-oil bottles and a bowl of oil with floating olive leaves, beside an olive branch"
   },
   "needs": {
@@ -21,5 +21,13 @@
     "pressure": "Firm pressure, no oil",
     "warmth": "Warm stones",
     "calm": "Calm the mind"
+  },
+  "commonNames": {
+    "swedish": "Swedish massage",
+    "deep": "Deep tissue massage",
+    "thai": "Thai massage",
+    "shiatsu": "Shiatsu massage",
+    "stone": "Hot stone massage",
+    "aroma": "Aromatherapy massage"
   }
 }

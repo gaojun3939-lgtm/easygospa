@@ -3,7 +3,10 @@ import { Car, HandCoins, Wallet } from 'lucide-react';
 import PageShell from '@/components/site/PageShell';
 import PriceList from '@/components/site/PriceList';
 import CatTabs from '@/components/site/CatTabs';
-import { loadServiceCats } from '@/lib/serviceCats';
+import { PageLd } from '@/components/site/JsonLd';
+import { peso } from '@/components/site/serviceText';
+import { loadServiceCats, massageFrom } from '@/lib/serviceCats';
+import { serviceSchema } from '@/lib/schema';
 import { alternatesFor } from '@/i18n/routing';
 
 // ⚠ 2026-07-29 重写。这一页原来把价格**硬写死在代码里**,而且全是建站时的示例假数据:
@@ -18,7 +21,10 @@ export const revalidate = 60;
 export async function generateMetadata({ params }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'meta.pricing' });
-  return { title: { absolute: t('title') }, description: t('description'), alternates: alternatesFor(locale, '/pricing') };
+  // 标题里的「多少钱起」读后台；读不到按摩价时用全站默认的标题和简介
+  const price = massageFrom(await loadServiceCats(locale));
+  if (!price) return { alternates: alternatesFor(locale, '/pricing') };
+  return { title: { absolute: t('title', { price: peso(price) }) }, description: t('description'), alternates: alternatesFor(locale, '/pricing') };
 }
 
 export default async function PricingPage({ params }) {
@@ -38,12 +44,13 @@ export default async function PricingPage({ params }) {
       width="max-w-5xl"
       cta={{ title: t('pick'), text: t('foot'), button: tc('bookNow') }}
     >
+      <PageLd locale={locale} page="pricing" path="/pricing" items={await serviceSchema(locale, cats)} />
       <div className="flex flex-wrap justify-center gap-3 mb-10">
         <span className="inline-flex items-center gap-2 rounded-full bg-white border border-[#64734F]/20 px-4 py-2 text-sm text-[#55633F]"><Wallet className="w-4 h-4" aria-hidden="true" />{t('cash')}</span>
         <span className="inline-flex items-center gap-2 rounded-full bg-white border border-[#64734F]/20 px-4 py-2 text-sm text-[#55633F]"><HandCoins className="w-4 h-4" aria-hidden="true" />{t('tips')}</span>
       </div>
       {cats.length ? (
-        <CatTabs aria={tb('aria')} tabs={cats.map(({ id, title, price, img, tabPos }) => ({ id, title, price, img, tabPos }))}>
+        <CatTabs aria={tb('aria')} tabs={cats.map(({ id, title, price, img, alt, tabPos }) => ({ id, title, price, img, alt, tabPos }))}>
           {cats.map((cat) => <PriceList key={cat.id} services={cat.services} />)}
         </CatTabs>
       ) : <p className="text-center text-gray-600">{t('empty')}</p>}

@@ -9,22 +9,25 @@
     "twitterDescription": "Đặt dịch vụ massage tại nhà chuyên nghiệp trên toàn Philippines."
   },
   "services": {
-    "title": "Dịch vụ cao cấp | EasyGoSpa Massage tại nhà cao cấp",
-    "description": "Massage tại nhà trên toàn Philippines với bảng giá cho từng liệu trình: massage Thụy Điển, mô sâu, Shiatsu, Thái, đá nóng và tinh dầu, do kỹ thuật viên có chứng chỉ, đã xác minh phục vụ tận khách sạn, căn hộ hoặc nhà riêng của bạn, 24/7. Có cả làm nail, wax lông, trang điểm và cắt tóc.",
+    "title": "Massage tại nhà, nail, wax, trang điểm, cắt tóc | EasyGoSpa",
+    "description": "Massage tại nhà, làm nail, wax lông, trang điểm, cắt tóc trên toàn Philippines, đến tận nhà, căn hộ hoặc khách sạn. Massage 60 phút từ {price}, không cần tip.",
     "ogDescription": "Massage tại nhà chuyên nghiệp trên toàn Philippines — xem mọi liệu trình và bảng giá."
   },
   "pricing": {
-    "title": "Bảng giá | EasyGoSpa Massage tại nhà trên toàn Philippines",
-    "description": "Giá thật cho dịch vụ massage tại nhà trên toàn Philippines. Không cần tiền tip. Trả tiền mặt khi đến hoặc thanh toán trực tuyến trong ứng dụng. Có cả làm nail, wax lông, trang điểm và cắt tóc."
+    "title": "Giá massage tại nhà ở Philippines, từ {price} | EasyGoSpa",
+    "description": "Bảng giá massage tại nhà, làm nail, wax lông, trang điểm, cắt tóc trên toàn Philippines. Không cần tip. Trả tiền mặt khi đến hoặc trực tuyến trong ứng dụng."
   },
   "contact": {
-    "title": "Liên hệ"
+    "title": "Liên hệ: điện thoại, WhatsApp, email",
+    "description": "Gọi hoặc nhắn WhatsApp {phone}, email {email}. Bộ phận hỗ trợ trả lời từ 10 giờ sáng đến 11 giờ đêm mỗi ngày. Đặt lịch trực tuyến 24/7."
   },
   "coverage": {
-    "title": "Khu vực phục vụ"
+    "title": "Khu vực massage tại nhà ở Philippines",
+    "description": "EasyGoSpa đến tận nhà, căn hộ và khách sạn trên toàn Philippines, cả ngày lẫn đêm. Xem các khu vực phục vụ như {areas}."
   },
   "sitemap": {
-    "title": "Sơ đồ trang web"
+    "title": "Sơ đồ trang web",
+    "description": "Tất cả các trang của EasyGoSpa: dịch vụ, bảng giá, cửa hàng, khu vực phục vụ, liên hệ và điều khoản."
   },
   "notFound": {
     "title": "Không tìm thấy trang | EasyGoSpa"

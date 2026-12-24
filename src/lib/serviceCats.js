@@ -18,30 +18,46 @@ const ITEM_PHOTOS = new Set([
 
 const lowest = (services) => Math.min(...services.flatMap((s) => (s.durationOptions || []).map((o) => Number(o.price)).filter((p) => p > 0)));
 
-/** 回在售的几大类：[{ id, title, sub, price, img, pos, tabPos, services }]；哪一类一个项目都没有就不出那一类 */
+/** 回在售的几大类：[{ id, title, sub, price, img, alt, pos, tabPos, services }]；哪一类一个项目都没有就不出那一类 */
 export async function loadServiceCats(locale) {
-  const [massage, more, t, tc] = await Promise.all([
+  const [massage, more, t, tc, tAlt] = await Promise.all([
     loadPublicServiceMenu(),
     loadBeautyMenu(),
     getTranslations({ locale, namespace: 'beauty' }),
     getTranslations({ locale, namespace: 'common' }),
+    getTranslations({ locale, namespace: 'services.photoAlt' }),
   ]);
+  // 三类大图的说明；按摩那张就是瑞典按摩的图
+  const catAlt = { massage: tAlt('swedish'), beauty: t('beauty.alt'), styling: t('styling.alt') };
   // 名字、介绍按语言在 messages/<语言>/beauty.json；后台新加、还没翻的项目先显示后台原文
   const local = (service, cat) => ({
     ...service,
     local: {
       name: t.has(`items.${service.id}.name`) ? t(`items.${service.id}.name`) : service.name,
       description: t.has(`items.${service.id}.text`) ? t(`items.${service.id}.text`) : service.description,
-      photo: { src: ITEM_PHOTOS.has(service.id) ? `/global/photos/beauty/${service.id}-1222.webp` : LOOK[cat].img, alt: '' },
+      photo: ITEM_PHOTOS.has(service.id)
+        ? { src: `/global/photos/beauty/${service.id}-1222.webp`, alt: t(`items.${service.id}.alt`) }
+        : { src: LOOK[cat].img, alt: catAlt[cat] },
     },
   });
   const lists = { massage, beauty: more.beauty.map((s) => local(s, 'beauty')), styling: more.styling.map((s) => local(s, 'styling')) };
   return Object.keys(LOOK).filter((id) => lists[id].length).map((id) => ({
     id,
     ...LOOK[id],
+    alt: catAlt[id],
     title: t(`${id}.title`),
     sub: t(`${id}.sub`),
     price: tc('fromPrice', { price: peso(lowest(lists[id])) }),
     services: lists[id],
   }));
+}
+
+/** 60 分钟按摩里最便宜的一档（首页大图、标题和简介里的「多少钱起」）；没有就回 null */
+export function massageFrom(cats) {
+  const prices = (cats.find((cat) => cat.id === 'massage')?.services || [])
+    .flatMap((s) => s.durationOptions || [])
+    .filter((o) => Number(o.durationMinutes) === 60)
+    .map((o) => Number(o.price))
+    .filter((p) => p > 0);
+  return prices.length ? Math.min(...prices) : null;
 }

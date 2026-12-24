@@ -6,76 +6,94 @@
   },
   "beauty": {
     "title": "Làm đẹp",
-    "sub": "Nail, wax lông, tẩy da chết toàn thân"
+    "sub": "Nail, wax lông, tẩy da chết toàn thân",
+    "alt": "Bàn tay sơn gel màu tím hồng cầm cốc màu kem, phía sau là lá ô liu"
   },
   "styling": {
     "title": "Tạo kiểu",
-    "sub": "Trang điểm, cắt tóc, tạo kiểu tóc"
+    "sub": "Trang điểm, cắt tóc, tạo kiểu tóc",
+    "alt": "Người phụ nữ tóc nâu uốn sóng nhiều tầng ngoái nhìn lại"
   },
   "hotel": {
     "title": "Massage tại khách sạn",
-    "text": "Đặt lịch đến phòng sau chuyến bay hay một ngày họp dài."
+    "text": "Đặt lịch đến phòng sau chuyến bay hay một ngày họp dài.",
+    "alt": "Phòng khách sạn lúc chiều tối với túi EasyGoSpa, khăn gấp, chai dầu và cành ô liu"
   },
   "items": {
     "gel-manicure": {
       "name": "Sơn gel tay",
-      "text": "Tạo dáng móng, làm sạch da quanh móng, rồi sơn gel và hong khô bằng chiếc đèn nhỏ thợ mang theo. Khô ngay, độ bóng thường giữ được hai đến ba tuần."
+      "text": "Tạo dáng móng, làm sạch da quanh móng, rồi sơn gel và hong khô bằng chiếc đèn nhỏ thợ mang theo. Khô ngay, độ bóng thường giữ được hai đến ba tuần.",
+      "alt": "Sơn gel tay: đôi tay đặt trên khăn xám, móng màu hồng nude bóng"
     },
     "gel-pedicure": {
       "name": "Sơn gel chân",
-      "text": "Cắt và dũa móng chân, làm sạch da quanh móng, rồi sơn gel và hong khô. Hợp trước chuyến đi, đi biển hoặc dịp quan trọng."
+      "text": "Cắt và dũa móng chân, làm sạch da quanh móng, rồi sơn gel và hong khô. Hợp trước chuyến đi, đi biển hoặc dịp quan trọng.",
+      "alt": "Sơn gel chân: móng chân sơn hồng bóng có hoa trắng nhỏ"
     },
     "nail-extensions": {
       "name": "Nối móng",
-      "text": "Nối dài trên móng thật của bạn, tạo độ dài và dáng móng bạn muốn."
+      "text": "Nối dài trên móng thật của bạn, tạo độ dài và dáng móng bạn muốn.",
+      "alt": "Nối móng: bàn tay với móng dài hình hạnh nhân màu hồng nhạt"
     },
     "underarm-waxing": {
       "name": "Wax lông nách",
-      "text": "Làm sạch lông nách, thoáng mát và giữ được lâu hơn cạo."
+      "text": "Làm sạch lông nách, thoáng mát và giữ được lâu hơn cạo.",
+      "alt": "Wax lông nách: người phụ nữ giơ một tay, vùng nách mịn màng"
     },
     "full-leg-waxing": {
       "name": "Wax lông chân toàn phần",
-      "text": "Làm sạch lông toàn bộ chân, cho làn da mềm mại, mịn màng."
+      "text": "Làm sạch lông toàn bộ chân, cho làn da mềm mại, mịn màng.",
+      "alt": "Wax lông chân toàn phần: đôi chân mịn màng với một bàn tay đặt lên"
     },
     "full-arm-waxing": {
       "name": "Wax lông tay toàn phần",
-      "text": "Làm sạch lông toàn bộ cánh tay, từ vai đến cổ tay."
+      "text": "Làm sạch lông toàn bộ cánh tay, từ vai đến cổ tay.",
+      "alt": "Wax lông tay toàn phần: bàn tay đặt trên cánh tay mịn màng"
     },
     "stomach-waxing": {
       "name": "Wax lông bụng",
-      "text": "Làm sạch lông vùng bụng để da luôn mịn màng."
+      "text": "Làm sạch lông vùng bụng để da luôn mịn màng.",
+      "alt": "Wax lông bụng: phần bụng mịn màng giữa áo trắng và quần hồng"
     },
     "bikini-waxing": {
       "name": "Wax bikini",
-      "text": "Làm gọn đường bikini, sẵn sàng đi biển hoặc hồ bơi."
+      "text": "Làm gọn đường bikini, sẵn sàng đi biển hoặc hồ bơi.",
+      "alt": "Wax bikini: làn da mịn dọc đường viền đồ bơi màu ngà"
     },
     "chest-waxing": {
       "name": "Wax lông ngực",
-      "text": "Làm sạch lông ngực, cho làn da mịn màng hơn."
+      "text": "Làm sạch lông ngực, cho làn da mịn màng hơn.",
+      "alt": "Wax lông ngực: ngực nam mịn màng, khăn trắng vắt trên vai"
     },
     "korean-full-body-scrub": {
       "name": "Tẩy da chết toàn thân kiểu Hàn",
-      "text": "Chà sạch da chết trên toàn thân, để lại làn da mềm và sáng hơn."
+      "text": "Chà sạch da chết trên toàn thân, để lại làn da mềm và sáng hơn.",
+      "alt": "Tẩy da chết toàn thân kiểu Hàn: hạt tẩy da chết trên vai người phụ nữ, cạnh hũ kem tẩy màu hồng"
     },
     "event-makeup": {
       "name": "Trang điểm sự kiện",
-      "text": "Trang điểm trọn gói cho tiệc, sinh nhật, lễ trưởng thành tuổi 18, dạ hội hoặc đi dự đám cưới: làm sạch da, nền, mắt, chân mày và môi, hợp với trang phục."
+      "text": "Trang điểm trọn gói cho tiệc, sinh nhật, lễ trưởng thành tuổi 18, dạ hội hoặc đi dự đám cưới: làm sạch da, nền, mắt, chân mày và môi, hợp với trang phục.",
+      "alt": "Trang điểm sự kiện: người phụ nữ trang điểm đầy đủ, tóc uốn dài, mặc váy trễ vai xanh cổ vịt"
     },
     "photoshoot-makeup": {
       "name": "Trang điểm chụp ảnh",
-      "text": "Lớp trang điểm lên hình rõ nét dưới đèn flash và đèn studio, hợp với ảnh tốt nghiệp, ảnh cưới và các buổi chụp khác."
+      "text": "Lớp trang điểm lên hình rõ nét dưới đèn flash và đèn studio, hợp với ảnh tốt nghiệp, ảnh cưới và các buổi chụp khác.",
+      "alt": "Trang điểm chụp ảnh: ảnh chân dung trong studio, mắt trang điểm sắc nét, tóc đen uốn sóng"
     },
     "bridal-makeup": {
       "name": "Trang điểm cô dâu",
-      "text": "Trang điểm cho cô dâu trong ngày cưới, làm tại nhà hoặc phòng khách sạn trước buổi lễ và giữ được cả ngày."
+      "text": "Trang điểm cho cô dâu trong ngày cưới, làm tại nhà hoặc phòng khách sạn trước buổi lễ và giữ được cả ngày.",
+      "alt": "Trang điểm cô dâu: cọ đang hoàn thiện phần mắt cho cô dâu búi tóc"
     },
     "haircut": {
       "name": "Cắt tóc",
-      "text": "Cắt tóc cho nữ, nam và trẻ em. Trước khi bắt đầu, hãy nói rõ độ dài và kiểu tóc bạn muốn."
+      "text": "Cắt tóc cho nữ, nam và trẻ em. Trước khi bắt đầu, hãy nói rõ độ dài và kiểu tóc bạn muốn.",
+      "alt": "Cắt tóc: kéo, lược và một lọn tóc nâu"
     },
     "hairstyling": {
       "name": "Tạo kiểu tóc",
-      "text": "Cắt tạo kiểu, uốn sóng, uốn xoăn hoặc búi tóc theo kiểu bạn muốn, hợp đi tiệc, chụp ảnh hoặc đi chơi tối."
+      "text": "Cắt tạo kiểu, uốn sóng, uốn xoăn hoặc búi tóc theo kiểu bạn muốn, hợp đi tiệc, chụp ảnh hoặc đi chơi tối.",
+      "alt": "Tạo kiểu tóc: người phụ nữ tóc nâu uốn sóng nhiều tầng ngoái nhìn lại"
     }
   }
 }
