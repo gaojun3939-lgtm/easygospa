@@ -80,7 +80,7 @@ const th: Dict = {
   },
   getApp: {
     title: 'ดาวน์โหลด EasyGoSpa',
-    storeBoth: 'ดาวน์โหลดฟรีบน Google Play และ App Store',
+    storeBoth: 'EasyGoSpa ใช้ได้ทั้งมือถือ Android และ iPhone ดาวน์โหลดฟรีบน Google Play (Android) และ App Store (iPhone)',
     storePlay: 'ดาวน์โหลดฟรีบน Google Play · เร็ว ๆ นี้บน App Store',
     storeApple: 'ดาวน์โหลดฟรีบน App Store · เร็ว ๆ นี้บน Google Play',
     storeNone: 'เร็ว ๆ นี้บน Google Play และ App Store',
@@ -849,7 +849,7 @@ const th: Dict = {
       { big: 'จดทะเบียนกับ SEC', small: `เลขทะเบียน ${reg}` },
       { big: 'ตารางราคาเดียว', small: 'เท่ากันสำหรับหมอนวดทุกคน' },
       { big: 'ออนไลน์หรือเงินสด', small: 'QR Ph, GCash, Maya หรือเงินสดเมื่อมาถึง' },
-      { big: 'ฝ่ายช่วยเหลือ 24 ชั่วโมง', small: 'WhatsApp โทรศัพท์ หรืออีเมล' },
+      { big: '10.00–23.00 น.', small: 'ฝ่ายช่วยเหลือ: WhatsApp โทรศัพท์ หรืออีเมล' },
     ],
     steps: [
       { title: 'สมัครในแอป', text: 'หมอนวดสมัครในแอป EasyGoSpa แอปเดียวกับที่คุณใช้จอง' },
@@ -871,7 +871,7 @@ const th: Dict = {
       whatsapp: 'แชททาง WhatsApp',
       email: 'อีเมล',
       hours: 'เวลาทำการฝ่ายช่วยเหลือ',
-      hoursValue: '24 ชั่วโมง ทุกวัน',
+      hoursValue: 'ทุกวัน 10 โมงเช้า–5 ทุ่ม',
       follow: 'ติดตามเรา',
     },
     eyebrow: 'เกี่ยวกับ EasyGoSpa · เมโทรมะนิลา',

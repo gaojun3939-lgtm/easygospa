@@ -91,7 +91,7 @@ const zhTW: Dict = {
   },
   getApp: {
     title: '下載 EasyGoSpa',
-    storeBoth: 'Google Play 和 App Store 免費下載。',
+    storeBoth: 'EasyGoSpa 安卓（Android）手機和 iPhone 都能用，在 Google Play（Android）和 App Store（iPhone）免費下載。',
     storePlay: 'Google Play 免費下載，App Store 即將上線。',
     storeApple: 'App Store 免費下載，Google Play 即將上線。',
     storeNone: '即將登陸 Google Play 和 App Store。',
@@ -343,16 +343,16 @@ const zhTW: Dict = {
       ],
     },
     marikina: {
-      about: '馬裡基納是奎松市東邊的河邊城市，以做鞋和河濱公園出名。住處多是 Marikina Heights、Concepcion、Parang 等住宅區裡的獨棟房子；老城在 San Roque 和 Santa Elena 一帶。',
+      about: '馬里基納是奎松市東邊的河邊城市，以做鞋和河濱公園出名。住處多是 Marikina Heights、Concepcion、Parang 等住宅區裡的獨棟房子；老城在 San Roque 和 Santa Elena 一帶。',
       tips: [
         '住小街上的房子：在地址備註裡寫一個地標（教堂、學校或商店）和大門顏色，技師一次就能找到。',
         '住社區：提前告訴警衛有訪客，寫清楚走哪個門。',
         '下大雨時河邊的路會慢；技師要是晚到，會在 App 裡給您發訊息。',
       ],
       faqs: [
-        { q: '馬裡基納能來嗎？', a: '能，要看您附近有哪些技師在班。在 App 裡輸入地址，就能看到誰能到。' },
+        { q: '馬里基納能來嗎？', a: '能，要看您附近有哪些技師在班。在 App 裡輸入地址，就能看到誰能到。' },
         { q: 'Marikina Heights 或 Concepcion 的住宅能來嗎？', a: '能。提前告訴警衛有訪客，地址備註裡寫一個地標。' },
-        { q: '馬裡基納要加錢嗎？', a: '沒有按區加價，只有車費按距離變化，下單前 App 會顯示全部價格。' },
+        { q: '馬里基納要加錢嗎？', a: '沒有按區加價，只有車費按距離變化，下單前 App 會顯示全部價格。' },
       ],
     },
     'las-pinas': {
@@ -489,10 +489,10 @@ const zhTW: Dict = {
       keyword: '帕特羅斯（Pateros）上門按摩',
     },
     marikina: {
-      name: '馬裡基納',
-      short: '馬裡基納',
+      name: '馬里基納',
+      short: '馬里基納',
       intro: 'Marikina Heights、Concepcion 和 Parang 的住宅區，河邊 San Roque、Santa Elena 一帶的老城，以及馬科斯公路（Marcos Highway）沿線的公寓。',
-      keyword: '馬裡基納（Marikina）上門按摩',
+      keyword: '馬里基納（Marikina）上門按摩',
     },
     'las-pinas': {
       name: '拉斯皮尼亞斯',
@@ -910,7 +910,7 @@ const zhTW: Dict = {
       { big: 'SEC 註冊', small: z`註冊號${reg}` },
       { big: '統一價目表', small: '每位技師都一樣' },
       { big: '線上付或付現金', small: '掃碼、GCash、Maya 或到場付現金' },
-      { big: '24 小時客服', small: 'WhatsApp、電話或郵件' },
+      { big: '10:00–23:00', small: '客服：WhatsApp、電話或郵件' },
     ],
     steps: [
       { title: '在 App 裡註冊', text: '技師在您預約用的同一個 EasyGoSpa App 裡註冊。' },
@@ -932,7 +932,7 @@ const zhTW: Dict = {
       whatsapp: 'WhatsApp 聯絡我們',
       email: '郵箱',
       hours: '客服時間',
-      hoursValue: '全天 24 小時，一週 7 天',
+      hoursValue: '每天早上 10 點到晚上 11 點',
       follow: '關注我們',
     },
     eyebrow: '關於 EasyGoSpa · 大馬尼拉',

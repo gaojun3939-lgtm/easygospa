@@ -74,7 +74,7 @@ const vi: Dict = {
   },
   getApp: {
     title: 'Tải EasyGoSpa',
-    storeBoth: 'Miễn phí trên Google Play và App Store.',
+    storeBoth: 'EasyGoSpa dùng được trên cả điện thoại Android và iPhone. Tải miễn phí trên Google Play (Android) và App Store (iPhone).',
     storePlay: 'Miễn phí trên Google Play. Sắp có trên App Store.',
     storeApple: 'Miễn phí trên App Store. Sắp có trên Google Play.',
     storeNone: 'Sắp có trên Google Play và App Store.',
@@ -844,7 +844,7 @@ const vi: Dict = {
       { big: 'Đã đăng ký SEC', small: `Số đăng ký ${reg}` },
       { big: 'Một bảng giá', small: 'giống nhau với mọi kỹ thuật viên' },
       { big: 'Online hoặc tiền mặt', small: 'QR Ph, GCash, Maya hoặc tiền mặt khi đến' },
-      { big: 'Hỗ trợ 24/7', small: 'WhatsApp, điện thoại hoặc email' },
+      { big: '10h – 23h', small: 'Hỗ trợ qua WhatsApp, điện thoại hoặc email' },
     ],
     steps: [
       { title: 'Đăng ký trên ứng dụng', text: 'Kỹ thuật viên đăng ký trên chính ứng dụng EasyGoSpa mà bạn dùng để đặt lịch.' },
@@ -866,7 +866,7 @@ const vi: Dict = {
       whatsapp: 'Nhắn tin qua WhatsApp',
       email: 'Email',
       hours: 'Giờ hỗ trợ',
-      hoursValue: '24/24, 7 ngày/tuần',
+      hoursValue: '10 giờ sáng – 11 giờ đêm, mỗi ngày',
       follow: 'Theo dõi chúng tôi',
     },
     eyebrow: 'Về EasyGoSpa · Metro Manila',

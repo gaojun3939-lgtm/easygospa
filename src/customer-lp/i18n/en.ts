@@ -89,7 +89,7 @@ const en = {
   },
   getApp: {
     title: 'Get EasyGoSpa',
-    storeBoth: 'Free on Google Play and the App Store.',
+    storeBoth: 'EasyGoSpa works on Android phones and iPhone. Free on Google Play (Android) and the App Store (iPhone).',
     storePlay: 'Free on Google Play. Coming soon to the App Store.',
     storeApple: 'Free on the App Store. Coming soon to Google Play.',
     storeNone: 'Coming soon to Google Play and the App Store.',
@@ -531,7 +531,7 @@ const en = {
       { big: 'SEC registered', small: `Reg. No. ${reg}` },
       { big: 'One price list', small: 'the same for every therapist' },
       { big: 'Online or cash', small: 'QR Ph, GCash, Maya or cash on arrival' },
-      { big: 'Support 24/7', small: 'WhatsApp, phone or email' },
+      { big: '10 AM–11 PM', small: 'Support by WhatsApp, phone or email' },
     ],
     steps: [
       { title: 'Sign up in the app', text: 'Therapists register in the same EasyGoSpa app you book in.' },
@@ -553,7 +553,7 @@ const en = {
       whatsapp: 'Chat on WhatsApp',
       email: 'Email',
       hours: 'Support hours',
-      hoursValue: '24 hours, 7 days',
+      hoursValue: '10 AM–11 PM, every day',
       follow: 'Follow us',
     },
     eyebrow: 'About EasyGoSpa · Metro Manila',

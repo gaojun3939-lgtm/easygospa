@@ -77,7 +77,7 @@ const tl: Dict = {
   },
   getApp: {
     title: 'I-download ang EasyGoSpa',
-    storeBoth: 'Libre sa Google Play at App Store.',
+    storeBoth: 'Gumagana ang EasyGoSpa sa Android phone at iPhone. Libre sa Google Play (Android) at App Store (iPhone).',
     storePlay: 'Libre sa Google Play. Malapit na sa App Store.',
     storeApple: 'Libre sa App Store. Malapit na sa Google Play.',
     storeNone: 'Malapit na sa Google Play at App Store.',
@@ -846,7 +846,7 @@ const tl: Dict = {
       { big: 'Rehistrado sa SEC', small: `Reg. No. ${reg}` },
       { big: 'Iisang price list', small: 'pareho sa lahat ng therapist' },
       { big: 'Online o cash', small: 'QR Ph, GCash, Maya o cash pagdating' },
-      { big: 'Support 24/7', small: 'WhatsApp, telepono o email' },
+      { big: '10 AM–11 PM', small: 'Support sa WhatsApp, telepono o email' },
     ],
     steps: [
       { title: 'Mag-sign up sa app', text: 'Nagre-register ang mga therapist sa parehong EasyGoSpa app na ginagamit ninyo sa pag-book.' },
@@ -868,7 +868,7 @@ const tl: Dict = {
       whatsapp: 'Mag-chat sa WhatsApp',
       email: 'Email',
       hours: 'Oras ng support',
-      hoursValue: '24 oras, 7 araw',
+      hoursValue: '10 AM–11 PM, araw-araw',
       follow: 'I-follow kami',
     },
     eyebrow: 'Tungkol sa EasyGoSpa · Metro Manila',

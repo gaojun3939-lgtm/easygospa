@@ -79,7 +79,7 @@ const ja: Dict = {
   },
   getApp: {
     title: 'EasyGoSpaをダウンロード',
-    storeBoth: 'Google PlayとApp Storeで無料配信中。',
+    storeBoth: 'EasyGoSpaはAndroidスマートフォンとiPhoneの両方で使えます。Google Play（Android）とApp Store（iPhone）で無料配信中。',
     storePlay: 'Google Playで無料配信中。App Storeは近日配信予定です。',
     storeApple: 'App Storeで無料配信中。Google Playは近日配信予定です。',
     storeNone: 'Google PlayとApp Storeで近日配信予定です。',
@@ -902,7 +902,7 @@ const ja: Dict = {
       { big: 'SEC登録済み', small: `登録番号 ${reg}` },
       { big: '共通の料金表', small: 'どのセラピストでも同じ' },
       { big: 'オンラインか現金', small: 'QRPh・GCash・Maya、または到着時に現金' },
-      { big: '24時間サポート', small: 'WhatsApp・電話・メール' },
+      { big: '10時～23時', small: 'サポート：WhatsApp・電話・メール' },
     ],
     steps: [
       { title: 'アプリで登録', text: 'セラピストも、お客様と同じEasyGoSpaアプリで登録します。' },
@@ -924,7 +924,7 @@ const ja: Dict = {
       whatsapp: 'WhatsAppでチャット',
       email: 'メール',
       hours: 'サポート時間',
-      hoursValue: '24時間・年中無休',
+      hoursValue: '毎日 午前10時～午後11時',
       follow: 'フォローする',
     },
     eyebrow: 'EasyGoSpaについて · マニラ首都圏',

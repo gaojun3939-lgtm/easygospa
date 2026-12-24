@@ -90,7 +90,7 @@ const zh: Dict = {
   },
   getApp: {
     title: '下载 EasyGoSpa',
-    storeBoth: 'Google Play 和 App Store 免费下载。',
+    storeBoth: 'EasyGoSpa 安卓手机和苹果手机（iPhone）都能用，在 Google Play（安卓）和 App Store（苹果）免费下载。',
     storePlay: 'Google Play 免费下载，App Store 即将上线。',
     storeApple: 'App Store 免费下载，Google Play 即将上线。',
     storeNone: '即将登陆 Google Play 和 App Store。',
@@ -909,7 +909,7 @@ const zh: Dict = {
       { big: 'SEC 注册', small: z`注册号${reg}` },
       { big: '统一价目表', small: '每位技师都一样' },
       { big: '线上付或付现金', small: '扫码、GCash、Maya 或到场付现金' },
-      { big: '24 小时客服', small: 'WhatsApp、电话或邮件' },
+      { big: '10:00–23:00', small: '客服：WhatsApp、电话或邮件' },
     ],
     steps: [
       { title: '在 App 里注册', text: '技师在您预约用的同一个 EasyGoSpa App 里注册。' },
@@ -931,7 +931,7 @@ const zh: Dict = {
       whatsapp: 'WhatsApp 联系我们',
       email: '邮箱',
       hours: '客服时间',
-      hoursValue: '全天 24 小时，一周 7 天',
+      hoursValue: '每天早上 10 点到晚上 11 点',
       follow: '关注我们',
     },
     eyebrow: '关于 EasyGoSpa · 大马尼拉',

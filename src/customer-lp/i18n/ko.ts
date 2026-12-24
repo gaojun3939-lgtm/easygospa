@@ -71,7 +71,7 @@ const ko: Dict = {
   },
   getApp: {
     title: 'EasyGoSpa 다운로드',
-    storeBoth: 'Google Play와 App Store에서 무료로 받을 수 있습니다.',
+    storeBoth: 'EasyGoSpa는 안드로이드폰과 아이폰(iPhone)에서 모두 사용할 수 있습니다. Google Play(안드로이드)와 App Store(아이폰)에서 무료로 받을 수 있습니다.',
     storePlay: 'Google Play에서 무료로 받을 수 있습니다. App Store는 출시 예정입니다.',
     storeApple: 'App Store에서 무료로 받을 수 있습니다. Google Play는 출시 예정입니다.',
     storeNone: 'Google Play와 App Store에 곧 출시됩니다.',
@@ -896,7 +896,7 @@ const ko: Dict = {
       { big: 'SEC 등록', small: `등록번호 ${reg}` },
       { big: '하나의 가격표', small: '모든 테라피스트 동일' },
       { big: '온라인·현금 결제', small: 'QRPh·GCash·Maya 또는 도착 시 현금' },
-      { big: '24시간 고객센터', small: 'WhatsApp, 전화, 이메일' },
+      { big: '10:00–23:00', small: '고객센터: WhatsApp, 전화, 이메일' },
     ],
     steps: [
       { title: '앱에서 가입', text: '테라피스트도 고객이 예약하는 같은 EasyGoSpa 앱에서 가입합니다.' },
@@ -918,7 +918,7 @@ const ko: Dict = {
       whatsapp: 'WhatsApp으로 문의',
       email: '이메일',
       hours: '고객센터 운영 시간',
-      hoursValue: '24시간 연중무휴',
+      hoursValue: '매일 오전 10시~오후 11시',
       follow: '팔로우하기',
     },
     eyebrow: 'EasyGoSpa 소개 · 메트로 마닐라',
