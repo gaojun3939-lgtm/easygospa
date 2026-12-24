@@ -2,7 +2,7 @@
   "title": "Privacy Policy",
   "metaDescription": "How {brand} collects, uses, and protects your personal information on our website and in the {brand} app.",
   "lastUpdated": "Last updated: {date}",
-  "updatedDate": "December 23, 2026",
+  "updatedDate": "December 25, 2026",
   "languageNotice": "This page is a translation. If there is any difference between the English version and a translation, the English version applies.",
   "intro": "{company} (“{brand}”, “we”, “us”, “our”) runs the {brand} website, the {brand} app and its home services across the Philippines: massage, beauty and nail care, and makeup and hairstyling. This policy explains what personal information we collect, why we collect it, who can see it, how long we keep it, and your rights. It applies to both the website and the app. We follow the Philippine Data Privacy Act of 2012 (Republic Act No. 10173).",
   "collect": {
@@ -44,7 +44,7 @@
   "access": {
     "title": "3. Who can see your information",
     "customers": "Customers can see a therapist’s public profile: name, photos, introduction, services, rating and approximate distance.",
-    "therapists": "A therapist sees a customer’s service address and contact details only after accepting that booking.",
+    "therapists": "In the app, a therapist sees a customer’s service address and contact details only after accepting the booking, with no platform fee owed, and when it is that booking’s turn; they are hidden again 2 hours after the service is completed.",
     "staff": "ID photos and payout accounts are visible only to the {brand} staff who review verifications and make payouts — never to customers or other users.",
     "chats": "Chats about a booking, and a record of when the call button is tapped, may be reviewed by authorized {brand} staff for safety and to handle disputes. We do not record phone calls.",
     "referrals": "Referrals: the person who invited you can only see your name, your profile photo and your progress (signed up, booked or went live, and how many bookings were completed). They cannot see which services you booked, your phone number, address or payment details.",
