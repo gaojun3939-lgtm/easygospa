@@ -66,7 +66,7 @@ export default async function TermsOfServicePage({ params }) {
               <li>{t.rich("refunds.afterSetOff", { b })}</li>
               <li>{t.rich("refunds.noShow", { b })}</li>
               <li>{t.rich("refunds.therapistFault", { b })}</li>
-              <li>{t.rich("refunds.cash", { b })}</li>
+              <li>{t.rich("refunds.cash", { b, brand: BRAND })}</li>
               <li>{t.rich("refunds.howPaid", { b, brand: BRAND })}</li>
               <li>{t.rich("refunds.mistake", { b })}</li>
             </ul>
