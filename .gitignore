@@ -40,5 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# 打包前自动算出来的（scripts/build-book-css.mjs）
+# 打包前自动算出来的（scripts/build-book-css.mjs、build-home-css.mjs）
 /src/customer-lp/bookCss.generated.ts
+/src/components/site/home/homeCss.generated.ts

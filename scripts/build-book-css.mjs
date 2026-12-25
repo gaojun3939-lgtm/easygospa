@@ -27,7 +27,7 @@ const input = [
   read('src/customer-lp/lp.css'),
 ].join('\n')
 const { css: built } = await postcss([tailwind({ base: ROOT, optimize: false })]).process(input, { from: join(ROOT, 'src/app/globals.css') })
-const root = postcss.parse(read('src/fonts/site.module.css') + '\n' + built)
+const root = postcss.parse(read('src/fonts/site.css') + '\n' + built)
 
 // 二、这一页的代码里出现过的字：样式名不在里面、也不是拼出来的，就用不到
 const files = (dir) => readdirSync(join(ROOT, dir), { withFileTypes: true, recursive: true }).filter((e) => e.isFile() && /\.(tsx?|jsx?|json)$/.test(e.name) && e.name !== 'bookCss.generated.ts').map((e) => readFileSync(join(e.parentPath, e.name), 'utf8'))

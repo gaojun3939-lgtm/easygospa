@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "book-css": "node scripts/build-book-css.mjs",
-    "dev": "npm run book-css && next dev --turbopack",
-    "build": "npm run book-css && next build --turbopack",
+    "css": "node scripts/build-book-css.mjs && node scripts/build-home-css.mjs",
+    "dev": "npm run css && next dev --turbopack",
+    "build": "npm run css && next build --turbopack",
     "start": "next start",
     "lint": "eslint",
     "check:ride-hailing-flow": "node scripts/check-ride-hailing-flow.mjs"

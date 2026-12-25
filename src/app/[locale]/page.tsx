@@ -20,7 +20,9 @@ import Ways from "@/components/site/home/Ways";
 import QuickCard from "@/components/site/home/QuickCard";
 import JsonLd from "@/components/site/JsonLd";
 import { FAQ_KEYS } from "@/components/site/home/faqKeys";
-import { HERO_CSS, homeFonts } from "@/fonts/preload";
+import HomeCss from "@/components/site/home/HomeCss";
+import { HERO_CUT, HERO_FACES } from "@/components/site/home/homeCss.generated";
+import { homeFonts } from "@/fonts/preload";
 
 // 首页（2026-11-10 老板：用建站模版 serinity 当骨架，模版首页每一块都留着，按原顺序，只换成我们的内容）。
 // 模版顺序：首屏+圆章 → 为什么选我们 → 项目 → 大图数字 → 横走卡片 → 横走图标 → 标准 → 横幅 → 品牌条 → 评价。
@@ -54,9 +56,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <ClientText namespaces={["home"]}>
-      {/* 首屏大标题的字体。写成标签、不用 preloadFonts()：那样别的页面预读首页时也会跟着下载 */}
-      {HERO_CSS[locale] ? <link rel="stylesheet" href={HERO_CSS[locale]} precedence="default" /> : null}
-      {homeFonts(locale).map((f) => <link key={f} rel="preload" as="font" type="font/woff2" crossOrigin="" href={`/fonts/${f}`} />)}
+      {/* 样式和大标题的字体直接写进网页，不用等单独的文件 */}
+      <HomeCss />
+      <style href={`eg-hero-${locale}`} precedence="default">{HERO_FACES[locale]}</style>
+      {/* 英文、越南文大标题的字体提前下。写成标签、不用 preloadFonts()：那样别的页面预读首页时也会跟着下载 */}
+      {(HERO_CUT.includes(locale) ? [] : homeFonts(locale)).map((f) => <link key={f} rel="preload" as="font" type="font/woff2" crossOrigin="" href={`/fonts/${f}`} />)}
       {/* 首屏的封面图先下；手机、电脑各下各的那张 */}
       <link rel="preload" as="image" type="image/webp" href="/global/video/hero-m.webp" media="(max-width: 768px)" fetchPriority="high" />
       <link rel="preload" as="image" type="image/webp" href="/global/video/hero-d.webp" media="(min-width: 769px)" fetchPriority="high" />

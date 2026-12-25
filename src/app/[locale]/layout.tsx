@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
-import siteFonts from "@/fonts/site.module.css";
-import { preloadFonts, siteFonts as sitePreload } from "@/fonts/preload";
+import { preloadFonts, siteFonts } from "@/fonts/preload";
 import Navbar from "@/components/navbar";
 import BookingModal from "@/components/BookingModal";
 // 悬浮 WhatsApp 球已撤(老板 2026-07-21:别把要下单的人引去聊天),入口收进页脚社交图标。
@@ -17,8 +16,7 @@ import { siteSchema } from "@/lib/schema";
 import { routing } from "@/i18n/routing";
 import { localeMetadata } from "@/i18n/localeMetadata";
 import { CLIENT_NAMESPACES } from "@/i18n/namespaces";
-import "../globals.css";
-import "../site.css";
+// 样式别在这里 import：首页的写在网页里（components/site/home/HomeCss.jsx），别的页在 (inner)/layout.tsx
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -39,14 +37,14 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  preloadFonts(sitePreload(locale));
+  preloadFonts(siteFonts(locale));
   const messages = await getMessages();
   const schema = await siteSchema(locale);
   const clientMessages = Object.fromEntries(CLIENT_NAMESPACES.map((name) => [name, messages[name] || {}]));
 
   return (
-    <html lang={locale} className={`${siteFonts.gaSerif} ${siteFonts.gaSans}`} suppressHydrationWarning>
-      <body className={`${siteFonts.geistSans} ${siteFonts.geistMono} antialiased`}>
+    <html lang={locale} className="gaSerif gaSans" suppressHydrationWarning>
+      <body className="geistSans geistMono antialiased">
         {/* 预热兜底:页面刚加载、React 还没接管时,带 data-open-booking 的按钮
             也能被这条原生监听接住(先记 flag,Navbar 挂载后补开弹窗)。 */}
         <script
