@@ -4,6 +4,7 @@ export const COMPANY_PHONE = '+63 964 857 0967';
 export const WHATSAPP_NUMBER = '639648570967'; // wa.me 用的纯数字(去空格去+号)
 export const FACEBOOK_URL = 'https://web.facebook.com/easygospa';
 export const INSTAGRAM_URL = 'https://www.instagram.com/easygospa_services';
+export const YOUTUBE_URL = 'https://www.youtube.com/@easygospa'; // 只写进给谷歌看的公司资料（lib/schema.js），页面上不显示
 export const CONTACT_EMAIL = 'services@easygospa.com';
 // 谷歌地图上的商家页（cid 是它的编号）
 export const GOOGLE_MAPS_URL = 'https://www.google.com/maps?cid=17123112383852714850';

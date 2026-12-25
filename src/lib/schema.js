@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { SITE, languageOf, localePath } from '@/i18n/routing';
 import { serviceView, photoFor } from '@/components/site/serviceText';
-import { COMPANY, COMPANY_PHONE, CONTACT_EMAIL, FACEBOOK_URL, GOOGLE_MAPS_URL, INSTAGRAM_URL, SUPPORT_HOURS } from './contactConfig';
+import { COMPANY, COMPANY_PHONE, CONTACT_EMAIL, FACEBOOK_URL, GOOGLE_MAPS_URL, INSTAGRAM_URL, YOUTUBE_URL, SUPPORT_HOURS } from './contactConfig';
 import { APP_STORE_URL, PACKAGE, isOnAppStore, isOnGooglePlay } from './appStores.mjs';
 
 // 给谷歌、必应和 AI 看的结构化资料（schema.org），客人看不到。写的都跟页面上看得见的是同一份：
@@ -48,7 +48,7 @@ export async function siteSchema(locale) {
         hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS, ...SUPPORT_HOURS },
       },
       // 脸书写 www 那个正式网址（web. 是同一页）
-      sameAs: [FACEBOOK_URL.replace('//web.', '//www.'), INSTAGRAM_URL, GOOGLE_MAPS_URL, ...stores, 'https://easygospa.ph'],
+      sameAs: [FACEBOOK_URL.replace('//web.', '//www.'), INSTAGRAM_URL, YOUTUBE_URL, GOOGLE_MAPS_URL, ...stores, 'https://easygospa.ph'],
     },
     {
       '@type': 'WebSite',
