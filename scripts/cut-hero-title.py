@@ -3,7 +3,7 @@
 
 为什么：中文大标题九个字散在 6 个字体文件里，手机要下 234 KB；切出来只要几 KB，直接写进网页，一出来就是正式的字。
 什么时候跑：改了 src/messages/<语言>/home.json 里的 hero.title1 / title2 以后。忘了跑也不会坏：打包时发现字对不上，
-那种语言自动退回去下整块的字体文件（scripts/build-home-css.mjs 会提醒）。
+那种语言自动退回去下整块的字体文件（scripts/build-site-css.mjs 会提醒）。
 怎么跑：python3 -m venv ftenv && ./ftenv/bin/pip install fonttools brotli && ./ftenv/bin/python scripts/cut-hero-title.py
 """
 import base64, io, json, os, re

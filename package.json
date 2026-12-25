@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "css": "node scripts/build-book-css.mjs && node scripts/build-home-css.mjs",
+    "css": "node scripts/build-book-css.mjs && node scripts/build-site-css.mjs",
     "dev": "npm run css && next dev --turbopack",
     "build": "npm run css && next build --turbopack",
     "start": "next start",

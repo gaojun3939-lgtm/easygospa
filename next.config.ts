@@ -58,6 +58,8 @@ const nextConfig: NextConfig = {
     return [
       // 官网自己的字体：文件名带内容指纹，内容不会变，浏览器存着不用再问
       { source: "/fonts/:file*.(woff2|css)", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      // 全站样式的保底文件（scripts/build-site-css.mjs），名字也带指纹
+      { source: "/site-css/:file*.css", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       {
         source: "/.well-known/apple-app-site-association",
         headers: [{ key: "Content-Type", value: "application/json" }],

@@ -12,12 +12,12 @@ import Footer from "@/components/site/Footer";
 import TabBar from "@/components/site/TabBar";
 import ChromeGate from "@/components/site/ChromeGate";
 import JsonLd from "@/components/site/JsonLd";
+import SiteCss from "@/components/site/SiteCss";
 import { siteSchema } from "@/lib/schema";
 import { routing } from "@/i18n/routing";
 import { localeMetadata } from "@/i18n/localeMetadata";
-import { LOTUS_CSS } from "@/components/site/home/homeCss.generated";
 import { CLIENT_NAMESPACES } from "@/i18n/namespaces";
-// 样式别在这里 import：首页的写在网页里（components/site/home/HomeCss.jsx），别的页在 (inner)/layout.tsx
+// 样式别在这里 import（import 会变成单独的文件，信号差时整页空白等它）：全站样式由 SiteCss 写进网页
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -46,8 +46,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className="gaSerif gaSans" suppressHydrationWarning>
       <body className="geistSans geistMono antialiased">
-        {/* 招牌旁边的莲花（BrandMark 的 --eg-lotus）写进网页，跟字一起出来 */}
-        <style href="eg-lotus" precedence="default">{LOTUS_CSS}</style>
+        <SiteCss />
         {/* 预热兜底:页面刚加载、React 还没接管时,带 data-open-booking 的按钮
             也能被这条原生监听接住(先记 flag,Navbar 挂载后补开弹窗)。 */}
         <script

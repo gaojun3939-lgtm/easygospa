@@ -20,8 +20,7 @@ import Ways from "@/components/site/home/Ways";
 import QuickCard from "@/components/site/home/QuickCard";
 import JsonLd from "@/components/site/JsonLd";
 import { FAQ_KEYS } from "@/components/site/home/faqKeys";
-import HomeCss from "@/components/site/home/HomeCss";
-import { HERO_CUT, HERO_FACES } from "@/components/site/home/homeCss.generated";
+import { HERO_CUT, HERO_FACES } from "@/components/site/siteCss.generated";
 import { homeFonts } from "@/fonts/preload";
 
 // 首页（2026-11-10 老板：用建站模版 serinity 当骨架，模版首页每一块都留着，按原顺序，只换成我们的内容）。
@@ -56,8 +55,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <ClientText namespaces={["home"]}>
-      {/* 样式和大标题的字体直接写进网页，不用等单独的文件 */}
-      <HomeCss />
+      {/* 大标题的字体直接写进网页，不用等单独的文件 */}
       <style href={`eg-hero-${locale}`} precedence="default">{HERO_FACES[locale]}</style>
       {/* 英文、越南文大标题的字体提前下。写成标签、不用 preloadFonts()：那样别的页面预读首页时也会跟着下载 */}
       {(HERO_CUT.includes(locale) ? [] : homeFonts(locale)).map((f) => <link key={f} rel="preload" as="font" type="font/woff2" crossOrigin="" href={`/fonts/${f}`} />)}
