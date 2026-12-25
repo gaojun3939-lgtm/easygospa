@@ -67,6 +67,9 @@ h1.font-serif, h2.font-serif, h3.font-serif, h4.font-serif, .font-serif.font-bol
 /* 泰文上下都有声调符号，行距要比中日韩再松一些，不然顶到上面那行小字 */
 :lang(th) .eg-hero-title { line-height: 1.32; }
 :lang(th) .eg-hero-eyebrow { margin-bottom: 20px; }
+/* 韩文第二行「마사지를 즐기세요」44 号在 390 宽的手机上刚好放不下，最后一个字会单独掉一行（12-26 老板「修」）：
+   手机上按屏宽缩一点（390 约 43 号、360 约 40 号），这行宽 = 字号 × 7.96，留一点余量用 8.1；改了韩文标题要重算 */
+@media (max-width: 767px) { :lang(ko) .eg-hero-title { font-size: min(44px, calc((100vw - 40px) / 8.1)); word-break: keep-all; } }
 
 /* 12-23 首页「服务项目」三张大图入口 + 一条酒店按摩（老板发 easygospa.ph 首页「官网你要改成这样的入口才好看」，尺寸照那边）。
    手机上一张一行，电脑上一排三张；字在左上角、箭头在左下角 */
