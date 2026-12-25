@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 打包前自动算出来的（scripts/build-book-css.mjs）
+/src/customer-lp/bookCss.generated.ts

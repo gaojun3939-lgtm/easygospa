@@ -5,12 +5,10 @@ import { HREFLANG } from './i18n/core'
 import BookView3 from './views/BookView3'
 import { BOOK3 } from './views/book3'
 import { bookFonts, preloadFonts } from '@/fonts/preload'
-import '@/fonts/book.css'
-import './lp.css'
 
 // 官网上的「给客人的广告页」（12-18 主窗口转老板「这个要做 我们的7种语言懂吗？放在官网跟ph里面」，窗口 5 搬）。
 // 整页照 easygospa.ph 客人广告页第七版（窗口 8 的 b0d6870，join-zh-check）一模一样：代码在 src/customer-lp/，样式 lp.css 是 .ph 的 globals.css
-// （去掉 Tailwind 那两行，官网自己的 globals.css 已经有）。只在这一页加载，这一页的链接都是整页打开，不会带到官网别的页。
+// （去掉 Tailwind 那两行，官网自己的 globals.css 已经有）。只在这一页加载：打包前算好写进网页（scripts/build-book-css.mjs，外框 app/(book)/[locale]/layout.tsx）。
 
 // 字体照 .ph（RootShell.tsx）：标题 Playfair Display、正文 Inter、首屏大标题 Newsreader，泰文落到 Noto；落款手写体只在信纸用（信现在不显示）
 // .ph 把字体名挂在 <html> 上（--font-pf 这些），lp.css 的 :root 再拿它们拼字体；官网的 <html> 归全站外框，
