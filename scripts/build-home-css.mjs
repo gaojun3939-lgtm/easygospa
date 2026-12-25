@@ -50,5 +50,9 @@ for (const locale of readdirSync(join(ROOT, 'src/messages'))) {
   }
 }
 for (const [k, f] of Object.entries(faces)) if (!f.includes('.eg-hero-fonts')) throw new Error(`${k} 大标题字体里没有 .eg-hero-fonts`)
-writeFileSync(join(ROOT, OUT), `// 由 scripts/build-home-css.mjs 生成，别手改\nexport const HOME_CSS = ${JSON.stringify(css)}\nexport const HERO_FACES: Record<string, string> = ${JSON.stringify(faces)}\n/** 大标题用切好的字、不用另外下字体的语言 */\nexport const HERO_CUT: string[] = ${JSON.stringify(cutOk)}\n`)
+
+// 三、招牌旁边的莲花（12-26 老板「提前」，跟广告页同一份小图）：每一页的外框都带，跟字一起出来。换莲花时跟 public/brand/lotus-mark.png 一起换
+const lotus = `:root{--eg-lotus:url(data:image/png;base64,${readFileSync(join(ROOT, 'src/customer-lp/lotus-mark-256.png')).toString('base64')})}`
+
+writeFileSync(join(ROOT, OUT), `// 由 scripts/build-home-css.mjs 生成，别手改\nexport const HOME_CSS = ${JSON.stringify(css)}\nexport const HERO_FACES: Record<string, string> = ${JSON.stringify(faces)}\n/** 大标题用切好的字、不用另外下字体的语言 */\nexport const HERO_CUT: string[] = ${JSON.stringify(cutOk)}\nexport const LOTUS_CSS = ${JSON.stringify(lotus)}\n`)
 console.log(`首页样式：${Math.round(css.length / 1024)} KB；大标题字体：${Object.entries(faces).map(([k, f]) => `${k} ${Math.round(f.length / 1024)} KB`).join('、')}`)
