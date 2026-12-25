@@ -53,7 +53,19 @@ root.walkAtRules(/keyframes$/, (a) => { if (!new RegExp(`(?<![\\w-])${a.params}(
 root.walkAtRules('font-face', (a) => { if (/font-family:\s*Geist/.test(a.toString())) a.remove() })
 for (let again = true; again; ) { again = false; root.walkAtRules((a) => { if (/^(media|supports|layer|container)$/.test(a.name) && a.nodes && !a.nodes.length) { a.remove(); again = true } }) }
 
-// 三、压小，写法照顾的旧手机跟 Next 打包一样（next/dist/shared/lib/modern-browserslist-target.js）
+// 三、招牌旁边和页脚的莲花直接写进来，跟字一起出现（12-26 老板「提前」）：单独下要排在字体、大图、程序后面，第 3～4 秒才到。
+// 用的是定稿莲花 public/images/lpc1218/lotus-mark.png 缩一半的那份（页面上最宽 48 像素，够清楚）；换莲花时两份一起换。
+const LOTUS = 'url(/images/lpc1218/lotus-mark.png)'
+const lotus = `url(data:image/png;base64,${readFileSync(join(ROOT, 'src/customer-lp/lotus-mark-256.png')).toString('base64')})`
+let lotusDone = 0
+root.walkRules('.lotus', (rule) => {
+  if (!rule.toString().includes(LOTUS)) return
+  rule.walkDecls(/mask$/, (d) => { d.value = d.value.replace(LOTUS, 'var(--lotus)'); lotusDone++ })
+  rule.prepend({ prop: '--lotus', value: lotus }) // 只写一遍，两种写法共用
+})
+if (!lotusDone) throw new Error('lp.css 里 .lotus 的写法变了，莲花没写进去，这个脚本要跟着改')
+
+// 四、压小，写法照顾的旧手机跟 Next 打包一样（next/dist/shared/lib/modern-browserslist-target.js）
 const v = (major) => major << 16
 const { code } = transform({ filename: 'book.css', code: Buffer.from(root.toString()), minify: true, targets: { chrome: v(64), edge: v(79), firefox: v(67), opera: v(51), safari: v(12), ios_saf: v(12) } })
 const css = code.toString()
