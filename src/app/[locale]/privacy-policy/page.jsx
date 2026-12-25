@@ -120,6 +120,9 @@ export default async function PrivacyPolicyPage({ params }) {
               <li>{t("providers.anthropic")}</li>
               {/* 12-23 Meta 招募广告，跟 App 隐私政策 help.privacy.third.b2.12 同一句 */}
               <li>{t("providers.metaRecruit")}</li>
+              {/* 12-26 菲律宾以外手机号的短信验证码（App 迁移 462 的开关 12-26 打开），跟 App 隐私政策 help.privacy.third.b2.13 的 12-25 版同一句。
+                  App 新安装包上架后改成 12-26 版：多半句「Semaphore 发不到时，菲律宾手机号的验证码也由 Google 发送」，七种语言都在 App 主线里 */}
+              <li>{t("providers.intlSms")}</li>
             </ul>
           </Section>
 

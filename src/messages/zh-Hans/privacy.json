@@ -2,7 +2,7 @@
   "title": "隐私政策",
   "metaDescription": "{brand} 如何在我们的网站和 {brand} App 中收集、使用和保护您的个人信息。",
   "lastUpdated": "最后更新：{date}",
-  "updatedDate": "2026年12月25日",
+  "updatedDate": "2026年12月26日",
   "languageNotice": "本页为译文。英文版本与译文如有任何不一致，以英文版本为准。",
   "intro": "{company}（以下简称“{brand}”或“我们”）运营 {brand} 网站、{brand} App 及其在全菲律宾的上门按摩、美容美甲和造型服务。本政策说明我们收集哪些个人信息、为何收集、谁能看到、保存多久，以及您享有的权利。本政策同时适用于网站和 App。我们遵守菲律宾《2012 年数据隐私法》（第 10173 号共和国法）。",
   "collect": {
@@ -66,7 +66,8 @@
     "googleTranslate": "Google 翻译（Cloud Translation）：把文字翻译成您 App 的语言，只在两种时候用到：订单聊天开着「自动翻译」时，对方发来的文字；技师详情页上的客人评价和技师自我介绍（先让谷歌认出是什么语言，跟您 App 语言不同就翻成您的语言）。只送这几段文字，不带姓名、电话等账号资料；译文存在我们的服务器上，聊天的译文跟聊天记录一起删除。",
     "apple": "Apple：苹果手机上的 Apple 登录。",
     "anthropic": "Anthropic：AI 助手回答客服问题（处理您发的客服消息和相关订单信息）。",
-    "metaRecruit": "Meta（Facebook、Instagram）：招募广告，用加密后的技师手机号找相似的人（只限技师账号）。"
+    "metaRecruit": "Meta（Facebook、Instagram）：招募广告，用加密后的技师手机号找相似的人（只限技师账号）。",
+    "intlSms": "Google Firebase、Twilio：菲律宾以外手机号的短信验证码。Google 会保存收过验证码的号码，用来防止垃圾短信和滥用。"
   },
   "storage": {
     "title": "5. 在菲律宾境外存储",
