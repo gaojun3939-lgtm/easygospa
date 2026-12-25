@@ -2,6 +2,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import WelcomeGift from '@/components/WelcomeGift';
 import { alternatesFor } from '@/i18n/routing';
 
+export const revalidate = 86400; // 每天重排一次：页脚年份跨年自己变（lib/thisYear.mjs）
+
 // 广告落地页 v3(2026-08-02 老板拍板"墙即入口、下单即领券",两位外部专家复核一致)。
 // 领券卡整个撤掉:下单流程里手机号当场查/发 ₱150(2026-07-29 起就不依赖预领),
 // 前置 Claim 是假步骤(在线三天 ₱2,000 流量 0 成交)。

@@ -9,6 +9,7 @@ import GetApp from '@/customer-lp/components/GetApp'
 import Motion from '@/customer-lp/components/Motion'
 import SiteHeader from '@/customer-lp/components/SiteHeader'
 import StoreBadges from '@/customer-lp/components/StoreBadges'
+import { thisYear } from '@/lib/thisYear.mjs'
 import { areaWords, getT, serviceCopyWords, serviceWords } from '@/customer-lp/i18n'
 import { lp, type Lang } from '@/customer-lp/i18n/core'
 import { getGrowthRules, getPricing, getServices, peso, type Pricing } from '@/customer-lp/lib/appData'
@@ -372,7 +373,7 @@ export default async function BookView3({ lang, copy }: { lang: Lang; copy: (v: 
       {/* 页脚只留公司登记和三个条款 */}
       <footer className="bk-foot">
         <div className="wrap">
-          <p>{g.footer.legal(COMPANY.legalName, COMPANY.secRegNo)}</p>
+          <p>{g.footer.legal(COMPANY.legalName, COMPANY.secRegNo, thisYear())}</p>
           <p>{COMPANY_ADDRESS}</p>
           <nav aria-label={g.footer.policiesAria}>
             <a href={COMPANY.privacy}>{g.footer.privacy}</a>

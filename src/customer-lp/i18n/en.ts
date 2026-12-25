@@ -81,7 +81,7 @@ const en = {
     hours: 'Hours',
     open: 'Open 24/7',
     whatsapp: 'Chat on WhatsApp',
-    legal: (company: string, reg: string) => `© 2026 ${company} · SEC Reg. No. ${reg}`,
+    legal: (company: string, reg: string, year: string) => `© ${year} ${company} · SEC Reg. No. ${reg}`,
     policiesAria: 'Policies',
     privacy: 'Privacy',
     terms: 'Terms',

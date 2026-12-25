@@ -71,7 +71,7 @@ const ja: Dict = {
     hours: '営業時間',
     open: '24時間・年中無休',
     whatsapp: 'WhatsAppでチャット',
-    legal: (company: string, reg: string) => `© 2026 ${company} · SEC登録番号 ${reg}`,
+    legal: (company: string, reg: string, year: string) => `© ${year} ${company} · SEC登録番号 ${reg}`,
     policiesAria: '規約とポリシー',
     privacy: 'プライバシーポリシー',
     terms: '利用規約',

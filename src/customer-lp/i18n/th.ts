@@ -72,7 +72,7 @@ const th: Dict = {
     hours: 'เวลาให้บริการ',
     open: 'เปิดตลอด 24 ชั่วโมง',
     whatsapp: 'แชททาง WhatsApp',
-    legal: (company, reg) => `© 2026 ${company} · เลขทะเบียน SEC ${reg}`,
+    legal: (company, reg, year) => `© ${year} ${company} · เลขทะเบียน SEC ${reg}`,
     policiesAria: 'นโยบาย',
     privacy: 'นโยบายความเป็นส่วนตัว',
     terms: 'ข้อกำหนด',

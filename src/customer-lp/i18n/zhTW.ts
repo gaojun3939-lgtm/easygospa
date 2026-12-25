@@ -83,7 +83,7 @@ const zhTW: Dict = {
     hours: '營業時間',
     open: '24 小時營業',
     whatsapp: 'WhatsApp 聯絡我們',
-    legal: (company, reg) => `© 2026 ${company} · SEC 註冊號 ${reg}`,
+    legal: (company, reg, year) => `© ${year} ${company} · SEC 註冊號 ${reg}`,
     policiesAria: '政策',
     privacy: '隱私政策',
     terms: '服務條款',

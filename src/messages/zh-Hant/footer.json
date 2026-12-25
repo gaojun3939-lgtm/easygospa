@@ -11,7 +11,7 @@
   "whatsapp": "WhatsApp：{phone}",
   "email": "電子郵件：{email}",
   "followFacebook": "在 Facebook 追蹤我們",
-  "rights": "© 2026 {company}。版權所有。",
+  "rights": "© {year} {company}。版權所有。",
   "secReg": "SEC 登記編號 {number}",
   "philippines": "菲律賓：",
   "legalAria": "法律資訊",

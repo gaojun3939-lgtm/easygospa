@@ -11,7 +11,7 @@
   "whatsapp": "WhatsApp：{phone}",
   "email": "邮箱：{email}",
   "followFacebook": "在 Facebook 关注我们",
-  "rights": "© 2026 {company}。保留所有权利。",
+  "rights": "© {year} {company}。保留所有权利。",
   "secReg": "SEC 注册号：{number}",
   "philippines": "菲律宾：",
   "legalAria": "法律条款",

@@ -69,7 +69,7 @@ const tl: Dict = {
     hours: 'Oras',
     open: 'Bukas 24/7',
     whatsapp: 'Mag-chat sa WhatsApp',
-    legal: (company, reg) => `© 2026 ${company} · SEC Reg. No. ${reg}`,
+    legal: (company, reg, year) => `© ${year} ${company} · SEC Reg. No. ${reg}`,
     policiesAria: 'Mga patakaran',
     privacy: 'Privacy',
     terms: 'Mga tuntunin',

@@ -11,7 +11,7 @@
   "whatsapp": "WhatsApp: {phone}",
   "email": "Email: {email}",
   "followFacebook": "Follow us on Facebook",
-  "rights": "© 2026 {company}. All rights reserved.",
+  "rights": "© {year} {company}. All rights reserved.",
   "secReg": "SEC Reg. No. {number}",
   "philippines": "Philippines:",
   "legalAria": "Legal",

@@ -11,7 +11,7 @@
   "whatsapp": "WhatsApp: {phone}",
   "email": "Email: {email}",
   "followFacebook": "Theo dõi chúng tôi trên Facebook",
-  "rights": "© 2026 {company}. Bảo lưu mọi quyền.",
+  "rights": "© {year} {company}. Bảo lưu mọi quyền.",
   "secReg": "Số đăng ký SEC: {number}",
   "philippines": "Philippines:",
   "legalAria": "Pháp lý",

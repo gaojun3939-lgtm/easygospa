@@ -9,6 +9,8 @@ const BRAND = "EasyGoSpa";
 const APP_NAME = "EasyGoSpa — Home Massage";
 const COMPANY = "EASYGOSPA HOME MASSAGE SERVICES OPC";
 
+export const revalidate = 86400; // 每天重排一次：页脚年份跨年自己变（lib/thisYear.mjs）
+
 export async function generateMetadata({ params }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "terms" });

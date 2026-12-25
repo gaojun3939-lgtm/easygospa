@@ -11,7 +11,7 @@
   "whatsapp": "WhatsApp：{phone}",
   "email": "メール：{email}",
   "followFacebook": "Facebookをフォロー",
-  "rights": "© 2026 {company}. All rights reserved.",
+  "rights": "© {year} {company}. All rights reserved.",
   "secReg": "SEC登録番号：{number}",
   "philippines": "フィリピン：",
   "legalAria": "法的情報",

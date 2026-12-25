@@ -5,6 +5,8 @@ import { AREAS } from '@/components/site/areas';
 import { PageLd } from '@/components/site/JsonLd';
 import { alternatesFor } from '@/i18n/routing';
 
+export const revalidate = 86400; // 每天重排一次：页脚年份跨年自己变（lib/thisYear.mjs）
+
 // 服务地区页（模版没有这一页，用同一个内页外框）。地名是专有名词，各语言都写英文（跟地图上一致）
 export async function generateMetadata({ params }) {
   const { locale } = await params;

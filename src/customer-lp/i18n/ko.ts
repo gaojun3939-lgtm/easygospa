@@ -63,7 +63,7 @@ const ko: Dict = {
     hours: '운영 시간',
     open: '24시간 연중무휴',
     whatsapp: 'WhatsApp으로 문의',
-    legal: (company, reg) => `© 2026 ${company} · SEC 등록번호 ${reg}`,
+    legal: (company, reg, year) => `© ${year} ${company} · SEC 등록번호 ${reg}`,
     policiesAria: '정책',
     privacy: '개인정보 처리방침',
     terms: '이용약관',

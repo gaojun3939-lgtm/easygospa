@@ -66,7 +66,7 @@ const vi: Dict = {
     hours: 'Giờ phục vụ',
     open: 'Phục vụ 24/7',
     whatsapp: 'Nhắn tin qua WhatsApp',
-    legal: (company, reg) => `© 2026 ${company} · Số đăng ký SEC ${reg}`,
+    legal: (company, reg, year) => `© ${year} ${company} · Số đăng ký SEC ${reg}`,
     policiesAria: 'Chính sách',
     privacy: 'Quyền riêng tư',
     terms: 'Điều khoản',

@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation'
 import BrandMark from '@/components/BrandMark'
 import { COMPANY, CONTACT_EMAIL, COMPANY_PHONE, FACEBOOK_URL, INSTAGRAM_URL, whatsappLink } from '@/lib/contactConfig'
 import { APP_STORE_URL, isOnAppStore, isOnGooglePlay, playStoreUrl } from '@/lib/appStores.mjs'
+import { thisYear } from '@/lib/thisYear.mjs'
 import { phDistricts } from './phDistricts.mjs'
 import { niceName } from './serviceText'
 
@@ -102,7 +103,7 @@ export default async function Footer() {
 
         <div className="eg-footer-bottom mt-12 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center md:items-end gap-6 text-center md:text-left">
           <p className="text-sm text-gray-400 leading-relaxed">
-            {t('rights', { company: COMPANY.name })}<br />
+            {t('rights', { year: thisYear(), company: COMPANY.name })}<br />
             {t('secReg', { number: COMPANY.secNo })}<br />
             {ADDRESS}<br />
             {/* 2026-11-06 老板定(窗口 8 转):链到菲律宾本地站,普通链接,不加 nofollow */}

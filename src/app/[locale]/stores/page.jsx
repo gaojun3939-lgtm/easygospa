@@ -5,6 +5,8 @@ import { NoStoresYet, StoreCard } from '@/components/site/StoreParts';
 import { PageLd } from '@/components/site/JsonLd';
 import { alternatesFor } from '@/i18n/routing';
 
+export const revalidate = 86400; // 每天重排一次：页脚年份跨年自己变（lib/thisYear.mjs）
+
 // 门店总页（2026-11-12 老板「官网里面 没有看到 门店下单啊？」「我们以后肯定不止一家店」→「先做起来」）。
 // 按城市分组，每家店一张卡（照片、营业状态、地址、营业时间、查看门店、预约到店）；一家都还没有时显示「首家门店即将开业」，先引去约上门。
 // 门店资料在 components/site/stores.js（以后改成后台填写）。

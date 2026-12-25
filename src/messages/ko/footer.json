@@ -11,7 +11,7 @@
   "whatsapp": "WhatsApp: {phone}",
   "email": "이메일: {email}",
   "followFacebook": "Facebook에서 팔로우하기",
-  "rights": "© 2026 {company}. 모든 권리 보유.",
+  "rights": "© {year} {company}. 모든 권리 보유.",
   "secReg": "SEC 등록번호 {number}",
   "philippines": "필리핀:",
   "legalAria": "법적 고지",

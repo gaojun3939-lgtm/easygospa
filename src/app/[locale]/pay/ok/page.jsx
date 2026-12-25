@@ -1,6 +1,8 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Smartphone } from 'lucide-react';
 
+export const revalidate = 86400; // 每天重排一次：页脚年份跨年自己变（lib/thisYear.mjs）
+
 // 付款跳回页 https://www.easygospa.com/pay/ok（2026-11-14 收款换 PayMongo，窗口 3 的 paymongo-pay 把这里当 return_url）：
 // 客人在 App 里选 GCash / Maya 付款，App 跳出去付，付完 PayMongo 把浏览器带回这一页，客人自己切回 App。
 // PayMongo 付成功、付失败、中途取消都会跳回同一个网址，这一页不知道结果，所以不写「付款完成」，只请客人回 App 看结果。

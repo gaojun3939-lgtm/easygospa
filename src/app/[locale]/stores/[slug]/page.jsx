@@ -7,6 +7,8 @@ import { STORES, storePath } from '@/components/site/stores';
 import { BookButton, StatusChip, StorePhone, StorePhoto, openingText } from '@/components/site/StoreParts';
 import { SITE, alternatesFor, localePath } from '@/i18n/routing';
 
+export const revalidate = 86400; // 每天重排一次：页脚年份跨年自己变（lib/thisYear.mjs）
+
 // 每家门店一页（/stores/<slug>）：照片、营业状态、地址和地图、营业时间、电话、到店价格、预约到店。
 // 每家店单独一页，谷歌搜「附近按摩」才能搜到每一家；页里带一段给搜索引擎看的门店资料（地址、电话、营业时间）。
 // 门店资料在 components/site/stores.js；清单里没有的网址一律 404。
