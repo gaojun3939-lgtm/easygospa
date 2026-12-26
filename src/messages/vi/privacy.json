@@ -2,7 +2,7 @@
   "title": "Chính sách quyền riêng tư",
   "metaDescription": "Cách {brand} thu thập, sử dụng và bảo vệ thông tin cá nhân của bạn trên trang web và trong ứng dụng {brand}.",
   "lastUpdated": "Cập nhật lần cuối: {date}",
-  "updatedDate": "26 tháng 12 năm 2026",
+  "updatedDate": "27 tháng 12 năm 2026",
   "languageNotice": "Trang này là bản dịch. Nếu có khác biệt giữa bản tiếng Anh và bản dịch, bản tiếng Anh được ưu tiên áp dụng.",
   "intro": "{company} (“{brand}”, “chúng tôi”, “của chúng tôi”) vận hành trang web {brand}, ứng dụng {brand} và các dịch vụ tại nhà trên toàn Philippines: massage, làm đẹp và nail, trang điểm và làm tóc. Chính sách này giải thích chúng tôi thu thập những thông tin cá nhân nào, vì sao thu thập, ai có thể xem, lưu giữ trong bao lâu và bạn có những quyền gì. Chính sách áp dụng cho cả trang web và ứng dụng. Chúng tôi tuân thủ Đạo luật Quyền riêng tư dữ liệu năm 2012 của Philippines (Đạo luật Cộng hòa số 10173).",
   "collect": {
@@ -16,6 +16,7 @@
       "messages": "Tin nhắn và đánh giá: tin nhắn trong ứng dụng về một đơn đặt lịch, cuộc trò chuyện của bạn với bộ phận hỗ trợ, cùng điểm đánh giá, nhận xét hoặc báo cáo bạn gửi.",
       "device": "Thiết bị: mã nhận thông báo đẩy, phiên bản ứng dụng, nhật ký lỗi cơ bản, cùng địa chỉ IP và loại thiết bị khi bạn đăng ký và mỗi lần đăng nhập.",
       "usage": "Sử dụng ứng dụng và quảng cáo: các màn hình bạn mở và các thao tác chính (đăng nhập, xem kỹ thuật viên, đặt lịch và số tiền của đơn), mã nhận dạng thiết bị và mã nhận dạng quảng cáo của bạn, cùng quảng cáo hoặc liên kết đã đưa bạn đến ứng dụng hoặc trang web. Chúng tôi dùng thông tin này để đo lường hiệu quả quảng cáo và cải thiện dịch vụ; thông tin này không bao gồm tên, số điện thoại hoặc địa chỉ của bạn.",
+      "ads": "Quảng cáo: chúng tôi gửi số điện thoại đăng nhập của bạn ở dạng đã mã hóa (băm) cho Meta (Facebook, Instagram). Meta dùng số này để nhận ra tài khoản của bạn, hiển thị quảng cáo của chúng tôi cho những người tương tự khách hàng hiện tại và ngừng hiển thị các quảng cáo đó cho bạn. Không áp dụng cho tài khoản đã từng đăng ký hoặc đăng nhập trên iPhone. Nếu không muốn tham gia, hãy báo cho chúng tôi bất cứ lúc nào qua “Trung tâm trợ giúp” trong ứng dụng, chúng tôi sẽ xóa số của bạn khỏi danh sách.",
       "referrals": "Giới thiệu: những người bạn đã mời bằng liên kết hoặc mã của bạn, người đã mời bạn, cùng phần thưởng hoặc hoa hồng phát sinh từ đó.",
       "payout": "Tài khoản nhận tiền: khi bạn rút tiền (thu nhập của kỹ thuật viên hoặc hoa hồng giới thiệu), số GCash và tên chủ tài khoản, hoặc tên ngân hàng, tên chủ tài khoản và số tài khoản bạn nhập — chỉ dùng để chuyển tiền cho bạn.",
       "restoreSignIn": "Khôi phục đăng nhập trên điện thoại mới (Android): sau khi bạn đăng nhập, ứng dụng lưu một khóa đăng nhập trong bản sao lưu tài khoản Google của chính bạn; máy chủ của chúng tôi chỉ giữ phần công khai của khóa và một mã nhận dạng cho điện thoại đó. Nếu bạn chuyển sang điện thoại mới và khôi phục từ bản sao lưu Google, ứng dụng sẽ dùng khóa này để tự động đăng nhập lại cho bạn (cả tài khoản số điện thoại và tài khoản Google đều vẫn cần mã xác minh trên điện thoại mới). Khi bạn đăng xuất, khóa sẽ bị xóa khỏi điện thoại đó; nếu tài khoản của bạn bị đóng băng, mọi khóa của tài khoản đều bị thu hồi; các khóa không được sử dụng trong 180 ngày trên điện thoại không còn mở ứng dụng sẽ bị xóa."
@@ -60,13 +61,13 @@
     "push": "Google Firebase Cloud Messaging và Apple Push Notification service — thông báo của ứng dụng.",
     "analytics": "Google Analytics for Firebase — thống kê sử dụng ứng dụng.",
     "crashlytics": "Firebase Crashlytics — báo cáo sự cố ứng dụng (kiểu máy, phiên bản ứng dụng, chi tiết lỗi) để chúng tôi khắc phục sự cố.",
-    "appsflyer": "AppsFlyer — đo lường quảng cáo và liên kết nào mang lại lượt cài đặt ứng dụng và đơn đặt lịch.",
+    "appsflyer": "AppsFlyer: thống kê quảng cáo và liên kết nào mang lại lượt cài đặt và đơn. Trên điện thoại Android, AppsFlyer còn cho Meta biết các bước mở ứng dụng, đăng ký, xem kỹ thuật viên, vào trang đặt lịch và đặt lịch.",
     "meta": "Meta (Meta Pixel trên trang web của chúng tôi) — đo lường quảng cáo nào mang lại đơn đặt lịch trên trang web.",
     "paymongo": "PayMongo — xử lý thanh toán trực tuyến và hoàn tiền của khách hàng, phí nền tảng kỹ thuật viên nộp trực tuyến, và chuyển tiền khi kỹ thuật viên và người giới thiệu rút tiền (về GCash, Maya hoặc tài khoản ngân hàng).",
     "googleTranslate": "Google Dịch (Cloud Translation) — dịch văn bản sang ngôn ngữ ứng dụng của bạn, chỉ dùng trong hai trường hợp: tin nhắn người kia gửi trong cuộc trò chuyện đơn hàng khi bật «Tự động dịch», và đánh giá của khách hàng cùng phần giới thiệu của kỹ thuật viên trên trang hồ sơ kỹ thuật viên (Google nhận diện ngôn ngữ trước, nếu khác ngôn ngữ ứng dụng của bạn thì dịch sang ngôn ngữ của bạn). Chỉ gửi những đoạn văn bản đó, không kèm tên, số điện thoại hay thông tin tài khoản khác; bản dịch được lưu trên máy chủ của chúng tôi, bản dịch tin nhắn được xóa cùng lịch sử trò chuyện.",
     "apple": "Apple — đăng nhập bằng Apple trên iPhone.",
     "anthropic": "Anthropic — trợ lý AI trả lời câu hỏi hỗ trợ (xử lý tin nhắn hỗ trợ bạn gửi và thông tin đơn liên quan).",
-    "metaRecruit": "Meta (Facebook, Instagram): quảng cáo tuyển dụng, dùng số điện thoại đã mã hóa (băm) của kỹ thuật viên để tìm những người tương tự (chỉ tài khoản kỹ thuật viên).",
+    "metaRecruit": "Meta (Facebook, Instagram): quảng cáo. Chúng tôi gửi số điện thoại đăng nhập của bạn ở dạng đã mã hóa (băm) cho Meta. Trên điện thoại Android, qua AppsFlyer, chúng tôi còn cho Meta biết thiết bị này đã mở ứng dụng, đăng ký, xem kỹ thuật viên, vào trang đặt lịch hoặc đặt lịch, kèm mã nhận dạng quảng cáo của thiết bị. Thông tin này dùng để đo hiệu quả quảng cáo, hiển thị quảng cáo cho những người tương tự và ngừng hiển thị các quảng cáo đó cho bạn; không có tên và địa chỉ của bạn. Không gửi số điện thoại của tài khoản đã từng đăng ký hoặc đăng nhập trên iPhone.",
     "intlSms": "Google Firebase và Twilio: mã xác minh qua SMS cho số điện thoại ngoài Philippines. Google lưu các số từng nhận mã để ngăn tin nhắn rác và hành vi lạm dụng."
   },
   "storage": {
