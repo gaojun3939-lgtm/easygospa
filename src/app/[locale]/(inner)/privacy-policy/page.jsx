@@ -57,6 +57,7 @@ export default async function PrivacyPolicyPage({ params }) {
               <li>{t("collect.everyone.messages")}</li>
               <li>{t("collect.everyone.device")}</li>
               <li>{t("collect.everyone.usage")}</li>
+              <li>{t("collect.everyone.ads")}</li>
               <li>{t("collect.everyone.referrals")}</li>
               <li>{t("collect.everyone.payout")}</li>
               {/* 2026-11-07 安卓 0.7.137 换手机恢复登录(谷歌 Restore Credentials),跟 App 隐私政策一字不差,英文为准 */}
