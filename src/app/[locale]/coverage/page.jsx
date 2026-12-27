@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { MapPin } from 'lucide-react';
 import PageShell from '@/components/site/PageShell';
+import { BANNERS } from '@/lib/banners';
 import { AREAS } from '@/components/site/areas';
 import { PageLd } from '@/components/site/JsonLd';
 import { alternatesFor } from '@/i18n/routing';
@@ -24,7 +25,7 @@ export default async function CoveragePage({ params }) {
       pill={t('pill')}
       title={t('title')}
       lead={t('lead')}
-      image="/global/photos/band-living.webp"
+      image={BANNERS.living}
       width="max-w-5xl"
       cta={{ title: t('ctaTitle'), text: t('ctaText'), button: t('ctaButton') }}
     >

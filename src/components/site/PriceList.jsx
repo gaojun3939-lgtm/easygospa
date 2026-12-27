@@ -1,9 +1,11 @@
 import { getTranslations } from 'next-intl/server'
 import { peso, serviceView } from './serviceText'
+import { COVER, photoLoad, photoSet } from '@/lib/photoSet'
 
 // 价目表（价目页用）：一张白卡片，一行一个项目，三档时长三列价格。价格都读后台，不写死（Xendit 审核要一眼看到价格）
-/** @param {{ services?: any[] }} props */
-export default async function PriceList({ services = [] }) {
+// first = 打开就看得到的那一张价目表
+/** @param {{ services?: any[], first?: boolean }} props */
+export default async function PriceList({ services = [], first = false }) {
   const t = await getTranslations('common')
   const tn = await getTranslations('serviceNames')
   const ti = await getTranslations('serviceInfo')
@@ -20,10 +22,10 @@ export default async function PriceList({ services = [] }) {
         {minutes.slice(0, 3).map((m) => <span key={m} className="text-center">{t('minutes', { count: m })}</span>)}
       </div>
       <ul className="divide-y divide-gray-100">
-        {views.map((view) => (
+        {views.map((view, i) => (
           <li key={view.key} className={`px-5 md:px-8 py-5 md:grid ${cols} md:gap-4 md:items-center ${one ? 'max-md:flex max-md:items-center max-md:justify-between max-md:gap-3' : ''}`}>
             <div className={`flex items-center gap-4 md:mb-0 ${one ? 'min-w-0' : 'mb-4'}`}>
-              <img src={view.photo.src} alt={view.photo.alt} className="w-14 h-14 rounded-full object-cover flex-shrink-0" loading="lazy" />
+              <img {...photoLoad(first && i === 0)} {...photoSet(view.photo.src, COVER.small)} src={view.photo.src} alt={view.photo.alt} className="w-14 h-14 rounded-full object-cover flex-shrink-0" />
               <h2 className="font-serif text-lg md:text-xl text-[#0F0F0F]">{view.name}</h2>
             </div>
             <div className={`${one ? 'flex-none min-w-[5.5rem]' : 'grid grid-cols-3 gap-2'} md:contents`}>

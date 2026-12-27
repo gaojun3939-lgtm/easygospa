@@ -10,7 +10,7 @@ import { NEED_ORDER, needOf } from "./site/serviceText";
 // 六个项目一直全部摆出来，每张卡上带「身体需要什么」小标签（放松、肌肉紧绷……）；首页那排卡片点进来带 ?need=，滚到对应那张、加一圈绿边。
 // 旧网址 ?category=massage 照旧显示全部。
 // 12-23 ?need= 改成打开后再读网址：原来用 useSearchParams，整块要等浏览器跑完才出来，搜索引擎直接读的网页里没有项目和价钱。
-export default function ServicesPage({ services = [] }) {
+export default function ServicesPage({ services = [], first = false }) {
   const [target, setTarget] = useState("");
 
   useEffect(() => {
@@ -37,6 +37,7 @@ export default function ServicesPage({ services = [] }) {
             key={service.id || service.name}
             service={service}
             index={i}
+            first={first && i === 0}
             fullText
             need={need}
             anchor={need ? `service-${need}` : undefined}

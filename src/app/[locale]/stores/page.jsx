@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/site/PageShell';
+import { BANNERS } from '@/lib/banners';
 import { STORES, storesByCity } from '@/components/site/stores';
 import { NoStoresYet, StoreCard } from '@/components/site/StoreParts';
 import { PageLd } from '@/components/site/JsonLd';
@@ -26,7 +27,7 @@ export default async function StoresPage({ params }) {
       pill={t('pill')}
       title={t('title')}
       lead={t('lead')}
-      image="/global/photos/band-living.webp"
+      image={BANNERS.living}
       cta={{ title: t('ctaTitle'), text: t('ctaText'), button: t('ctaButton') }}
     >
       <PageLd locale={locale} page="stores" path="/stores" />

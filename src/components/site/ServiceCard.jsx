@@ -6,13 +6,14 @@ import { useTranslations } from 'next-intl'
 import { NEED_ICONS, needOf, peso, serviceView } from './serviceText'
 import { Link } from '@/i18n/navigation'
 import { useGoApp } from './AppButton'
+import { COVER, photoLoad, photoSet } from '@/lib/photoSet'
 
 // 模版的项目卡：上面一张图（右上价格、左下时长），下面名字、介绍、按钮。
 // 模版在按钮上面放了五颗星和 (4.9)——我们没有这个数，换成三档真价格（读后台）。
 // 服务页传 need：名字上面带「身体需要什么」小标签（图标跟首页那排卡片同一套）；anchor 给首页点进来滚到这张用；highlight = 首页点的就是这张，加一圈绿边。
 // row：首页项目区用。手机上（768 以下）整张卡变成 App「选项目」那样的一行：小图、名字、「60–120 分钟 · ₱1,000 起」、右边箭头，
 // 点一行进项目页那一项（11-15 照 .ph「像我们 App」）。描述、三档价格、按钮手机上收起（项目页里都有）。电脑上不变。
-export default function ServiceCard({ service, index = 0, fullText = false, need = '', anchor, highlight = false, row = false }) {
+export default function ServiceCard({ service, index = 0, fullText = false, need = '', anchor, highlight = false, row = false, first: firstPhoto = false }) {
   const t = useTranslations('common')
   const goApp = useGoApp('service')
   const tNeed = useTranslations('services.needs')
@@ -38,7 +39,7 @@ export default function ServiceCard({ service, index = 0, fullText = false, need
       className={`eg-svc ${first ? 'eg-rise ' : ''}group bg-white rounded-3xl overflow-hidden shadow-lg flex flex-col scroll-mt-28 ${highlight ? 'ring-[3px] ring-[#64734F] ring-offset-4 ring-offset-[#FAF7F2] shadow-2xl' : ''}`}
     >
       <div className="eg-svc-img relative h-64 overflow-hidden">
-        <img src={view.photo.src} alt={view.photo.alt} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy" decoding="async" />
+        <img {...photoLoad(firstPhoto)} decoding="async" {...photoSet(view.photo.src, row ? COVER.row : COVER.card)} src={view.photo.src} alt={view.photo.alt} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
         <div className="eg-svc-badge absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         {view.fromPrice ? (
           <div className="eg-svc-badge absolute top-4 right-4 bg-[#64734F] text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg">{t('fromPrice', { price: peso(view.fromPrice) })}</div>

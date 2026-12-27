@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Car, HandCoins, Wallet } from 'lucide-react';
 import PageShell from '@/components/site/PageShell';
+import { BANNERS } from '@/lib/banners';
 import PriceList from '@/components/site/PriceList';
 import CatTabs from '@/components/site/CatTabs';
 import { PageLd } from '@/components/site/JsonLd';
@@ -40,7 +41,7 @@ export default async function PricingPage({ params }) {
       pill={t('pill')}
       title={t('title')}
       lead={t('lead')}
-      image="/global/photos/svc-stone.webp"
+      image={BANNERS.pricing}
       width="max-w-5xl"
       cta={{ title: t('pick'), text: t('foot'), button: tc('bookNow') }}
     >
@@ -51,7 +52,7 @@ export default async function PricingPage({ params }) {
       </div>
       {cats.length ? (
         <CatTabs aria={tb('aria')} tabs={cats.map(({ id, title, price, img, alt, tabPos }) => ({ id, title, price, img, alt, tabPos }))}>
-          {cats.map((cat) => <PriceList key={cat.id} services={cat.services} />)}
+          {cats.map((cat, i) => <PriceList key={cat.id} services={cat.services} first={i === 0} />)}
         </CatTabs>
       ) : <p className="text-center text-gray-600">{t('empty')}</p>}
       {/* 11-12 老板「免小费，这个 夜班费跟车费 算是么？全球站这么写合适么？」→ 价目下面写明马尼拉的车费、夜间费（规矩照服务条款第 3 条和 App 确认页） */}

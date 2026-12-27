@@ -1,6 +1,7 @@
 'use client'
 
 import { Children, useEffect, useRef, useState } from 'react'
+import { COVER, photoLoad, photoSet } from '@/lib/photoSet'
 
 // 「服务项目」「价格」两页最上面的三个带图入口（按摩 / 美容美甲 / 造型），点哪个下面就出哪一类（跟 easygospa.ph「预约和价格」页同一种）。
 // 三类的内容都排在网页里（搜索引擎读得到），没点的先收着；网址后面的 #massage / #beauty / #styling 直接打开那一类，首页大图入口就是这么进来的。
@@ -55,7 +56,7 @@ export default function CatTabs({ tabs, aria, children }) {
             onClick={() => pick(tab.id)}
             onKeyDown={onKeyDown}
           >
-            <img src={tab.img} alt={tab.alt} style={tab.tabPos ? { objectPosition: tab.tabPos } : undefined} />
+            <img {...photoLoad(true)} {...photoSet(tab.img, COVER.tab)} src={tab.img} alt={tab.alt} style={tab.tabPos ? { objectPosition: tab.tabPos } : undefined} />
             <span className="eg-ct-t">{tab.title}</span>
             <span className="eg-ct-s">{tab.price}</span>
           </button>

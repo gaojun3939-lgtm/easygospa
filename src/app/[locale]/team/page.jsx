@@ -1,6 +1,8 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import BrandMark from '@/components/BrandMark';
 import PageShell from '@/components/site/PageShell';
+import { photoLoad } from '@/lib/photoSet'
+import { BANNERS } from '@/lib/banners';
 import { niceName } from '@/components/site/serviceText';
 import { PageLd } from '@/components/site/JsonLd';
 import { alternatesFor } from '@/i18n/routing';
@@ -42,16 +44,16 @@ export default async function TeamPage({ params }) {
       pill={t('pill')}
       title={t('title')}
       lead={t('lead')}
-      image="/global/photos/team-banner.webp"
+      image={BANNERS.team}
       cta={{ title: t('ctaTitle'), text: t('ctaText'), button: t('ctaButton') }}
     >
       <PageLd locale={locale} page="team" path="/team" />
       <div className="grid lg:grid-cols-2 gap-[clamp(1rem,2vw,2.5rem)]">
-        {CARDS.map((card) => (
+        {CARDS.map((card, i) => (
           <div key={card.key} className="group animate-fadeInUp">
             <div className="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 group-hover:-translate-y-2 h-full">
               <div className="relative h-80 overflow-hidden">
-                <img src={typeof card.src === 'function' ? card.src(locale) : card.src} alt={t(`cards.${card.key}.alt`)} className={`w-full h-full object-cover ${card.pos ?? ''} group-hover:scale-110 transition-transform duration-700`} loading="lazy" />
+                <img {...photoLoad(i === 0)} src={typeof card.src === 'function' ? card.src(locale) : card.src} alt={t(`cards.${card.key}.alt`)} className={`w-full h-full object-cover ${card.pos ?? ''} group-hover:scale-110 transition-transform duration-700`} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 <div className={`absolute top-4 ${card.badgeLeft ? 'left-4' : 'right-4'} bg-[#64734F] text-white rounded-full px-3 py-1 flex items-center gap-1`}>
                   <BrandMark size={22} tone="light" />

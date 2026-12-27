@@ -1,6 +1,7 @@
-import { preload } from 'react-dom'
 import BrandMark from '@/components/BrandMark'
 import AppButton from './AppButton'
+import { BannerFirst } from './BannerLoad'
+import { BANNERS } from '@/lib/banners'
 import { nums } from './nums'
 
 // 内页外框（建站模版 serinity 的内页样子）：顶上一条压暗的大图垫在菜单下面，下面小胶囊 + 大标题 + 一段说明，
@@ -19,11 +20,10 @@ export function BottomCta({ title, text, button }) {
   )
 }
 
-export default function PageShell({ pill, title, lead, image = '/global/photos/band-living.webp', cta, width = 'max-w-7xl', titleClass = '', children }) {
-  // 顶上那条大图写在样式里，浏览器要等样式到了才知道去下；这里先说一声
-  preload(image, { as: 'image', fetchPriority: 'high' })
+export default function PageShell({ pill, title, lead, image = BANNERS.living, cta, width = 'max-w-7xl', titleClass = '', children }) {
   return (
     <main className="pt-32 pb-24 bg-gradient-to-b from-[#F8F2EC] to-white min-h-screen relative">
+      <BannerFirst src={image} />
       <span data-nav-over-dark hidden />
       <div style={{ backgroundImage: `url(${image})` }} className="w-full h-80 bg-center bg-cover bg-no-repeat md:bg-fixed -mt-[280px] mb-6" aria-hidden="true">
         <div className="w-full h-full bg-black/70" />

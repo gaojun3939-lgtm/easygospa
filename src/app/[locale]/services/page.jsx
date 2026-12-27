@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ServicesPage from '@/components/ServicesPage'
 import PageShell from '@/components/site/PageShell';
+import { BANNERS } from '@/lib/banners';
 import CatTabs from '@/components/site/CatTabs';
 import { PageLd } from '@/components/site/JsonLd';
 import { peso } from '@/components/site/serviceText';
@@ -45,13 +46,13 @@ export default async function Services({ params }) {
       title={t('title')}
       titleClass="eg-keep"
       lead={t('lead')}
-      image="/global/photos/svc-swedish.webp"
+      image={BANNERS.services}
       cta={{ title: t('ctaTitle'), text: t('ctaText'), button: t('ctaButton') }}
     >
       <PageLd locale={locale} page="services" path="/services" items={await serviceSchema(locale, cats)} />
       {/* 12-23 三大类带图入口，点哪类看哪类；六个按摩项目照旧在「按摩」里 */}
       <CatTabs aria={tb('aria')} tabs={cats.map(({ id, title, price, img, alt, tabPos }) => ({ id, title, price, img, alt, tabPos }))}>
-        {cats.map((cat) => <ServicesPage key={cat.id} services={cat.services}/>)}
+        {cats.map((cat, i) => <ServicesPage key={cat.id} services={cat.services} first={i === 0} />)}
       </CatTabs>
     </PageShell>
   )

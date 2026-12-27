@@ -13,6 +13,7 @@ import TabBar from "@/components/site/TabBar";
 import ChromeGate from "@/components/site/ChromeGate";
 import JsonLd from "@/components/site/JsonLd";
 import SiteCss from "@/components/site/SiteCss";
+import { LaterBanners } from "@/components/site/BannerLoad";
 import { siteSchema } from "@/lib/schema";
 import { routing } from "@/i18n/routing";
 import { localeMetadata } from "@/i18n/localeMetadata";
@@ -61,6 +62,7 @@ export default async function LocaleLayout({
           {/* 12-01 找朋友付付款页 /pay/<链接号> 不放菜单和页脚（ChromeGate） */}
           <ChromeGate>
             <Navbar />
+            <LaterBanners />
           </ChromeGate>
           {children}
           <ChromeGate>

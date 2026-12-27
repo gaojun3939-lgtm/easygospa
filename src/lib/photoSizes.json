@@ -1,0 +1,245 @@
+{
+ "/global/photos/svc-deep.webp": {
+  "base": "/global/photos/sizes/svc-deep-d7edcaea",
+  "widths": [
+   168,
+   252,
+   396,
+   594,
+   768,
+   872,
+   1152
+  ],
+  "w": 1536,
+  "h": 1024
+ },
+ "/global/photos/svc-stone.webp": {
+  "base": "/global/photos/sizes/svc-stone-d45bfec6",
+  "widths": [
+   168,
+   252,
+   396,
+   594,
+   768,
+   872,
+   1152
+  ],
+  "w": 1536,
+  "h": 1024
+ },
+ "/global/photos/svc-aroma.webp": {
+  "base": "/global/photos/sizes/svc-aroma-a8c8309c",
+  "widths": [
+   168,
+   252,
+   396,
+   594,
+   768,
+   872,
+   1152
+  ],
+  "w": 1536,
+  "h": 1024
+ },
+ "/global/photos/svc-shiatsu.webp": {
+  "base": "/global/photos/sizes/svc-shiatsu-fe236b74",
+  "widths": [
+   168,
+   252,
+   396,
+   594,
+   768,
+   872,
+   1152
+  ],
+  "w": 1536,
+  "h": 1024
+ },
+ "/global/photos/svc-swedish.webp": {
+  "base": "/global/photos/sizes/svc-swedish-b12b3a64",
+  "widths": [
+   168,
+   252,
+   396,
+   594,
+   768,
+   872,
+   1152
+  ],
+  "w": 1536,
+  "h": 1024
+ },
+ "/global/photos/svc-thai.webp": {
+  "base": "/global/photos/sizes/svc-thai-a4e7ca92",
+  "widths": [
+   168,
+   252,
+   396,
+   594,
+   768,
+   872,
+   1152
+  ],
+  "w": 1536,
+  "h": 1024
+ },
+ "/global/photos/cat-beauty-1223.webp": {
+  "base": "/global/photos/sizes/cat-beauty-1223-fa138db7",
+  "widths": [
+   112,
+   168,
+   264,
+   396,
+   768
+  ],
+  "w": 1200,
+  "h": 1200
+ },
+ "/global/photos/cat-styling-1223.webp": {
+  "base": "/global/photos/sizes/cat-styling-1223-13fe9133",
+  "widths": [
+   112,
+   168,
+   264,
+   396,
+   768
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ "/global/photos/beauty/bikini-waxing-1222.webp": {
+  "base": "/global/photos/sizes/bikini-waxing-1222-363d5b5d",
+  "widths": [
+   150,
+   225
+  ],
+  "w": 800,
+  "h": 598
+ },
+ "/global/photos/beauty/bridal-makeup-1222.webp": {
+  "base": "/global/photos/sizes/bridal-makeup-1222-e24a9aea",
+  "widths": [
+   141,
+   212
+  ],
+  "w": 800,
+  "h": 635
+ },
+ "/global/photos/beauty/chest-waxing-1222.webp": {
+  "base": "/global/photos/sizes/chest-waxing-1222-e3842b82",
+  "widths": [
+   150,
+   225
+  ],
+  "w": 800,
+  "h": 598
+ },
+ "/global/photos/beauty/event-makeup-1222.webp": {
+  "base": "/global/photos/sizes/event-makeup-1222-3fbede5e",
+  "widths": [
+   150,
+   225
+  ],
+  "w": 800,
+  "h": 598
+ },
+ "/global/photos/beauty/full-arm-waxing-1222.webp": {
+  "base": "/global/photos/sizes/full-arm-waxing-1222-65ef53cb",
+  "widths": [
+   150,
+   225
+  ],
+  "w": 800,
+  "h": 598
+ },
+ "/global/photos/beauty/full-leg-waxing-1222.webp": {
+  "base": "/global/photos/sizes/full-leg-waxing-1222-6c7bbe89",
+  "widths": [
+   150,
+   225
+  ],
+  "w": 800,
+  "h": 598
+ },
+ "/global/photos/beauty/gel-manicure-1222.webp": {
+  "base": "/global/photos/sizes/gel-manicure-1222-93016247",
+  "widths": [
+   150,
+   225
+  ],
+  "w": 800,
+  "h": 598
+ },
+ "/global/photos/beauty/gel-pedicure-1222.webp": {
+  "base": "/global/photos/sizes/gel-pedicure-1222-93cdce9c",
+  "widths": [
+   150,
+   225
+  ],
+  "w": 800,
+  "h": 598
+ },
+ "/global/photos/beauty/haircut-1222.webp": {
+  "base": "/global/photos/sizes/haircut-1222-21bfb0bb",
+  "widths": [
+   150,
+   225
+  ],
+  "w": 800,
+  "h": 598
+ },
+ "/global/photos/beauty/hairstyling-1222.webp": {
+  "base": "/global/photos/sizes/hairstyling-1222-e6012ed0",
+  "widths": [
+   112,
+   168
+  ],
+  "w": 800,
+  "h": 800
+ },
+ "/global/photos/beauty/korean-full-body-scrub-1222.webp": {
+  "base": "/global/photos/sizes/korean-full-body-scrub-1222-235e310a",
+  "widths": [
+   150,
+   225
+  ],
+  "w": 800,
+  "h": 598
+ },
+ "/global/photos/beauty/nail-extensions-1222.webp": {
+  "base": "/global/photos/sizes/nail-extensions-1222-5cf9e69f",
+  "widths": [
+   150,
+   225
+  ],
+  "w": 800,
+  "h": 598
+ },
+ "/global/photos/beauty/photoshoot-makeup-1222.webp": {
+  "base": "/global/photos/sizes/photoshoot-makeup-1222-73ccc5a6",
+  "widths": [
+   150,
+   225
+  ],
+  "w": 800,
+  "h": 598
+ },
+ "/global/photos/beauty/stomach-waxing-1222.webp": {
+  "base": "/global/photos/sizes/stomach-waxing-1222-f0c60797",
+  "widths": [
+   150,
+   225
+  ],
+  "w": 800,
+  "h": 598
+ },
+ "/global/photos/beauty/underarm-waxing-1222.webp": {
+  "base": "/global/photos/sizes/underarm-waxing-1222-a6e0fb98",
+  "widths": [
+   150,
+   225
+  ],
+  "w": 800,
+  "h": 598
+ }
+}

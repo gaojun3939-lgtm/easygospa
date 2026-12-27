@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Clock, Facebook, Instagram, Mail, MapPin, MessageCircle } from 'lucide-react';
 import PageShell from '@/components/site/PageShell';
+import { BANNERS } from '@/lib/banners';
 import ContactForm from '@/components/site/ContactForm';
 import { CONTACT_EMAIL, COMPANY_PHONE, FACEBOOK_URL, INSTAGRAM_URL } from '@/lib/contactConfig';
 import { PageLd } from '@/components/site/JsonLd';
@@ -45,7 +46,7 @@ export default async function Contact({ params }) {
   const strong = 'block text-gray-800 font-medium break-words';
   const note = 'text-sm text-gray-500 mt-1 leading-relaxed';
   return (
-    <PageShell pill={t('eyebrow')} title={t('title')} lead={t('lead')} image="/global/photos/place-condo.webp">
+    <PageShell pill={t('eyebrow')} title={t('title')} lead={t('lead')} image={BANNERS.contact}>
       <PageLd locale={locale} page="contact" path="/contact" />
       <div className="grid lg:grid-cols-2 gap-[clamp(1rem,2vw,2.5rem)] animate-fadeInUp">
         <div className="space-y-6">

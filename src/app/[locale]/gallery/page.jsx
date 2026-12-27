@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/site/PageShell';
+import { BANNERS } from '@/lib/banners';
 import GalleryGrid from '@/components/site/GalleryGrid';
 import { niceName } from '@/components/site/serviceText';
 import { PageLd } from '@/components/site/JsonLd';
@@ -67,7 +68,7 @@ export default async function GalleryPage({ params }) {
       pill={t('pill')}
       title={t('title')}
       lead={t('lead')}
-      image="/global/photos/band-living.webp"
+      image={BANNERS.living}
       cta={{ title: t('ctaTitle'), text: t('ctaText'), button: t('ctaButton') }}
     >
       <PageLd locale={locale} page="gallery" path="/gallery" />
