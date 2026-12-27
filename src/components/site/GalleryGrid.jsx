@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, X } from 'lucide-react'
-import { COVER, photoSet } from '@/lib/photoSet'
+import { COVER, photoLoad, photoSet } from '@/lib/photoSet'
 
 // 相册（建站模版 serinity 的相册页）：分组、三列图，点开大图，左右键翻、Esc 关。
 // 11-11 老板「图集里面的内容有点 不对吧」→ 标题直接写在每张图下面（以前鼠标放上去才出来，手机上看不到）；大图里左右翻跨组连着翻。
@@ -55,7 +55,7 @@ export default function GalleryGrid({ groups, labels }) {
                 >
                   <div className="relative overflow-hidden rounded-3xl bg-white shadow-lg hover:shadow-2xl transition-all duration-500 group-hover:-translate-y-2">
                     <div className={`relative ${group.aspect || 'aspect-[4/3]'} overflow-hidden`}>
-                      <img loading={i ? 'lazy' : undefined} {...photoSet(image.src, COVER.gallery)} src={image.src} alt={image.alt} className={`w-full h-full object-cover ${image.pos || ''} group-hover:scale-110 transition-transform duration-700`} />
+                      <img {...photoLoad(i === 0)} {...photoSet(image.src, COVER.gallery)} src={image.src} alt={image.alt} className={`w-full h-full object-cover ${image.pos || ''} group-hover:scale-110 transition-transform duration-700`} />
                       <div className="absolute top-4 right-4 w-11 h-11 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
                         <ArrowRight className="w-5 h-5 text-[#64734F]" aria-hidden="true" />
                       </div>
