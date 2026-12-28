@@ -164,13 +164,13 @@ export default function Navbar() {
         role="navigation"
         aria-label={t("mainAria")}
       >
-        <div className="max-w-7xl mx-auto px-5 lg:px-8">
-          <div className="flex items-center justify-between gap-4">
-            <Link href="/" className="flex items-center gap-3 group transition-transform hover:scale-105 flex-shrink-0" aria-label={t("homeAria")}>
+        <div className="eg-top max-w-7xl mx-auto px-5 lg:px-8">
+          <div className="eg-top-row flex items-center justify-between gap-4">
+            <Link href="/" className="eg-top-brand flex items-center gap-3 group transition-transform hover:scale-105 flex-shrink-0" aria-label={t("homeAria")}>
               <BrandMark size={42} tone={solid ? "brand" : "light"} />
               <div className="leading-tight">
                 <p className={`font-serif text-lg ${solid ? "text-[#0F0F0F]" : "text-white text-shadow-dark"}`}>EasyGoSpa</p>
-                <p className={`text-[11px] tracking-widest uppercase ${solid ? "text-[#64734F]" : "text-[#DDE6CC] text-shadow-dark"}`}>{t("tagline")}</p>
+                <p className={`eg-top-tag text-[11px] tracking-widest uppercase ${solid ? "text-[#64734F]" : "text-[#DDE6CC] text-shadow-dark"}`}>{t("tagline")}</p>
               </div>
             </Link>
 
@@ -194,7 +194,7 @@ export default function Navbar() {
               <Link
                 href={APP_URL}
                 onClick={getApp}
-                className="bg-[#64734F] text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-full text-sm font-medium hover:bg-[#0F0F0F] transition-all duration-300 hover:scale-105 shadow-lg whitespace-nowrap"
+                className="eg-top-get bg-[#64734F] text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-full text-sm font-medium hover:bg-[#0F0F0F] transition-all duration-300 hover:scale-105 shadow-lg whitespace-nowrap"
               >
                 {t("getApp")}
               </Link>
@@ -214,8 +214,9 @@ export default function Navbar() {
       </nav>
 
       {isMenuOpen && (
-        <div id="mobile-menu" className="fixed inset-0 bg-[#F8F2EC]/95 backdrop-blur-lg z-40 flex flex-col items-center justify-center xl:hidden overflow-y-auto py-24" role="dialog" aria-modal="true" aria-label={t("mobileAria")}>
-          <div className="flex flex-col items-center gap-6">
+        <div id="mobile-menu" className="eg-sheet fixed inset-0 bg-[#F8F2EC]/95 backdrop-blur-lg z-40 flex flex-col items-center xl:hidden overflow-y-auto py-24" role="dialog" aria-modal="true" aria-label={t("mobileAria")}>
+          {/* 上下居中用 my-auto，不用 justify-center：屏幕矮、放不下时，justify-center 会把最上面的「首页」顶到屏幕外，滑也滑不回来（12-29） */}
+          <div className="eg-sheet-in my-auto flex flex-col items-center gap-6">
             {NAV_ITEMS.map((item) => (
               <Link
                 key={item.key}
@@ -231,7 +232,7 @@ export default function Navbar() {
             <Link
               href={APP_URL}
               onClick={getApp}
-              className="mt-4 bg-[#64734F] text-white px-8 py-4 rounded-full text-lg font-medium hover:bg-[#0F0F0F] transition-all duration-300 hover:scale-105 shadow-lg"
+              className="eg-sheet-get mt-4 bg-[#64734F] text-white px-8 py-4 rounded-full text-lg font-medium hover:bg-[#0F0F0F] transition-all duration-300 hover:scale-105 shadow-lg"
             >
               {t("getApp")}
             </Link>

@@ -309,3 +309,34 @@ h1.font-serif, h2.font-serif, h3.font-serif, h4.font-serif, .font-serif.font-bol
   .eg-tab-get svg { width: 18px; height: 18px; }
   html[data-menu="1"] .eg-tabbar { display: none; }
 }
+
+/* 12-29 小屏手机的顶栏和整屏菜单。
+   顶栏：越南文、英文的字长，窄手机上右上角的菜单按钮被挤出屏幕，点不到 → 窄的时候收紧间距（按语言分，字短的语言不动）。
+   菜单：屏幕矮的时候收紧每一行，最好不用滑就看全；「首页」起头的位置让开顶栏。 */
+@media (max-width: 365px) {
+  :is(:lang(vi), :lang(en)) .eg-top-row { gap: 8px; }
+  :is(:lang(vi), :lang(en)) .eg-top-brand { gap: 8px; }
+  :is(:lang(vi), :lang(en)) .eg-top-tag { letter-spacing: .04em; }
+  :is(:lang(vi), :lang(en)) .eg-top-get { padding-left: 12px; padding-right: 12px; }
+}
+@media (max-width: 389px) {
+  :lang(vi) .eg-top-row, :lang(vi) .eg-top-brand { gap: 8px; }
+  :lang(vi) .eg-top-tag { letter-spacing: .04em; }
+  :lang(vi) .eg-top-get { padding-left: 12px; padding-right: 12px; }
+}
+@media (max-width: 352px) {
+  :is(:lang(vi), :lang(en)) .eg-top { padding-left: 12px; padding-right: 12px; }
+  :is(:lang(vi), :lang(en)) .eg-top-brand > span { width: 34px !important; height: 16px !important; }
+  :is(:lang(vi), :lang(en)) .eg-top-tag { font-size: 10px; letter-spacing: 0; }
+  :is(:lang(vi), :lang(en)) .eg-top-get { padding-left: 10px; padding-right: 10px; font-size: 13px; }
+  .eg-top-row { gap: 8px; }
+  .eg-tabbar { left: 8px; right: 8px; }
+  .eg-tab-get { gap: 4px; padding: 0 11px; font-size: 13px; }
+}
+@media (max-height: 783px) {
+  .eg-sheet { padding-top: 88px; padding-bottom: 20px; }
+  .eg-sheet-in { gap: clamp(4px, calc((100vh - 508px) / 8), 24px); gap: clamp(4px, calc((100dvh - 508px) / 8), 24px); }
+}
+@media (max-height: 620px) {
+  .eg-sheet [data-lang-menu] a { padding-top: 6px; padding-bottom: 6px; }
+}

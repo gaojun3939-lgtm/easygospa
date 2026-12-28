@@ -104,8 +104,8 @@ function Badge({ kind, live, href, qrSvg, scan, small }) {
     <>
       <Logo />
       <span className="flex flex-col leading-none whitespace-nowrap min-w-0">
-        <span className="text-[9px] md:text-[10px] tracking-[0.03em] mb-1">{small}</span>
-        <span className="text-[18px] md:text-[20px] font-semibold tracking-[-0.01em]">{apple ? 'App Store' : 'Google Play'}</span>
+        <span className="text-[9px] md:text-[10px] tracking-[0.03em] max-[345px]:tracking-[-0.01em] mb-1">{small}</span>
+        <span className="text-[18px] max-[345px]:text-[15px] md:text-[20px] font-semibold tracking-[-0.01em]">{apple ? 'App Store' : 'Google Play'}</span>
       </span>
     </>
   )
@@ -177,7 +177,7 @@ export default function Hero({ onPlay, onApple, playHref, appleHref, qrSvg }) {
                   type="button"
                   onClick={() => jumpTo(i)}
                   aria-current={shown === i ? 'step' : undefined}
-                  className={`flex flex-col items-stretch gap-2 pt-2.5 pb-1.5 text-left text-[12px] md:text-[13px] font-medium tracking-[0.02em] cursor-pointer transition-colors duration-300 ${shown === i ? 'text-white' : 'text-white/60 hover:text-white/85'}`}
+                  className={`flex flex-col items-stretch gap-2 pt-2.5 pb-1.5 text-left text-[12px] max-[345px]:text-[10px] md:text-[13px] font-medium tracking-[0.02em] cursor-pointer transition-colors duration-300 ${shown === i ? 'text-white' : 'text-white/60 hover:text-white/85'}`}
                 >
                   <span className="relative h-[3px] rounded-[3px] bg-white/30 overflow-hidden">
                     {/* 起始宽度写在 style 里（Tailwind 的 scale-x-0 用的是另一个属性，会把后面的进度盖成 0） */}
