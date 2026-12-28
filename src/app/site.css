@@ -340,3 +340,9 @@ h1.font-serif, h2.font-serif, h3.font-serif, h4.font-serif, .font-serif.font-bol
 @media (max-height: 620px) {
   .eg-sheet [data-lang-menu] a { padding-top: 6px; padding-bottom: 6px; }
 }
+
+/* 手机首屏衬字的暗色：从首屏底一直盖到小字上面，再往上淡出 29% 屏高。标题一行还是四行、屏幕高还是矮，字背后都一样暗 */
+.eg-hero-shade { position: absolute; left: 50%; bottom: -96px; width: 100vw; margin-left: -50vw; top: -30vh; background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, .65) 29vh, rgba(0, 0, 0, .9)); pointer-events: none; }
+@supports (height: 1svh) {
+  .eg-hero-shade { top: -30svh; background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, .65) 29svh, rgba(0, 0, 0, .9)); }
+}

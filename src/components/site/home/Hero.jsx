@@ -153,13 +153,14 @@ export default function Hero({ onPlay, onApple, playHref, appleHref, qrSvg }) {
       <div className="absolute inset-0 hidden md:block bg-gradient-to-t from-black/75 via-black/25 via-30% to-transparent to-55%" aria-hidden="true" />
       {/* 顶上一条压暗：开场片推镜头最后一秒手机顶到菜单下面，白屏衬白字看不清（大厂视频首屏都有这一条） */}
       <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/55 to-transparent" aria-hidden="true" />
-      {/* 手机上字压在 Mia 的米白制服上，要压得更暗才看得清（11-11 加了小字和进度条，字块变高，压暗往上延到 78%） */}
-      <div className="absolute inset-0 md:hidden bg-gradient-to-t from-black/90 via-black/65 via-45% to-transparent to-78%" aria-hidden="true" />
 
       {/* 底下留出圆章的位置：圆章压在首屏下沿正中，往上露出 70 / 80 / 90 像素（手机 / 平板 / 电脑），进度条和暂停键不能被它盖住 */}
       <div className="relative z-10 h-full max-w-7xl mx-auto px-5 sm:px-8 flex items-end pb-24 md:pb-[100px] lg:pb-[108px]">
         {/* 用样式浮上来（globals.css 的 eg-rise），不等程序：慢手机上大标题和下载按钮以前要到第 5–6 秒才出来（12-25） */}
-        <div style={{ animationDuration: '0.9s' }} className="eg-rise w-full md:max-w-[640px]">
+        {/* 手机上衬字的暗色跟着字块走（样式 eg-hero-shade）：以前按首屏高度算死，矮屏、标题行数多的语言字往上长、暗色跟不上，压在白底画面上看不清（12-29） */}
+        <div className="eg-hero-text relative w-full md:max-w-[640px]">
+        <div className="eg-hero-shade md:hidden" aria-hidden="true" />
+        <div style={{ animationDuration: '0.9s' }} className="eg-rise relative">
           <p className="eg-hero-eyebrow text-white/80 mb-3.5">{t('available')}</p>
           <h1 className="eg-hero-title text-white">
             {t('title1')}<br />{t('title2')}
@@ -202,6 +203,7 @@ export default function Hero({ onPlay, onApple, playHref, appleHref, qrSvg }) {
               )}
             </button>
           </div>
+        </div>
         </div>
       </div>
     </section>
