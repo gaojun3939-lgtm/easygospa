@@ -49,7 +49,8 @@ export default async function Contact({ params }) {
     <PageShell pill={t('eyebrow')} title={t('title')} lead={t('lead')} image={BANNERS.contact}>
       <PageLd locale={locale} page="contact" path="/contact" />
       <div className="grid lg:grid-cols-2 gap-[clamp(1rem,2vw,2.5rem)] animate-fadeInUp">
-        <div className="space-y-6">
+        {/* min-w-0：苹果浏览器按下拉框里最长那项算宽，最窄的手机上整页会左右晃（12-29） */}
+        <div className="min-w-0 space-y-6">
           <InfoCard icon={MapPin} title={t('area.title')}>
             <b className={strong}>{t('area.value')}</b>
             <p className={note}>{t('area.note')}</p>
@@ -74,7 +75,7 @@ export default async function Contact({ params }) {
             </div>
           </div>
         </div>
-        <div className="bg-white rounded-3xl p-6 md:p-10 shadow-lg self-start">
+        <div className="min-w-0 bg-white rounded-3xl p-6 md:p-10 shadow-lg self-start">
           <ContactForm groups={groups} />
         </div>
       </div>

@@ -2062,3 +2062,24 @@ html:not(:lang(zh)):not(:lang(ko)) .bk5-h1 { text-wrap: balance; }
 .bk5-letter p { margin: 0 0 12px; }
 .bk5-letter-sign { margin: 22px 0 0 !important; color: var(--brand-deep); text-align: right; }
 @media (min-width: 900px) { .bk5-letter { padding: 52px 60px 44px; font-size: 20px; } }
+
+/* 窄屏手机（12-29）：商店按钮的字挤出黑框、第一屏金色标签比屏幕宽、底栏「怎么约」没显示全 */
+@media (max-width: 374px) {
+  .badge { gap: 6px; padding: 0 8px; }
+  .badge svg { width: 20px; }
+  .badge-small { letter-spacing: 0; }
+  .badge-big { font-size: 16px; }
+  .bk5-hero .jhire-badge { padding: 7px 12px 7px 10px; font-size: 12.5px; letter-spacing: 0; }
+}
+@media (max-width: 379px) {
+  .eg-tab { flex: 1 1 auto; } /* 三格按字的长短分宽窄，不平分 */
+}
+@media (max-width: 352px) {
+  .eg-tabbar { left: 8px; right: 8px; }
+  .eg-tab-get { gap: 4px; padding: 0 11px; font-size: 13px; }
+}
+@media (max-width: 345px) {
+  .badge-small { font-size: 8px; }
+  .badge-big { font-size: 14px; }
+  .brand-tag { letter-spacing: 0.04em; white-space: nowrap; }
+}

@@ -178,7 +178,7 @@ h1.font-serif, h2.font-serif, h3.font-serif, h4.font-serif, .font-serif.font-bol
   .eg-why-item p:last-child { font-size: 13px; line-height: 1.5; }
 
   /* 上门 / 到店：横着滑的两张小卡 */
-  .eg-ways { display: flex !important; gap: 12px !important; margin: 0 -16px; padding: 0 16px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .eg-ways { display: flex !important; gap: 12px !important; margin: 0 -16px; padding: 0 16px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; scrollbar-width: none; }
   .eg-ways::-webkit-scrollbar { display: none; }
   .eg-way { flex: 0 0 260px; scroll-snap-align: start; border-radius: 20px !important; box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.08) !important; }
   .eg-way-img { aspect-ratio: auto !important; height: 140px; }
@@ -332,6 +332,10 @@ h1.font-serif, h2.font-serif, h3.font-serif, h4.font-serif, .font-serif.font-bol
   .eg-top-row { gap: 8px; }
   .eg-tabbar { left: 8px; right: 8px; }
   .eg-tab-get { gap: 4px; padding: 0 11px; font-size: 13px; }
+}
+/* 底栏三格按字的长短分宽窄（平分时「How to book」「ご予約の流れ」这种长的没显示全） */
+@media (max-width: 379px) {
+  .eg-tab { flex: 1 1 auto; }
 }
 @media (max-height: 783px) {
   .eg-sheet { padding-top: 88px; padding-bottom: 20px; }
