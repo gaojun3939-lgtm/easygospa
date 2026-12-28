@@ -70,7 +70,7 @@ export default async function Footer() {
           <div>
             <h2 className="font-serif text-lg mb-6 text-[#C9D4B4]">{t('contactTitle')}</h2>
             <address className="space-y-4 text-sm flex flex-col items-center md:items-start not-italic">
-              <div className="flex items-start gap-3"><Globe className={iconCls} aria-hidden="true" /><a href="https://www.easygospa.com/" className={linkCls}>www.easygospa.com</a></div>
+              <div className="flex items-start gap-3"><Globe className={iconCls} aria-hidden="true" /><Link href="/" prefetch={false} className={linkCls}>www.easygospa.com</Link></div>
               <div className="flex items-start gap-3"><MapPin className={iconCls} aria-hidden="true" /><span className="text-gray-300 leading-[1.618]">{t('serviceArea')}<br />{t('selectedAreas')}</span></div>
               <div className="flex items-start gap-3"><Phone className={iconCls} aria-hidden="true" /><a href={`tel:${COMPANY_PHONE.replace(/\s/g, '')}`} className={linkCls}>{t('phone', { phone: COMPANY_PHONE })}</a></div>
               <div className="flex items-start gap-3"><MessageCircle className={iconCls} aria-hidden="true" /><a href={whatsappLink(WHATSAPP_TEXT)} target="_blank" rel="noreferrer" className={linkCls}>{t('whatsapp', { phone: COMPANY_PHONE })}</a></div>

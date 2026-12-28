@@ -1,9 +1,10 @@
 "use client"
 import { Check, Globe, MapPin, X, Menu } from "lucide-react";
 import React from 'react'
+import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
-import { LANGUAGES } from "@/i18n/routing";
+import { LANGUAGES, localePath } from "@/i18n/routing";
 import BrandMark from "@/components/BrandMark";
 import { isInvitePath } from "@/lib/invite.mjs";
 import { onPhone, useGoApp } from "@/components/site/AppButton";
@@ -40,6 +41,9 @@ const NAV_ITEMS = [
 // 2026-11-10 老板「为什么官网没有 app 下载的介绍」→ 11-11 老板「官网顶部显示的就说 app」：
 // 右上角的主按钮从「预约」换成「下载 App」，指到首页下载横幅；菜单里原来那个「下载 App」就不重复放了。
 const APP_URL = "/#app";
+// 12-29 查出谷歌从英文首页顺着链接只走得到 11 页：语言菜单点开才有链接，另外六种语言的页没有一条链接通过去。
+// 所以给搜索引擎收的这几页（跟 /sitemap.xml 同一批），语言菜单一直放在网页里，没点开时藏着；别的页（查单、邀请、付款、找不到）照旧点开才有。
+const LISTED = /^\/(?:(?:services|pricing|gallery|team|coverage|contact|sitemap|terms-of-service|privacy-policy)|stores(?:\/[^/]+)?)?$/;
 
 const openBooking = () => window.dispatchEvent(new CustomEvent("open-booking-modal"));
 // 11-12 老板「下单链接啥的全部到app」→ 右上角和手机菜单里的「我的订单」去掉（订单在 App 里看）
@@ -71,7 +75,7 @@ export default function Navbar() {
   const rest = new URLSearchParams(isLangOpen || isMenuOpen ? window.location.search : "");
   rest.delete("l");
   const query = rest.toString();
-  const here = query ? `${pathname}?${query}` : pathname;
+  const here = (code) => `${localePath(code, pathname)}${query ? `?${query}` : ""}`; // 直接写到位，英文不再绕 /en 跳一次
   const current = LANGUAGES.find((lang) => lang.code === locale) || LANGUAGES[0];
 
   React.useEffect(() => {
@@ -102,6 +106,7 @@ export default function Navbar() {
   const isActive = (url) => pathname === url;
   const linkColor = (url) => (isActive(url) ? (solid ? "text-[#55633F]" : "text-[#DDE6CC]") : solid ? "text-[#0F0F0F]" : "text-white text-shadow-dark");
 
+  // 手机整屏菜单里往上弹（12-29：原来往下弹，韩文、越南文、泰文掉到屏幕外面，不往下滑看不到）
   const languageMenu = (inSheet = false) => (
     <div className="relative" data-lang-menu>
       <button
@@ -115,8 +120,8 @@ export default function Navbar() {
         <span translate="no">{inSheet ? current.label : current.short}</span>
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
-      {isLangOpen ? (
-        <div className={`absolute ${inSheet ? "left-1/2 -translate-x-1/2" : "right-0"} top-full mt-2 w-60 rounded-2xl bg-white shadow-2xl border border-black/5 p-2 z-[70] text-left`}>
+      {isLangOpen || (!inSheet && LISTED.test(pathname)) ? (
+        <div hidden={!isLangOpen} className={`absolute ${inSheet ? "left-1/2 -translate-x-1/2 bottom-full mb-2" : "right-0 top-full mt-2"} w-60 rounded-2xl bg-white shadow-2xl border border-black/5 p-2 z-[70] text-left`}>
           {SHOW_REGION_MENU ? (
             <>
               <p className="px-3 pt-2 pb-1 text-[11px] uppercase tracking-widest text-gray-400">{t("region")}</p>
@@ -132,10 +137,10 @@ export default function Navbar() {
           )}
           <p className="px-3 pt-2 pb-1 text-[11px] uppercase tracking-widest text-gray-400">{t("language")}</p>
           {LANGUAGES.map((lang) => (
-            <Link
+            <NextLink
               key={lang.code}
-              href={here}
-              locale={lang.code}
+              href={here(lang.code)}
+              prefetch={false}
               hrefLang={lang.hreflang}
               lang={lang.hreflang}
               aria-current={lang.code === locale ? "true" : undefined}
@@ -144,7 +149,7 @@ export default function Navbar() {
             >
               <span translate="no">{lang.label}</span>
               {lang.code === locale ? <Check className="w-4 h-4" aria-hidden="true" /> : null}
-            </Link>
+            </NextLink>
           ))}
         </div>
       ) : null}
