@@ -31,7 +31,7 @@ export default function QuickCard({ fromPrice }) {
         {NEED_ORDER.map((need) => {
           const Icon = NEED_ICONS[need]
           return (
-            <Link key={need} href={`/services?need=${need}`} className="eg-chip">
+            <Link key={need} href={`/services#service-${need}`} className="eg-chip">
               <Icon aria-hidden="true" />
               {tn(need)}
             </Link>

@@ -54,7 +54,7 @@ export default function Journeys() {
             {[...NEED_ORDER, ...NEED_ORDER].map((need, i) => {
               const style = STYLE[need]
               return (
-                <Link key={`${need}-${i}`} href={`/services?need=${need}`} className="eg-need flex-shrink-0 w-72 sm:w-80 group" aria-hidden={i >= NEED_ORDER.length ? 'true' : undefined} tabIndex={i >= NEED_ORDER.length ? -1 : undefined}>
+                <Link key={`${need}-${i}`} href={`/services#service-${need}`} className="eg-need flex-shrink-0 w-72 sm:w-80 group" aria-hidden={i >= NEED_ORDER.length ? 'true' : undefined} tabIndex={i >= NEED_ORDER.length ? -1 : undefined}>
                   <div className="relative overflow-hidden bg-[#171A17] rounded-3xl p-6 h-full flex flex-col hover:shadow-xl transition-all duration-500 group-hover:-translate-y-2 min-h-[340px]">
                     <img src={style.photo} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/5" aria-hidden="true" />

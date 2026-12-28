@@ -85,7 +85,7 @@ export default function ServiceCard({ service, index = 0, fullText = false, need
       {row ? (
         <>
           <span className="eg-svc-go" aria-hidden="true"><ChevronRight /></span>
-          <Link href={(need || needOf(service?.name)) ? `/services?need=${need || needOf(service?.name)}` : '/services'} className="eg-svc-link" aria-label={view.name} />
+          <Link href={(need || needOf(service?.name)) ? `/services#service-${need || needOf(service?.name)}` : '/services'} className="eg-svc-link" aria-label={view.name} />
         </>
       ) : null}
     </motion.div>

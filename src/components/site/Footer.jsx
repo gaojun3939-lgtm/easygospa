@@ -110,10 +110,10 @@ export default async function Footer() {
             {t('philippines')} <a href="https://easygospa.ph/" className="underline hover:text-[#C9D4B4]">easygospa.ph</a>
           </p>
           <nav aria-label={t('legalAria')} className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-            <Link href="/sitemap" className="text-gray-400 hover:text-[#C9D4B4] transition-colors duration-300">{t('sitemap')}</Link>
-            <Link href="/privacy-policy" className="text-gray-400 hover:text-[#C9D4B4] transition-colors duration-300">{t('privacy')}</Link>
-            <Link href="/terms-of-service" className="text-gray-400 hover:text-[#C9D4B4] transition-colors duration-300">{t('terms')}</Link>
-            <Link href="/terms-of-service#refunds" className="text-gray-400 hover:text-[#C9D4B4] transition-colors duration-300">{t('refund')}</Link>
+            <Link href="/sitemap" prefetch={false} className="text-gray-400 hover:text-[#C9D4B4] transition-colors duration-300">{t('sitemap')}</Link>
+            <Link href="/privacy-policy" prefetch={false} className="text-gray-400 hover:text-[#C9D4B4] transition-colors duration-300">{t('privacy')}</Link>
+            <Link href="/terms-of-service" prefetch={false} className="text-gray-400 hover:text-[#C9D4B4] transition-colors duration-300">{t('terms')}</Link>
+            <Link href="/terms-of-service#refunds" prefetch={false} className="text-gray-400 hover:text-[#C9D4B4] transition-colors duration-300">{t('refund')}</Link>
           </nav>
         </div>
       </div>
