@@ -52,11 +52,11 @@ export async function loadServiceCats(locale) {
   }));
 }
 
-/** 60 分钟按摩里最便宜的一档（首页大图、标题和简介里的「多少钱起」）；没有就回 null */
-export function massageFrom(cats) {
+/** 按摩这个时长最便宜的一档，不写就是 60 分钟（首页大图、标题和简介里的「多少钱起」）；没有就回 null */
+export function massageFrom(cats, minutes = 60) {
   const prices = (cats.find((cat) => cat.id === 'massage')?.services || [])
     .flatMap((s) => s.durationOptions || [])
-    .filter((o) => Number(o.durationMinutes) === 60)
+    .filter((o) => Number(o.durationMinutes) === minutes)
     .map((o) => Number(o.price))
     .filter((p) => p > 0);
   return prices.length ? Math.min(...prices) : null;

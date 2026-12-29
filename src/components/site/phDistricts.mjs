@@ -1,12 +1,13 @@
 // 页脚那一排城区链接，链到菲律宾本地站 easygospa.ph 的城区页（2026-12-02 老板在窗口 8 定「加，交窗口 5」）。
-// 网址尾巴和七种语言的区名都照窗口 8 给的那份单子，顺序一一对应。简体、繁体都链 /zh（.ph 没有繁体）。
+// 网址尾巴和七种语言的区名都照窗口 8 给的那份单子，顺序一一对应。繁体链 /zh-tw（12-29 起，.ph 有繁体了）。
+// 「服务范围」页那 29 个城市链接也从这里拿网址（phCityHref），链接文字在 messages/<语言>/coverage.json 的 cities。
 const SLUGS = [
   'makati', 'bgc-taguig', 'pasay', 'manila', 'mandaluyong', 'pasig',
   'quezon-city', 'paranaque', 'san-juan', 'pateros', 'marikina', 'las-pinas',
   'muntinlupa', 'caloocan', 'malabon', 'navotas', 'valenzuela',
 ]
 
-const PREFIX = { en: '', 'zh-Hans': '/zh', 'zh-Hant': '/zh', ja: '/ja', ko: '/ko', vi: '/vi', th: '/th' }
+const PREFIX = { en: '', 'zh-Hans': '/zh', 'zh-Hant': '/zh-tw', ja: '/ja', ko: '/ko', vi: '/vi', th: '/th' }
 
 const NAMES = {
   en: [
@@ -43,8 +44,10 @@ const NAMES = {
 // 越南文的区名跟英文一样
 NAMES.vi = NAMES.en
 
+/** easygospa.ph 上这个城市的「上门按摩」页，跟当前语言走 */
+export const phCityHref = (locale, slug) => `https://easygospa.ph${PREFIX[locale] ?? ''}/home-service-massage/${slug}`
+
 export function phDistricts(locale) {
   const names = NAMES[locale] || NAMES.en
-  const prefix = PREFIX[locale] ?? ''
-  return SLUGS.map((slug, i) => ({ slug, name: names[i], href: `https://easygospa.ph${prefix}/home-service-massage/${slug}` }))
+  return SLUGS.map((slug, i) => ({ slug, name: names[i], href: phCityHref(locale, slug) }))
 }
