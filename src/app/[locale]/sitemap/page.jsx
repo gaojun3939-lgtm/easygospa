@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import PageShell from "@/components/site/PageShell";
 import { PageLd } from "@/components/site/JsonLd";
 import { alternatesFor } from "@/i18n/routing";
+import { shareMeta } from "@/i18n/shareMeta";
 import { loadServiceCats } from "@/lib/serviceCats";
 import { niceName } from "@/components/site/serviceText";
 
@@ -31,7 +32,7 @@ export const revalidate = 60;
 export async function generateMetadata({ params }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta.sitemap" });
-  return { title: t("title"), description: t("description"), alternates: alternatesFor(locale, "/sitemap") };
+  return { title: t("title"), description: t("description"), alternates: alternatesFor(locale, "/sitemap"), ...shareMeta(locale, "/sitemap", t("title"), t("description")) };
 }
 
 export default async function Sitemap({ params }) {

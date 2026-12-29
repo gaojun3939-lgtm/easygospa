@@ -33,12 +33,19 @@ export default function ContactForm({ groups }) {
     if (!form.phone.trim()) next.phone = t('errors.phone');
     if (!form.message.trim()) next.message = t('errors.message');
     setErrors(next);
-    return Object.keys(next).length === 0;
+    return Object.keys(next)[0]; // 第一个没填对的格子
   };
 
   const submit = (e) => {
     e.preventDefault();
-    if (!check()) return;
+    const first = check();
+    if (first) {
+      // 手机上表单比屏幕高，提示可能在屏幕外、看着像点了没反应：光标跳到没填对的格子，并滚到屏幕中间
+      const el = e.currentTarget.elements[first];
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ block: 'center' });
+      return;
+    }
     const lines = [
       'New message from EasyGoSpa website:',
       `Name: ${form.firstName} ${form.lastName}`.trim(),
@@ -53,8 +60,9 @@ export default function ContactForm({ groups }) {
   };
 
   const field = (name) => `w-full px-4 py-3 rounded-xl border bg-white focus:outline-none focus:ring-2 focus:ring-[#64734F]/40 transition-all duration-300 ${errors[name] ? 'border-red-400' : 'border-gray-200 focus:border-[#64734F]'}`;
+  const wrong = (name) => ({ 'aria-invalid': !!errors[name], 'aria-describedby': errors[name] ? `${name}-error` : undefined });
   const label = "block text-sm font-medium text-gray-700 mb-2";
-  const err = (name) => (errors[name] ? <p className="text-red-500 text-sm mt-1">{errors[name]}</p> : null);
+  const err = (name) => (errors[name] ? <p id={`${name}-error`} className="text-red-500 text-sm mt-1">{errors[name]}</p> : null);
 
   if (done) {
     return (
@@ -74,23 +82,23 @@ export default function ContactForm({ groups }) {
         <div className="grid md:grid-cols-2 gap-6">
           <div>
             <label htmlFor="firstName" className={label}>{t('form.firstName')}</label>
-            <input type="text" id="firstName" name="firstName" value={form.firstName} onChange={change} placeholder={t('form.firstNamePlaceholder')} className={field('firstName')} />
+            <input type="text" id="firstName" name="firstName" value={form.firstName} onChange={change} placeholder={t('form.firstNamePlaceholder')} autoComplete="given-name" {...wrong('firstName')} className={field('firstName')} />
             {err('firstName')}
           </div>
           <div>
             <label htmlFor="lastName" className={label}>{t('form.lastName')}</label>
-            <input type="text" id="lastName" name="lastName" value={form.lastName} onChange={change} placeholder={t('form.lastNamePlaceholder')} className={field('lastName')} />
+            <input type="text" id="lastName" name="lastName" value={form.lastName} onChange={change} placeholder={t('form.lastNamePlaceholder')} autoComplete="family-name" {...wrong('lastName')} className={field('lastName')} />
             {err('lastName')}
           </div>
         </div>
         <div>
           <label htmlFor="email" className={label}>{t('form.email')}</label>
-          <input type="email" id="email" name="email" value={form.email} onChange={change} placeholder="your@email.com" className={field('email')} />
+          <input type="email" id="email" name="email" value={form.email} onChange={change} placeholder="your@email.com" autoComplete="email" {...wrong('email')} className={field('email')} />
           {err('email')}
         </div>
         <div>
           <label htmlFor="phone" className={label}>{t('form.phone')}</label>
-          <input type="tel" id="phone" name="phone" value={form.phone} onChange={change} placeholder="+63 9XX XXX XXXX" className={field('phone')} />
+          <input type="tel" id="phone" name="phone" value={form.phone} onChange={change} placeholder="+63 9XX XXX XXXX" autoComplete="tel" {...wrong('phone')} className={field('phone')} />
           {err('phone')}
         </div>
         <div>
@@ -108,7 +116,7 @@ export default function ContactForm({ groups }) {
         </div>
         <div>
           <label htmlFor="message" className={label}>{t('form.message')}</label>
-          <textarea id="message" name="message" rows={4} value={form.message} onChange={change} placeholder={t('form.messagePlaceholder')} className={`${field('message')} resize-none`} />
+          <textarea id="message" name="message" rows={4} value={form.message} onChange={change} placeholder={t('form.messagePlaceholder')} {...wrong('message')} className={`${field('message')} resize-none`} />
           {err('message')}
         </div>
         <button type="submit" className="w-full bg-[#64734F] text-white py-4 rounded-full font-medium hover:bg-[#55633F] transition-all duration-300 shadow-lg flex items-center justify-center gap-2">

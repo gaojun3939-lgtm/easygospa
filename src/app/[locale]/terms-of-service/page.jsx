@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CONTACT_EMAIL, COMPANY_PHONE } from "@/lib/contactConfig";
 import { PageLd } from "@/components/site/JsonLd";
 import { alternatesFor } from "@/i18n/routing";
+import { shareMeta } from "@/i18n/shareMeta";
 
 // 2026-11-09 多语言：文字在 src/messages/<语言>/terms.json，英文那份一字不许改（谷歌、苹果、收款方看的就是它）。
 // 不是英文的页面在「Last updated」下面多一行小字：这是翻译，跟英文有出入以英文为准。
@@ -18,6 +19,7 @@ export async function generateMetadata({ params }) {
     title: t("title"),
     description: t("metaDescription", { brand: BRAND }),
     alternates: alternatesFor(locale, "/terms-of-service"),
+    ...shareMeta(locale, "/terms-of-service", t("title"), t("metaDescription", { brand: BRAND })),
   };
 }
 

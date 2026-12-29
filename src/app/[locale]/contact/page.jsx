@@ -6,6 +6,7 @@ import ContactForm from '@/components/site/ContactForm';
 import { CONTACT_EMAIL, COMPANY_PHONE, FACEBOOK_URL, INSTAGRAM_URL } from '@/lib/contactConfig';
 import { PageLd } from '@/components/site/JsonLd';
 import { alternatesFor } from '@/i18n/routing';
+import { shareMeta } from '@/i18n/shareMeta';
 import { loadServiceCats } from '@/lib/serviceCats';
 import { niceName } from '@/components/site/serviceText';
 
@@ -16,7 +17,8 @@ export const revalidate = 60;
 export async function generateMetadata({ params }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'meta.contact' });
-  return { title: t('title'), description: t('description', { phone: COMPANY_PHONE, email: CONTACT_EMAIL }), alternates: alternatesFor(locale, '/contact') };
+  const description = t('description', { phone: COMPANY_PHONE, email: CONTACT_EMAIL });
+  return { title: t('title'), description, alternates: alternatesFor(locale, '/contact'), ...shareMeta(locale, '/contact', t('title'), description) };
 }
 
 function InfoCard({ icon: Icon, title, children }) {

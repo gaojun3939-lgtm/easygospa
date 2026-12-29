@@ -6,6 +6,7 @@ import { BANNERS } from '@/lib/banners';
 import { niceName } from '@/components/site/serviceText';
 import { PageLd } from '@/components/site/JsonLd';
 import { alternatesFor } from '@/i18n/routing';
+import { shareMeta } from '@/i18n/shareMeta';
 
 // 技师页（建站模版 serinity 的「Our Team」；2026-11-10 老板「不要删减页面」放回来）。
 // 模版是四个编出来的员工（名字、照片、从业年数）——我们不编人。四张卡讲的是每位技师都一样的四件事（培训、实名、到达进度、评分），真人真照在下单窗口里自己挑。
@@ -30,7 +31,7 @@ export const revalidate = 86400; // 每天重排一次：页脚年份跨年自�
 export async function generateMetadata({ params }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'team' });
-  return { title: t('metaTitle'), description: t('metaDescription'), alternates: alternatesFor(locale, '/team') };
+  return { title: t('metaTitle'), description: t('metaDescription'), alternates: alternatesFor(locale, '/team'), ...shareMeta(locale, '/team', t('metaTitle'), t('metaDescription')) };
 }
 
 export default async function TeamPage({ params }) {

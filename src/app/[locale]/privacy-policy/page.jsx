@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CONTACT_EMAIL, COMPANY_PHONE } from "@/lib/contactConfig";
 import { PageLd } from "@/components/site/JsonLd";
 import { alternatesFor } from "@/i18n/routing";
+import { shareMeta } from "@/i18n/shareMeta";
 
 // 2026-10-19：跟 App 里「条款与政策 › 隐私政策」对齐（D:\APP\src\content\helpArticles.ts，英文为准）。
 // 2026-10-27：老板逐句批了 App 隐私政策的补充（10-18 以后新功能：提现账户、推荐有奖、紧急联系人、客服对话、信用分、钱包），
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }) {
     title: t("title"),
     description: t("metaDescription", { brand: BRAND }),
     alternates: alternatesFor(locale, "/privacy-policy"),
+    ...shareMeta(locale, "/privacy-policy", t("title"), t("metaDescription", { brand: BRAND })),
   };
 }
 

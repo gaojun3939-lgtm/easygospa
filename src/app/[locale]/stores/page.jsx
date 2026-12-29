@@ -5,6 +5,7 @@ import { STORES, storesByCity } from '@/components/site/stores';
 import { NoStoresYet, StoreCard } from '@/components/site/StoreParts';
 import { PageLd } from '@/components/site/JsonLd';
 import { alternatesFor } from '@/i18n/routing';
+import { shareMeta } from '@/i18n/shareMeta';
 
 export const revalidate = 86400; // 每天重排一次：页脚年份跨年自己变（lib/thisYear.mjs）
 
@@ -14,7 +15,7 @@ export const revalidate = 86400; // 每天重排一次：页脚年份跨年自�
 export async function generateMetadata({ params }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'stores' });
-  return { title: t('metaTitle'), description: t('metaDescription'), alternates: alternatesFor(locale, '/stores') };
+  return { title: t('metaTitle'), description: t('metaDescription'), alternates: alternatesFor(locale, '/stores'), ...shareMeta(locale, '/stores', t('metaTitle'), t('metaDescription')) };
 }
 
 export default async function StoresPage({ params }) {

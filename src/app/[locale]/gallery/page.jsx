@@ -5,6 +5,7 @@ import GalleryGrid from '@/components/site/GalleryGrid';
 import { niceName } from '@/components/site/serviceText';
 import { PageLd } from '@/components/site/JsonLd';
 import { alternatesFor } from '@/i18n/routing';
+import { shareMeta } from '@/i18n/shareMeta';
 
 // 相册页（建站模版 serinity 有这一页；2026-11-10 老板「不要删减页面」，用我们自己的图放回来）。
 // 11-11 老板「图集里面的内容有点 不对吧」→「执行」：以前九张里五张都是深绿包加毛巾、一个人都没有、泰式配了草药球、少了瑞典和深层、标题手机上看不到。现在分两组：
@@ -37,7 +38,7 @@ export const revalidate = 86400; // 每天重排一次：页脚年份跨年自�
 export async function generateMetadata({ params }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'gallery' });
-  return { title: t('metaTitle'), description: t('metaDescription'), alternates: alternatesFor(locale, '/gallery') };
+  return { title: t('metaTitle'), description: t('metaDescription'), alternates: alternatesFor(locale, '/gallery'), ...shareMeta(locale, '/gallery', t('metaTitle'), t('metaDescription')) };
 }
 
 export default async function GalleryPage({ params }) {

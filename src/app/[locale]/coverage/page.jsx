@@ -8,6 +8,7 @@ import { nums } from '@/components/site/nums';
 import { peso } from '@/components/site/serviceText';
 import { loadServiceCats, massageFrom } from '@/lib/serviceCats';
 import { alternatesFor } from '@/i18n/routing';
+import { shareMeta } from '@/i18n/shareMeta';
 
 export const revalidate = 60; // 价钱读后台，跟价格页一样
 
@@ -17,7 +18,10 @@ export async function generateMetadata({ params }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'meta.coverage' });
   const price = massageFrom(await loadServiceCats(locale));
-  return { title: t('title'), ...(price ? { description: t('description', { price: peso(price) }) } : {}), alternates: alternatesFor(locale, '/coverage') };
+  const alternates = alternatesFor(locale, '/coverage');
+  if (!price) return { title: t('title'), alternates };
+  const description = t('description', { price: peso(price) });
+  return { title: t('title'), description, alternates, ...shareMeta(locale, '/coverage', t('title'), description) };
 }
 
 export default async function CoveragePage({ params }) {

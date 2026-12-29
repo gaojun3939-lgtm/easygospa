@@ -8,7 +8,7 @@ import { peso } from '@/components/site/serviceText';
 import { loadServiceCats, massageFrom } from '@/lib/serviceCats';
 import { serviceSchema } from '@/lib/schema';
 import { alternatesFor } from '@/i18n/routing';
-import { OG_IMAGE } from '@/lib/shareImage';
+import { shareMeta } from '@/i18n/shareMeta';
 
 // 2026-10-26:服务卡显示后台真价;每 60 秒最多重算一次,读不到后台时继续给上一次的页面(规则见 lib/publicServiceMenu.mjs)
 export const revalidate = 60;
@@ -26,11 +26,7 @@ export async function generateMetadata({ params }) {
     title: { absolute: t('title') },
     description: t('description', words),
     alternates: alternatesFor(locale, '/services'),
-    openGraph: {
-      title: t('title'),
-      description: t('ogDescription'),
-      images: [OG_IMAGE],
-    },
+    ...shareMeta(locale, '/services', t('title'), t('ogDescription')),
   };
 }
 

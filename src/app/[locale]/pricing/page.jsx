@@ -9,6 +9,7 @@ import { peso } from '@/components/site/serviceText';
 import { loadServiceCats, massageFrom } from '@/lib/serviceCats';
 import { serviceSchema } from '@/lib/schema';
 import { alternatesFor } from '@/i18n/routing';
+import { shareMeta } from '@/i18n/shareMeta';
 
 // ⚠ 2026-07-29 重写。这一页原来把价格**硬写死在代码里**,而且全是建站时的示例假数据:
 // Swedish 写 ₱2,500(真价 ₱1,000)、Deep Tissue ₱3,500(真价 ₱1,500),
@@ -25,7 +26,8 @@ export async function generateMetadata({ params }) {
   // 标题里的「多少钱起」读后台；读不到按摩价时用全站默认的标题和简介
   const price = massageFrom(await loadServiceCats(locale));
   if (!price) return { alternates: alternatesFor(locale, '/pricing') };
-  return { title: { absolute: t('title', { price: peso(price) }) }, description: t('description'), alternates: alternatesFor(locale, '/pricing') };
+  const title = t('title', { price: peso(price) });
+  return { title: { absolute: title }, description: t('description'), alternates: alternatesFor(locale, '/pricing'), ...shareMeta(locale, '/pricing', title, t('description')) };
 }
 
 export default async function PricingPage({ params }) {
