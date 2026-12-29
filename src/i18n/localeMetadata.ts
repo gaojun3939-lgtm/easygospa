@@ -47,6 +47,8 @@ export async function localeMetadata(locale: string): Promise<Metadata> {
       // Meta 域名验证(老板 2026-07-20):证明 easygospa.com 归属,投流/像素的前置条件。
       other: {
         "facebook-domain-verification": "wk56gls7xghwf0rpfv57imh1zdp6ey",
+        // ChatGPT 商家后台的网站归属验证(2026-12-29):公开记号，不是钥匙；验证过后也别删，可能复查。
+        "business-profile-verification": "_hsl0uPwokprUZnH7LdYDdjp-HKtZbwrfkMn0VqWAvo",
       },
     },
     metadataBase: new URL(SITE),
