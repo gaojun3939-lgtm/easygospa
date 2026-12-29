@@ -15,6 +15,7 @@ import Included from "@/components/site/home/Included";
 import Standard from "@/components/site/home/Standard";
 import AppBanner from "@/components/site/home/AppBanner";
 import Areas from "@/components/site/home/Areas";
+import JoinTeam from "@/components/site/home/JoinTeam";
 import GoodToKnow from "@/components/site/home/GoodToKnow";
 import Ways from "@/components/site/home/Ways";
 import QuickCard from "@/components/site/home/QuickCard";
@@ -85,6 +86,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <Standard />
           <AppBanner onPlay={onPlay} onApple={onApple} playHref={playStoreUrl("utm_source=website&utm_medium=home")} appleHref={APP_STORE_URL} qrSvg={qrSvg} />
           <Areas />
+          <JoinTeam />
           <GoodToKnow />
         </div>
       </main>

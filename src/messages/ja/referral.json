@@ -22,10 +22,10 @@
   "therapist": {
     "friend": "お友だちからのご招待",
     "title": "自分らしく働く",
-    "sub": "1件の手取り <gold>₱650から</gold>",
+    "sub": "1件の手取り <gold>{from}から</gold>",
     "button": "今すぐ参加",
     "shareTitle": "EasyGoSpa 訪問マッサージのセラピスト募集",
-    "shareDesc": "1件あたり手取り₱650から。時間も距離も自分で決められ、2時間で入金。",
+    "shareDesc": "1件あたり手取り{from}から。時間も距離も自分で決められ、2時間で入金。",
     "points": {
       "hours": "時間は自分で決める",
       "distance": "距離は自分で選ぶ",

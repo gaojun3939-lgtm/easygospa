@@ -227,5 +227,11 @@
       "a": "Có. Cả sáu loại đều là massage toàn thân: Thụy Điển, mô sâu, Shiatsu, Thái, đá nóng và tinh dầu. Bạn chọn 60, 90 hoặc 120 phút.",
       "tag": "Massage"
     }
+  },
+  "join": {
+    "title": "Gia nhập đội\u00a0ngũ EasyGoSpa",
+    "line": "Tự làm chủ, thực nhận từ {from} mỗi đơn.",
+    "button": "Trở thành kỹ thuật viên",
+    "alt": "Các kỹ thuật viên massage EasyGoSpa mặc đồng phục, cười nói trước một tòa căn hộ"
   }
 }

@@ -4,6 +4,7 @@ import { alternatesFor, languageOf } from "@/i18n/routing";
 import { ReferralContent } from "./ReferralContent";
 import { APP_STORE_URL, IOS_APP_ID, PACKAGE, isOnAppStore, isOnGooglePlay, playStoreUrl } from "@/lib/appStores.mjs";
 import { inviteCard } from "@/lib/shareImage";
+import { THERAPIST_FROM } from "@/lib/therapistPay";
 import styles from "./invite.module.css";
 
 // 邀请落地页的版面和分享信息，两页共用：
@@ -35,7 +36,7 @@ export async function inviteMetadata({ params, kind }) {
   // 卡片标题下那一行小字（老板 2026-12-15「可以」）：12-03 定过「只有图和一行标题，不写介绍」，
   // 可脸书不让这一行空着——不写它就从页面最底下的页脚抓一句「EasyGoSpa brings professional massage to you…」，
   // 技师邀请卡上就成了对客人说的话。现在客人、技师各写一行，跟卡片图上那三格一个意思，不加新说法。
-  const description = t(`${kind}.shareDesc`);
+  const description = t(`${kind}.shareDesc`, { from: THERAPIST_FROM });
   const card = inviteCard(kind, locale);
   return {
     title: { absolute: title },

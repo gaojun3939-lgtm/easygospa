@@ -7,6 +7,7 @@ import { APP_STORE_URL, isOnAppStore, isOnGooglePlay, playStoreUrl } from '@/lib
 import { thisYear } from '@/lib/thisYear.mjs'
 import { phDistricts } from './phDistricts.mjs'
 import { niceName } from './serviceText'
+import JoinLink from './JoinLink'
 
 // 页脚（2026-11-10 换回建站模版 serinity 的黑底四列：品牌 / 项目 / 联系 / 第四列）。
 // 模版第四列是「订阅优惠」，我们不搞促销，换成「下载 App」+ 脸书。
@@ -24,6 +25,7 @@ export default async function Footer() {
   const tn = await getTranslations('serviceNames')
   const tb = await getTranslations('referral.badges')
   const tc = await getTranslations('beauty')
+  const tj = await getTranslations('home.join')
   const [onPlay, onApple] = await Promise.all([isOnGooglePlay(), isOnAppStore()])
   const social = [
     { href: INSTAGRAM_URL, label: 'Instagram', icon: Instagram },
@@ -110,6 +112,8 @@ export default async function Footer() {
             {t('philippines')} <a href="https://easygospa.ph/" className="underline hover:text-[#C9D4B4]">easygospa.ph</a>
           </p>
           <nav aria-label={t('legalAria')} className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+            {/* 12-29 老板「加」：技师报名，去菲律宾本地站的招技师页，按钮字跟首页那块同一份 */}
+            <JoinLink className="text-[#C9D4B4] hover:text-white transition-colors duration-300">{tj('button')}</JoinLink>
             <Link href="/sitemap" prefetch={false} className="text-gray-400 hover:text-[#C9D4B4] transition-colors duration-300">{t('sitemap')}</Link>
             <Link href="/privacy-policy" prefetch={false} className="text-gray-400 hover:text-[#C9D4B4] transition-colors duration-300">{t('privacy')}</Link>
             <Link href="/terms-of-service" prefetch={false} className="text-gray-400 hover:text-[#C9D4B4] transition-colors duration-300">{t('terms')}</Link>

@@ -14,6 +14,7 @@ import { Link } from "@/i18n/navigation";
 import BrandMark from "@/components/BrandMark";
 import { AppleLogo, PlayLogo } from "@/components/site/StoreLogos";
 import { logOwnEvent } from "@/lib/metaPixelTrack";
+import { THERAPIST_FROM } from "@/lib/therapistPay";
 import { InviteIcon } from "./inviteIcons";
 import styles from "./invite.module.css";
 
@@ -156,7 +157,7 @@ export function ReferralContent({ kind, code, iosFromServer, androidFromServer, 
               <span className={styles.gold} data-long={kind === "therapist" && locale === "en" ? "" : undefined} style={{ "--fit": TITLE_FIT[kind][locale] || "13vw" }}>{t(`${kind}.title`)}</span>
             )}
           </h1>
-          <p className={styles.sub}>{t.rich(`${kind}.sub`, { gold: (chunks) => <b>{chunks}</b> })}</p>
+          <p className={styles.sub}>{t.rich(`${kind}.sub`, { from: THERAPIST_FROM, gold: (chunks) => <b>{chunks}</b> })}</p>
           <ul className={styles.points} data-tight={tight}>
             {POINTS[kind].map(([key, icon]) => (
               <li key={key}>

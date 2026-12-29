@@ -15,5 +15,6 @@ export const COVER = {
   tab: (r) => `(max-width: 767px) ${Math.round(132 * r)}px, 395px`, // 三个入口
   card: () => '384px', // 项目卡
   row: (r) => `(max-width: 767px) ${Math.round(54 * r)}px, 384px`, // 首页的项目：手机上是一行一个小图
+  join: () => '(max-width: 767px) calc(100vw - 32px), (max-width: 1023px) calc(100vw - 48px), 712px', // 首页招技师
   gallery: () => '(max-width: 413px) 385px, 436px', // 图集
 }

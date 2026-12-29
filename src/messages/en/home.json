@@ -227,5 +227,11 @@
       "a": "Yes. All six are full body massages: Swedish, deep tissue, shiatsu, Thai, hot stone and aromatherapy. Choose 60, 90 or 120 minutes.",
       "tag": "Massage"
     }
+  },
+  "join": {
+    "title": "Join the EasyGoSpa team",
+    "line": "Be your own boss. {from} or more every booking.",
+    "button": "Become a therapist",
+    "alt": "EasyGoSpa massage therapists in uniform, laughing together outside a condo building"
   }
 }

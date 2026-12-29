@@ -22,10 +22,10 @@
   "therapist": {
     "friend": "A friend invited you",
     "title": "Be Your Own Boss",
-    "sub": "Take home from <gold>₱650</gold> per booking",
+    "sub": "Take home from <gold>{from}</gold> per booking",
     "button": "Join now",
     "shareTitle": "Become an EasyGoSpa home massage therapist",
-    "shareDesc": "Take home from ₱650 per booking. Your hours, your distance, paid in 2 hours.",
+    "shareDesc": "Take home from {from} per booking. Your hours, your distance, paid in 2 hours.",
     "points": {
       "hours": "Set your hours",
       "distance": "Set your distance",

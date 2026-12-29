@@ -22,10 +22,10 @@
   "therapist": {
     "friend": "친구가 초대했어요",
     "title": "내가 사장님",
-    "sub": "1건당 실수령 <gold>₱650부터</gold>",
+    "sub": "1건당 실수령 <gold>{from}부터</gold>",
     "button": "지금 참여하기",
     "shareTitle": "EasyGoSpa 방문 마사지 테라피스트 모집",
-    "shareDesc": "한 건당 실수령 ₱650부터. 시간도 거리도 내가 정하고, 2시간 안에 정산.",
+    "shareDesc": "한 건당 실수령 {from}부터. 시간도 거리도 내가 정하고, 2시간 안에 정산.",
     "points": {
       "hours": "시간은 내가 결정",
       "distance": "거리는 내가 선택",

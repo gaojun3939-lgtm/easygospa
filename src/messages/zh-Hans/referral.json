@@ -22,10 +22,10 @@
   "therapist": {
     "friend": "您的朋友邀请您",
     "title": "自己当老板",
-    "sub": "一单到手 <gold>₱650 起</gold>",
+    "sub": "一单到手 <gold>{from} 起</gold>",
     "button": "立即加入",
     "shareTitle": "EasyGoSpa 招募上门按摩技师",
-    "shareDesc": "一单到手 ₱650 起，时间自己定，远近自己挑，2 小时结算。",
+    "shareDesc": "一单到手 {from} 起，时间自己定，远近自己挑，2 小时结算。",
     "points": {
       "hours": "接单时间自己定",
       "distance": "距离自己设置",

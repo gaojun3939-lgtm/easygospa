@@ -22,10 +22,10 @@
   "therapist": {
     "friend": "Một người bạn mời bạn",
     "title": "Tự làm chủ",
-    "sub": "Thực nhận từ <gold>₱650</gold> mỗi đơn",
+    "sub": "Thực nhận từ <gold>{from}</gold> mỗi đơn",
     "button": "Tham gia ngay",
     "shareTitle": "EasyGoSpa tuyển kỹ thuật viên massage tại nhà",
-    "shareDesc": "Thực nhận từ ₱650 mỗi đơn. Tự chọn giờ, tự chọn khoảng cách, nhận tiền trong 2 giờ.",
+    "shareDesc": "Thực nhận từ {from} mỗi đơn. Tự chọn giờ, tự chọn khoảng cách, nhận tiền trong 2 giờ.",
     "points": {
       "hours": "Tự chọn giờ làm",
       "distance": "Tự chọn khoảng cách",

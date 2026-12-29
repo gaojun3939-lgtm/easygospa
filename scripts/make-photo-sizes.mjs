@@ -13,9 +13,11 @@ const LIST = 'src/lib/photoSizes.json'
 const beauty = readdirSync(`public${DIR}/beauty`).filter((f) => f.endsWith('.webp')).sort().map((f) => `${DIR}/beauty/${f}`)
 const massage = ['deep', 'stone', 'aroma', 'shiatsu', 'swedish', 'thai'].map((k) => `${DIR}/svc-${k}.webp`)
 const cats = [`${DIR}/cat-beauty-1223.webp`, `${DIR}/cat-styling-1223.webp`]
-const PHOTOS = [...massage, ...cats, ...beauty]
+const team = `${DIR}/join-team-1229.webp` // 首页招技师：手机 358 宽、电脑 712 宽
+const PHOTOS = [...massage, ...cats, ...beauty, team]
 // 每档宽度要跟格子一格对一格（格子宽 × 手机的两倍、三倍清晰），差一点浏览器就要再缩一次，会发软。r = 照片的宽比高
 const widthsOf = (src, r) => {
+  if (src === team) return [716, 1074, 1424]
   const small = [112 * r, 168 * r] // 价目表 56 高的小圆图
   if (beauty.includes(src)) return small
   const tab = [264 * r, 396 * r] // 三个入口，手机上 132 高
