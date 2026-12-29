@@ -18,7 +18,20 @@ const CORS_HEADERS = [
   { key: "Access-Control-Max-Age", value: "86400" },
 ];
 
+// 2026-12-29 全站防护头：
+// ① 别人的网站不能把我们的页（尤其是找朋友付款页）套进他自己的页面里骗人点；我们自己、App 里的网页框都不是「套」，不受影响。
+// ② 浏览器只按我们标明的类型打开文件，不自己猜。
+// ③ 从我们这里点去别的网站，只告诉对方来自 www.easygospa.com，不带完整网址（付款链接号、邀请码不外传）；菲律宾本地站、应用商店照样认得出从官网来。
+const GUARD_HEADERS = [
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+];
+
 const nextConfig: NextConfig = {
+  // 不对外写明用的什么框架
+  poweredByHeader: false,
   // 分享信息一律放在网页头部:聊天软件只看头部,不是每家都在 Next 默认名单里;苹果横幅同理。
   htmlLimitedBots: /.*/,
   turbopack: {
@@ -56,6 +69,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      { source: "/:path*", headers: GUARD_HEADERS },
       // 官网自己的字体：文件名带内容指纹，内容不会变，浏览器存着不用再问
       { source: "/fonts/:file*.(woff2|css)", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       // 全站样式的保底文件（scripts/build-site-css.mjs），名字也带指纹

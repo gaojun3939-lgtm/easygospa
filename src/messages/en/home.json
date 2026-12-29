@@ -207,6 +207,11 @@
       "a": "Yes, we do more than massage. In the app you can also book a gel manicure, gel pedicure or nail extensions; waxing or a Korean full body scrub; event, photoshoot or bridal makeup; and a haircut or hairstyling.",
       "tag": "Services"
     },
+    "legit": {
+      "q": "Is EasyGoSpa legit and trusted?",
+      "a": "Yes. EasyGoSpa is run by {company}, a company registered in the Philippines (SEC Reg. No. {number}) with its office in {city}. Every therapist’s ID and profile are checked before they can take bookings, and you see the full price before you confirm.",
+      "tag": "About us"
+    },
     "ondemand": {
       "q": "Is EasyGoSpa an on-demand massage app?",
       "a": "Yes. Book for right now, or schedule a time for later. Same-day booking is fine, 24 hours a day. The app shows who can come to you and the full price before you book.",

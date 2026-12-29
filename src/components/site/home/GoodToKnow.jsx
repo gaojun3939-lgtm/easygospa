@@ -2,16 +2,16 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { BedDouble, ChevronLeft, ChevronRight, Clock, HandCoins, HeartPulse, MapPin, Navigation, Quote, Scissors, UserRound, Wallet, Zap } from 'lucide-react'
+import { BedDouble, ChevronLeft, ChevronRight, Clock, HandCoins, HeartPulse, MapPin, Navigation, Quote, Scissors, ShieldCheck, UserRound, Wallet, Zap } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { FAQ_KEYS } from './faqKeys'
+import { FAQ_KEYS, FAQ_VALUES } from './faqKeys'
 
 // 模版这里是客人评价轮播（头像、一段话、五颗星、名字）。我们现在没有能公开的真评价，不编；
 // 同样的轮播先放客人最常问的五个问题，有了真评价再换回来。
 // 12-23 老板「我们不只是按摩 还有美容美甲」→ 加五条整句问答：新项目、随叫随到、酒店房间、上门、全身按摩。
 // ChatGPT 说我们只做按摩，换「on-demand / hotel room / mobile massage」这些叫法也找不到我们。只写 App 里真有的项目，不写价钱（价钱读后台）。
 // 11-12 起付款写「现金或 App 里线上付款」。顺序在 faqKeys.js
-const ICONS = { beauty: Scissors, pay: Wallet, tips: HandCoins, where: MapPin, choose: UserRound, when: Clock, ondemand: Zap, hotel: BedDouble, mobile: Navigation, fullbody: HeartPulse }
+const ICONS = { beauty: Scissors, legit: ShieldCheck, pay: Wallet, tips: HandCoins, where: MapPin, choose: UserRound, when: Clock, ondemand: Zap, hotel: BedDouble, mobile: Navigation, fullbody: HeartPulse }
 const ITEMS = FAQ_KEYS.map((key) => ({ key, icon: ICONS[key] }))
 
 export default function GoodToKnow() {
@@ -38,7 +38,7 @@ export default function GoodToKnow() {
           {ITEMS.map((faq) => (
             <details key={faq.key}>
               <summary>{t(`${faq.key}.q`)}</summary>
-              <p>{t(`${faq.key}.a`)}</p>
+              <p>{t(`${faq.key}.a`, FAQ_VALUES)}</p>
             </details>
           ))}
         </div>
@@ -51,7 +51,7 @@ export default function GoodToKnow() {
               </div>
             </div>
             <h3 className="font-serif text-2xl lg:text-3xl text-[#0F0F0F]">{t(`${item.key}.q`)}</h3>
-            <p className="font-sans text-lg text-gray-600 leading-relaxed max-w-3xl mx-auto min-h-[96px]">{t(`${item.key}.a`)}</p>
+            <p className="font-sans text-lg text-gray-600 leading-relaxed max-w-3xl mx-auto min-h-[118px]">{t(`${item.key}.a`, FAQ_VALUES)}</p>
             <p className="font-sans text-sm text-gray-500 uppercase tracking-wider">{t(`${item.key}.tag`)}</p>
           </motion.div>
         </AnimatePresence>

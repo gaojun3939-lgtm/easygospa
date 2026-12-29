@@ -20,7 +20,7 @@ import GoodToKnow from "@/components/site/home/GoodToKnow";
 import Ways from "@/components/site/home/Ways";
 import QuickCard from "@/components/site/home/QuickCard";
 import JsonLd from "@/components/site/JsonLd";
-import { FAQ_KEYS } from "@/components/site/home/faqKeys";
+import { FAQ_KEYS, FAQ_VALUES } from "@/components/site/home/faqKeys";
 import { HERO_CUT, HERO_FACES } from "@/components/site/siteCss.generated";
 import { homeFonts } from "@/fonts/preload";
 
@@ -45,7 +45,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     loadServiceCats(locale) as Promise<ServiceCat[]>,
     getTranslations({ locale, namespace: "beauty" }),
     appSchema(locale),
-    faqSchema(locale, FAQ_KEYS),
+    faqSchema(locale, FAQ_KEYS, FAQ_VALUES),
     isOnGooglePlay(),
     isOnAppStore(),
   ]);

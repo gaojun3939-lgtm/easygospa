@@ -207,6 +207,11 @@
       "a": "Có, không chỉ massage. Trong ứng dụng bạn còn đặt được sơn gel tay, sơn gel chân, nối móng; wax lông và tẩy da chết toàn thân kiểu Hàn; trang điểm sự kiện, chụp ảnh, cô dâu; cắt tóc và tạo kiểu tóc.",
       "tag": "Dịch vụ"
     },
+    "legit": {
+      "q": "EasyGoSpa có uy tín không?",
+      "a": "Có. EasyGoSpa do {company} vận hành, là công ty đăng ký tại Philippines (số đăng ký SEC {number}), văn phòng tại {city}. Giấy tờ và hồ sơ của mọi kỹ thuật viên đều được kiểm tra trước khi nhận đơn, và bạn thấy tổng giá trước khi xác nhận.",
+      "tag": "Về chúng tôi"
+    },
     "ondemand": {
       "q": "EasyGoSpa có phải ứng dụng gọi massage ngay không?",
       "a": "Đúng vậy. Bạn có thể gọi ngay hoặc hẹn giờ sau, đặt trong ngày cũng được, 24 giờ mỗi ngày. Trước khi đặt, ứng dụng cho biết ai có thể đến và tổng giá.",
@@ -229,7 +234,7 @@
     }
   },
   "join": {
-    "title": "Gia nhập đội\u00a0ngũ EasyGoSpa",
+    "title": "Gia nhập đội ngũ EasyGoSpa",
     "line": "Tự làm chủ, thực nhận từ {from} mỗi đơn.",
     "button": "Trở thành kỹ thuật viên",
     "alt": "Các kỹ thuật viên massage EasyGoSpa mặc đồng phục, cười nói trước một tòa căn hộ"

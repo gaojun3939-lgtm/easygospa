@@ -80,14 +80,14 @@ export async function appSchema(locale) {
 }
 
 /** 问答：跟首页「常见问题」是同一份字 */
-export async function faqSchema(locale, keys) {
+export async function faqSchema(locale, keys, values) {
   const t = await getTranslations({ locale, namespace: 'home.faq' });
   return {
     '@type': 'FAQPage',
     mainEntity: keys.map((key) => ({
       '@type': 'Question',
       name: t(`${key}.q`),
-      acceptedAnswer: { '@type': 'Answer', text: t(`${key}.a`) },
+      acceptedAnswer: { '@type': 'Answer', text: t(`${key}.a`, values) },
     })),
   };
 }

@@ -19,6 +19,7 @@ export const COMPANY = {
   region: 'Metro Manila',
   postalCode: '1209',
 };
+export const COMPANY_ADDRESS = `${COMPANY.street}, ${COMPANY.city}, ${COMPANY.region} ${COMPANY.postalCode}`;
 
 export function whatsappLink(text = '') {
   return `https://wa.me/${WHATSAPP_NUMBER}${text ? `?text=${encodeURIComponent(text)}` : ''}`;

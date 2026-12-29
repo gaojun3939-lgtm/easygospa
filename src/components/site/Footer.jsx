@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { Facebook, Globe, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import BrandMark from '@/components/BrandMark'
-import { COMPANY, CONTACT_EMAIL, COMPANY_PHONE, FACEBOOK_URL, INSTAGRAM_URL, whatsappLink } from '@/lib/contactConfig'
+import { COMPANY, COMPANY_ADDRESS, CONTACT_EMAIL, COMPANY_PHONE, FACEBOOK_URL, INSTAGRAM_URL, whatsappLink } from '@/lib/contactConfig'
 import { APP_STORE_URL, isOnAppStore, isOnGooglePlay, playStoreUrl } from '@/lib/appStores.mjs'
 import { thisYear } from '@/lib/thisYear.mjs'
 import { phDistricts } from './phDistricts.mjs'
@@ -12,7 +12,6 @@ import JoinLink from './JoinLink'
 // 页脚（2026-11-10 换回建站模版 serinity 的黑底四列：品牌 / 项目 / 联系 / 第四列）。
 // 模版第四列是「订阅优惠」，我们不搞促销，换成「下载 App」+ 脸书。
 // 公司名、注册号、地址、给客服的 WhatsApp 预填话不翻译（客服看英文）。
-const ADDRESS = `${COMPANY.street}, ${COMPANY.city}, ${COMPANY.region} ${COMPANY.postalCode}`
 const WHATSAPP_TEXT = 'Hi EasyGoSpa, I would like to ask about a home massage booking.'
 const TREATMENTS = ['Deep tissue', 'Hot Stone Massage', 'Relaxing Premium Aromatherapy Body Massage', 'Shiatsu Massage(without Oil)', 'Swedish Massage', 'Thai Body Massage']
 
@@ -107,7 +106,7 @@ export default async function Footer() {
           <p className="text-sm text-gray-400 leading-relaxed">
             {t('rights', { year: thisYear(), company: COMPANY.name })}<br />
             {t('secReg', { number: COMPANY.secNo })}<br />
-            {ADDRESS}<br />
+            {COMPANY_ADDRESS}<br />
             {/* 2026-11-06 老板定(窗口 8 转):链到菲律宾本地站,普通链接,不加 nofollow */}
             {t('philippines')} <a href="https://easygospa.ph/" className="underline hover:text-[#C9D4B4]">easygospa.ph</a>
           </p>
