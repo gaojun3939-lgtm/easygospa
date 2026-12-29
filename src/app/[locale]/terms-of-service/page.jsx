@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CONTACT_EMAIL, COMPANY_PHONE } from "@/lib/contactConfig";
 import { PageLd } from "@/components/site/JsonLd";
 import { alternatesFor } from "@/i18n/routing";
+import { Link } from "@/i18n/navigation";
 
 // 2026-11-09 多语言：文字在 src/messages/<语言>/terms.json，英文那份一字不许改（谷歌、苹果、收款方看的就是它）。
 // 不是英文的页面在「Last updated」下面多一行小字：这是翻译，跟英文有出入以英文为准。
@@ -77,6 +78,8 @@ export default async function TermsOfServicePage({ params }) {
 
           <Section title={t("conduct.title")}>
             <p>{t("conduct.body", { brand: BRAND })}</p>
+            {/* App 里通话可能录音，跟 App 服务条款 help.terms.contact.calls 同一句 */}
+            <p>{t.rich("conduct.calls", { link: (chunks) => <Link className="text-[#64734F]" href="/privacy-policy">{chunks}</Link> })}</p>
           </Section>
 
           <Section title={t("health.title")}>
